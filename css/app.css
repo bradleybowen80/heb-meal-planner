@@ -600,3 +600,51 @@ main { padding: 14px 16px 0; }
 @media (prefers-reduced-motion: reduce) { .btn, .option { transition: none; } }
 .mini.wide { grid-column: 1 / -1; min-height: 40px; }
 .chips .chip small { white-space: normal; }
+
+
+/* ===== Wide screens (desktop, Jan 1): use the whole window instead of one phone-wide column =====
+   Phones are untouched: everything here starts at 900px. The week becomes a grid of day cards, the banners sit side
+   by side, the list and the Meals, Deals and Guide tabs flow into columns, and the top bar drops to one short row. */
+@media (min-width: 900px) {
+  main { max-width: 1560px; padding: 16px 24px 0; }
+  .topbar { display: grid; grid-template-columns: auto minmax(320px, 620px); justify-content: space-between; align-items: center; column-gap: 40px; padding: 10px max(24px, calc((100vw - 1560px) / 2 + 24px)) 12px; }
+  .topbar > * { max-width: none; margin: 0; }
+  .budget { margin-top: 0; }
+  .title { font-size: 30px; }
+
+  /* Plan: banners side by side, then the week as a grid */
+  #viewPlan:not(.hidden) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: stretch; }
+  #viewPlan > * { grid-column: 1 / -1; min-width: 0; }
+  #viewPlan > #stockup { grid-column: 1; grid-row: 1; }
+  #viewPlan > #pulled { grid-column: 2; grid-row: 1; align-content: center; margin: 4px 0 10px; }
+  #viewPlan > #stockup:empty + #tally + #pulled, #viewPlan > #stockup:empty ~ #pulled { grid-column: 1 / -1; grid-row: auto; }
+  #viewPlan > #stockup:empty { display: none; }
+  #viewPlan > #tally { grid-row: 2; }
+  .stockup { height: calc(100% - 14px); }
+  .week { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 16px; align-items: start; }
+  .daycard { height: 100%; display: flex; flex-direction: column; }
+  .daycard .day-guide { margin-top: auto; }
+  .week-tools { margin-top: 16px; }
+  .checklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px 16px; margin-top: 18px; }
+  .checklist .fold { margin: 0; }
+  .checklist .fold[aria-expanded="true"] { border-radius: var(--radius); border-bottom: var(--edge); box-shadow: var(--hard); background: var(--sage-bg); }
+  .checklist .group, .checklist .fold[aria-expanded="true"] + .group { grid-column: 1 / -1; border-radius: var(--radius); border-top: var(--edge); }
+  .plan-actions { margin-top: 26px; }
+
+  /* List, Meals, Deals, Guide: sections flow into columns */
+  #list, #catalog, #deals, #viewGuide:not(.hidden) { columns: 3 360px; column-gap: 16px; }
+  #list > *, #catalog > *, #deals > *, #viewGuide > .sec { break-inside: avoid; margin-bottom: 16px; }
+  #viewGuide > .section-title, #viewGuide > .section-hint { column-span: all; }
+  .sec-name { position: static; }
+  .list-actions { max-width: 620px; }
+  .list-head .pulled { max-width: 780px; }
+  .spent { max-width: 460px; }
+  #viewMeals .search, #viewMeals .filters { max-width: 620px; }
+
+  .sheet { max-width: 760px; }
+  .tabs { justify-content: center; gap: 8px; }
+  .tab { flex: 0 1 150px; flex-direction: row; justify-content: center; gap: 8px; font-size: 14px; min-height: 46px; }
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+/* Roomy monitors: scale everything up a notch so it reads from a chair, not a phone's distance. */
+@media (min-width: 1500px) { html { zoom: 1.12; } }
