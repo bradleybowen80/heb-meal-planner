@@ -55,7 +55,7 @@
       "items": [
         {
           "key": "thighs-boneless",
-          "qty": 1
+          "qty": 0.75
         },
         {
           "key": "lemon-pepper",
@@ -95,7 +95,7 @@
       "items": [
         {
           "key": "thighs-boneless",
-          "qty": 1
+          "qty": 0.75
         },
         {
           "key": "allegro-honey-garlic",
@@ -129,7 +129,7 @@
       "items": [
         {
           "key": "thighs-boneless",
-          "qty": 1
+          "qty": 0.75
         },
         {
           "key": "italian-dressing",
@@ -165,7 +165,7 @@
       "items": [
         {
           "key": "thighs-boneless",
-          "qty": 1
+          "qty": 0.75
         },
         {
           "key": "stubbs-chicken-marinade",
@@ -199,7 +199,7 @@
       "items": [
         {
           "key": "thighs-boneless",
-          "qty": 1
+          "qty": 0.75
         },
         {
           "key": "teriyaki-sauce",
@@ -236,7 +236,7 @@
       "items": [
         {
           "key": "thighs-boneless",
-          "qty": 1
+          "qty": 0.75
         },
         {
           "key": "ready-rice",
@@ -266,7 +266,7 @@
       "items": [
         {
           "key": "ground-beef-90",
-          "qty": 2
+          "qty": 1.5
         },
         {
           "key": "taco-seasoning",
@@ -316,7 +316,7 @@
       "items": [
         {
           "key": "thighs-boneless",
-          "qty": 1
+          "qty": 0.75
         },
         {
           "key": "taco-seasoning",
@@ -364,7 +364,7 @@
       "items": [
         {
           "key": "skirt-steak",
-          "qty": 2
+          "qty": 1.75
         },
         {
           "key": "fajita-seasoning",
@@ -392,10 +392,10 @@
         }
       ],
       "plate": {
-        "meat": 7,
+        "meat": 8,
         "carb": 3,
         "fat": 0.5,
-        "text": "7 oz steak over 3 fajita tortillas (3 carb). Peppers and onions are free, sour cream is about \u00bd fat."
+        "text": "8 oz steak over 3 fajita tortillas (3 carb). Peppers and onions are free, sour cream is about \u00bd fat."
       },
       "notes": "Rub the steak with fajita seasoning. Sear or grill hot, 3 to 4 minutes a side, rest 5 minutes, slice thin against the grain. Cook sliced peppers and onions in the same pan."
     },
@@ -468,7 +468,7 @@
       "items": [
         {
           "key": "ground-beef-90",
-          "qty": 2
+          "qty": 1.5
         },
         {
           "key": "spaghetti",
@@ -506,7 +506,7 @@
       "items": [
         {
           "key": "thighs-boneless",
-          "qty": 1
+          "qty": 0.75
         },
         {
           "key": "fettuccine",
@@ -550,7 +550,7 @@
         },
         {
           "key": "ground-pork",
-          "qty": 1
+          "qty": 0.5
         },
         {
           "key": "ziti",
@@ -594,15 +594,15 @@
         },
         {
           "key": "ground-pork",
-          "qty": 1
+          "qty": 0.5
         },
         {
           "key": "eggs",
-          "qty": 0.11
+          "qty": 0.06
         },
         {
           "key": "breadcrumbs",
-          "qty": 0.13
+          "qty": 0.09
         },
         {
           "key": "yellow-onions",
@@ -626,12 +626,12 @@
         }
       ],
       "plate": {
-        "meat": 8.5,
+        "meat": 8,
         "carb": 2.5,
         "fat": 0.5,
-        "text": "A thick slice of meatloaf (8 oz meat plus egg), 1 cup roasted potatoes (2 carb), about \u00bd carb for crumbs and ketchup."
+        "text": "A thick slice of meatloaf (8 oz meat), 1 cup roasted potatoes (2 carb), about \u00bd carb for crumbs and ketchup."
       },
-      "notes": "Mix the beef and pork with 2 eggs, \u00bd cup bread crumbs, diced onion, a splash of Worcestershire, salt and pepper. Shape into a loaf, glaze with ketchup, bake at 375\u00b0 for 55 to 60 minutes. Roast cubed potatoes on a second rack. Mashed potatoes instead costs about 1 fat for the butter."
+      "notes": "Mix the beef and pork with 1 egg, \u2153 cup bread crumbs, diced onion, a splash of Worcestershire, salt and pepper. Shape into a loaf, glaze with ketchup, bake at 375\u00b0 for 45 to 50 minutes. Roast cubed potatoes on a second rack. Mashed potatoes instead costs about 1 fat for the butter."
     },
     {
       "id": "meatballs-gravy-rice",
@@ -650,15 +650,15 @@
         },
         {
           "key": "ground-pork",
-          "qty": 1
+          "qty": 0.5
         },
         {
           "key": "eggs",
-          "qty": 0.11
+          "qty": 0.06
         },
         {
           "key": "breadcrumbs",
-          "qty": 0.13
+          "qty": 0.09
         },
         {
           "key": "onion-powder",
@@ -682,12 +682,12 @@
         }
       ],
       "plate": {
-        "meat": 8.5,
+        "meat": 8,
         "carb": 2.5,
         "fat": 0,
-        "text": "About 5 meatballs (8 oz meat plus egg) with gravy over 1 cup rice (2 carb), about \u00bd carb for the crumbs."
+        "text": "About 5 meatballs (8 oz meat) with gravy over 1 cup rice (2 carb), about \u00bd carb for the crumbs."
       },
-      "notes": "Mix beef, pork, 2 eggs, \u00bd cup bread crumbs, onion powder, garlic powder, salt and pepper. Roll about 20 meatballs. Bake at 400\u00b0 for 18 minutes or air fry 380\u00b0 for 10. Whisk both gravy packets with 2 cups water, simmer, add the meatballs. Serve over rice with broccoli."
+      "notes": "Mix beef, pork, 1 egg, \u2153 cup bread crumbs, onion powder, garlic powder, salt and pepper. Roll about 16 meatballs. Bake at 400\u00b0 for 18 minutes or air fry 380\u00b0 for 10. Whisk both gravy packets with 2 cups water, simmer, add the meatballs. Serve over rice with broccoli."
     },
     {
       "id": "hamburger-steaks-onion-gravy",
@@ -700,7 +700,7 @@
       "items": [
         {
           "key": "ground-beef-90",
-          "qty": 2
+          "qty": 1.5
         },
         {
           "key": "yellow-onions",
@@ -741,7 +741,7 @@
         "fat": 0.5,
         "text": "One \u00bd lb patty with gravy, 1 cup mashed potatoes (2 carb, about \u00bd fat for the butter), green beans free."
       },
-      "notes": "Also known as Salisbury steak. Shape four \u00bd lb patties, season, sear 4 minutes a side and set aside. Cook sliced onion and mushrooms in the same pan, add both gravy packets with 2 cups water and a splash of Worcestershire, return the patties and simmer 10 minutes. Boil and mash the potatoes with a little milk and butter. Roast them instead to skip the butter."
+      "notes": "Also known as Salisbury steak. Shape the patties to fit: \u00bd lb for Brad, 6 oz for Sarah, \u00bc lb each for the kids. Season, sear 4 minutes a side and set aside. Cook sliced onion and mushrooms in the same pan, add both gravy packets with 2 cups water and a splash of Worcestershire, return the patties and simmer 10 minutes. Boil and mash the potatoes with a little milk and butter. Roast them instead to skip the butter."
     },
     {
       "id": "hamburgers",
@@ -757,7 +757,7 @@
       "items": [
         {
           "key": "ground-beef-90",
-          "qty": 2
+          "qty": 1.5
         },
         {
           "key": "burger-buns",
@@ -790,7 +790,7 @@
         "fat": 0.5,
         "text": "A \u00bd lb burger on a bun (2 carb) with a slice of cheese (\u00bd fat) and 1 cup wedges (2 carb). No bun is 2 carb, no cheese is 0 fat."
       },
-      "notes": "Shape four \u00bd lb patties, salt and pepper. Grill or pan-sear 4 minutes a side. Cut the potatoes into wedges, toss with 1 tbsp oil, air fry at 400\u00b0 for 18 minutes."
+      "notes": "Shape the patties to fit: \u00bd lb for Brad, 6 oz for Sarah, \u00bc lb each for the kids. Salt and pepper. Grill or pan-sear 4 minutes a side. Cut the potatoes into wedges, toss with 1 tbsp oil, air fry at 400\u00b0 for 18 minutes."
     },
     {
       "id": "texas-chili",
@@ -806,7 +806,7 @@
       "items": [
         {
           "key": "ground-beef-90",
-          "qty": 2
+          "qty": 1.5
         },
         {
           "key": "chili-seasoning",
@@ -850,7 +850,7 @@
       "items": [
         {
           "key": "catfish",
-          "qty": 2
+          "qty": 1.5
         },
         {
           "key": "fish-fry",
@@ -902,7 +902,7 @@
       "items": [
         {
           "key": "ny-strip",
-          "qty": 4
+          "qty": 3.0
         },
         {
           "key": "russet",
@@ -923,7 +923,7 @@
         "fat": 0.5,
         "text": "One \u00bd lb strip, a medium baked potato (2 carb) with \u00bd tbsp butter (\u00bd fat), asparagus free."
       },
-      "notes": "Salt the steaks and let them sit out 30 minutes. Grill or sear hot 3 to 4 minutes a side for medium rare, rest 5 minutes. Potatoes: microwave 8 minutes then finish in the air fryer at 400\u00b0 for 10, or bake at 400\u00b0 for an hour. Roast the asparagus at 425\u00b0 for 10 minutes."
+      "notes": "Three steaks: one for Brad, most of one for Sarah, the kids split the third. Salt the steaks and let them sit out 30 minutes. Grill or sear hot 3 to 4 minutes a side for medium rare, rest 5 minutes. Potatoes: microwave 8 minutes then finish in the air fryer at 400\u00b0 for 10, or bake at 400\u00b0 for an hour. Roast the asparagus at 425\u00b0 for 10 minutes."
     },
     {
       "id": "bbq-chicken-thighs-corn-green-beans",
@@ -939,7 +939,7 @@
       "items": [
         {
           "key": "thighs-boneless",
-          "qty": 1
+          "qty": 0.75
         },
         {
           "key": "bbq-sauce",
@@ -1096,7 +1096,7 @@
         "fat": 1,
         "text": "4 to 5 ribs (about 8 oz of meat), \u2154 cup corn (1 carb), sauce about \u00bd carb, slaw (1 fat)."
       },
-      "notes": "Two racks feed four. Rub, smoke at 250\u00b0 for about 5 hours, sauce for the last 30 minutes. Done when the rack bends and the meat starts to crack."
+      "notes": "Two racks feed the four of you with leftovers. Rub, smoke at 250\u00b0 for about 5 hours, sauce for the last 30 minutes. Done when the rack bends and the meat starts to crack."
     },
     {
       "id": "kevins-thai-coconut-chicken",

@@ -314,7 +314,11 @@
   // "½ pack", "1 pack", "1½ packs", "3 pieces" for things sold by weight
   function packText(qty, key) {
     const byWeight = pantry[key] && /Avg\./.test(pantry[key].size);
-    if (byWeight) return `${qty} ${qty === 1 ? 'piece' : 'pieces'}`;
+    if (byWeight) {
+      const avg = parseFloat((pantry[key].size.match(/Avg\.\s*([\d.]+)\s*lbs?\b/i) || [])[1]);   // pounds only
+      if (avg && !Number.isInteger(qty)) return `about ${Math.round(qty * avg * 10) / 10} lb`;   // 0.75 of a 2 lb pack reads as "about 1.5 lb"
+      return `${qty} ${qty === 1 ? 'piece' : 'pieces'}`;
+    }
     const whole = Math.floor(qty + 1e-9), frac = Math.round((qty - whole) * 4) / 4;
     const fracTxt = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[frac] || (frac ? String(frac) : '');
     const n = (whole ? whole : '') + fracTxt;
@@ -482,7 +486,14 @@
           `<div class="filters"><label class="select"><span>Serves</span><select id="cServes"><option value="2"${draft.serves === 2 ? ' selected' : ''}>2</option><option value="4"${draft.serves !== 2 ? ' selected' : ''}>4</option></select></label></div>` +
           `<div class="amount-row"><input id="cNotes" class="label" type="text" placeholder="How to make it (optional)" value="${esc(draft.notes || '')}"></div>`
         : `<h3>${starHtml(draft.id)}${esc(draft.name)}</h3><p class="hint">${esc(THEME_NAMES[draft.theme] || draft.theme || '')} · serves ${draft.serves || 4}. Changes stick when you tap Save to card.</p>`;
-      if (draft.plate) html += `<div class="notes plate"><strong>Per serving: ${plateTxt(draft)}</strong>${draft.plate.text ? '<br>' + esc(draft.plate.text) : ''}</div>`;
+      if (draft.plate) {
+        // The guide is for the two adults. A full plate (6 oz of meat or more) is Brad's; Sarah's meat is her 16 oz a day against his 22.
+        const adult = draft.plate.meat >= 6, family = adult && draft.serves === 4 && draft.kind !== 'lunch';
+        const sarah = Math.round(draft.plate.meat * 16 / 22 * 2) / 2;
+        html += `<div class="notes plate"><strong>${adult ? "Brad's plate" : 'Per serving'}: ${plateTxt(draft)}</strong>${draft.plate.text ? '<br>' + esc(draft.plate.text) : ''}` +
+          (adult ? `<br>Sarah's plate: about ${slotNum(sarah)} oz of the meat.` : '') +
+          (family ? ` The kids aren't on the guide. The card buys regular kid portions for them, about 4 oz of meat each.` : '') + `</div>`;
+      }
       if (draft.notes) html += `<div class="notes">${esc(draft.notes)}</div>`;
       html += `<div class="group">` + draft.items.map(it => { const p = pantry[it.key]; if (!p) return ''; return `<div class="ing" data-key="${esc(it.key)}"><button type="button" class="ing-x" aria-label="remove">×</button><div><div class="ing-name">${esc(p.name)}</div><div class="ing-sub">${esc(p.size)} · ${money(price(it.key))} each</div></div><div class="stepper small"><button type="button" aria-label="less">−</button><span class="n">${packText(it.qty, it.key)}</span><button type="button" aria-label="more">+</button></div></div>`; }).join('') + `</div>`;
       html += `<div class="row-actions"><button type="button" class="btn ghost" id="cAdd">Add an ingredient</button></div>`;
