@@ -369,15 +369,10 @@ STOCK = {**{k: "never" for k in NEVER}, **{k: "check" for k in CHECK}}
 # Weekday lunch themes (Mon Kevin's/heat-and-eat, Tue bowls, Wed sandwiches, Thu quesadillas/Tex-Mex, Fri easy).
 LUNCH_THEME = {
     "heat": ["kevins-", "dal-"],
-    "bowl": ["beef-taco-rice-bowl-lunch", "korean-beef-bowl-lunch", "burger-bowl-lunch", "beef-broccoli-bowl-lunch", "greek-beef-bowl-lunch",
-             "steak-burrito-bowls", "turkey-taco-rice-bowls", "ham-fried-rice-bowls", "steak-salad", "chicken-cobb-salad"],
-    "sandwich": ["turkey-cheddar-sandwiches", "ham-swiss-sandwiches", "pbj-fruit", "grilled-cheese-tomato-soup", "blt-sourdough",
-                 "chicken-salad-sandwiches", "cuban-pressed-sandwiches", "turkey-swiss-melts", "tuna-melts", "turkey-ranch-wraps",
-                 "buffalo-chicken-wraps", "chicken-caesar-wraps", "italian-sub", "egg-salad-sandwiches", "turkey-avocado-club",
-                 "chicken-bacon-ranch-subs", "ham-egg-cheese-melts", "chicken-noodle-soup-ham-melts"],
-    "mex": ["cheese-quesadillas", "chicken-quesadillas-lunch", "taco-salad-lunch", "pizza-quesadillas", "bean-cheese-burritos", "chili-cheese-chip-bowls"],
-    "easy": ["plain-hot-dogs", "chili-cheese-dogs", "kids-turkey-cracker-plates", "kids-pizza-cracker-plates", "kids-pb-apple-plates",
-             "hummus-snack-board", "ham-cheese-roll-ups-kids", "deli-protein-boxes", "chicken-hummus-protein-boxes", "tuna-salad-cracker-plates"],
+    "bowl": [],
+    "sandwich": [],
+    "mex": [],
+    "easy": [],
 }
 def lunch_theme(card_id):
     for theme, ids in LUNCH_THEME.items():
@@ -418,40 +413,6 @@ for key, pid, name, size, section, aisle, list_price, price, flag, coupon in RAW
 
 meals = [
     {
-        "id": "ground-beef-tacos",
-        "name": "Ground Beef Tacos",
-        "kind": "recipe",
-        "theme": "tacos",
-        "serves": 4,
-        "items": [
-            {"key": "ground-beef", "qty": 1},
-            {"key": "taco-seasoning", "qty": 1},
-            {"key": "flour-tortillas", "qty": 0.5},
-            {"key": "shredded-cheddar", "qty": 1},
-            {"key": "sour-cream", "qty": 0.5},
-            {"key": "iceberg-lettuce", "qty": 0.5},
-            {"key": "roma-tomatoes", "qty": 3},
-            {"key": "salsa", "qty": 0.5},
-        ],
-        "notes": "Brown the beef with the seasoning packet. Everyone builds their own.",
-    },
-    {
-        "id": "spaghetti-meat-sauce",
-        "name": "Spaghetti with Meat Sauce",
-        "kind": "recipe",
-        "theme": "pasta",
-        "serves": 4,
-        "items": [
-            {"key": "spaghetti", "qty": 1},
-            {"key": "ground-beef", "qty": 1},
-            {"key": "marinara", "qty": 2},
-            {"key": "yellow-onions", "qty": 0.25},
-            {"key": "parmesan", "qty": 0.25},
-            {"key": "garlic-bread", "qty": 1},
-        ],
-        "notes": "Brown beef with half a diced onion, add both jars of sauce, simmer while the pasta cooks. Garlic bread in the oven.",
-    },
-    {
         "id": "kevins-chicken-broccoli-rice",
         "name": "Kevin's Korean BBQ Chicken, Broccoli, Rice",
         "kind": "heat-and-add",
@@ -474,17 +435,6 @@ meals = [
             {"key": "protein-shakes", "qty": 1},
         ],
         "notes": "One can. 20g protein.",
-    },
-    {
-        "id": "frozen-pizza-night",
-        "name": "Frozen Pizza Night",
-        "kind": "repeat",
-        "theme": "pizza",
-        "serves": 4,
-        "items": [
-            {"key": "frozen-pizza", "qty": 2},
-        ],
-        "notes": "Two pizzas feeds four. Coupon is $1 off each in the HEB app.",
     },
 ]
 

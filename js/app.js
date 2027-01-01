@@ -3,7 +3,7 @@
   'use strict';
 
   const DAYS = [
-    { id: 'sun', name: 'Sun', emoji: '🥘', theme: 'Church potluck', buckets: ['potluck', 'pizza', 'bbq'] },
+    { id: 'sun', name: 'Sun', emoji: '🍗', theme: 'Pizza or BBQ', buckets: ['pizza', 'bbq'] },
     { id: 'mon', name: 'Mon', emoji: '🥡', theme: 'Easy or out', buckets: ['easy'] },
     { id: 'tue', name: 'Tue', emoji: '🌮', theme: 'Tacos', buckets: ['tacos'] },
     { id: 'wed', name: 'Wed', emoji: '🍝', theme: 'Pasta or pork', buckets: ['pasta', 'pork'] },
@@ -12,7 +12,7 @@
     { id: 'sat', name: 'Sat', emoji: '🍕', theme: 'Pizza or BBQ', buckets: ['pizza', 'bbq'] },
   ];
   const THEME_NAMES = {
-    potluck: 'Dish to bring', easy: 'Easy', tacos: 'Tacos', pasta: 'Pasta', pork: 'Pork',
+    easy: 'Easy', tacos: 'Tacos', pasta: 'Pasta', pork: 'Pork',
     'meat-and-three': 'Meat and three', pizza: 'Pizza', bbq: 'BBQ', wildcard: 'Any night', breakfast: 'Breakfast', lunch: 'Lunch',
   };
   // Weekday lunches have a theme, like dinners. Fill picks from the day's theme.
@@ -78,14 +78,14 @@
   const MEALQ_KEY = 'hmp.mealq.v1';   // card saves that haven't reached the database yet
   const readJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
   const writeJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } };
-  let mealsSeen = 0;
+  let mealsSeen = 0, mealsLoaded = false;   // mealsLoaded: this phone has heard back from the database about family-made cards
   async function loadRemoteMeals() {
     try {
       const r = await fetch(remoteUrl('meals'), { cache: 'no-store' }); if (!r.ok) return;
       const custom = (await r.json()) || {};
       const queued = readJson(MEALQ_KEY, {});
       for (const [id, card] of Object.entries(queued)) custom[id] = card;   // an unsent local save beats the database copy
-      overlayMeals(custom); writeJson(MEALS_KEY, custom); mealsSeen = plan.mealsVersion || 0;
+      overlayMeals(custom); writeJson(MEALS_KEY, custom); mealsSeen = plan.mealsVersion || 0; mealsLoaded = true;
       render();
     } catch (e) { /* offline: local cache stands */ }
   }
@@ -121,7 +121,7 @@
     p.days = p.days || {}; for (const d of DAYS) if (p.days[d.id] === undefined) p.days[d.id] = null;
     if (!p.checklist || !Object.keys(p.checklist).length) p.checklist = { ...checklistDoc.defaults };
     p.have = p.have || []; p.packs = p.packs || {}; p.extras = p.extras || {}; p.lunches = p.lunches || {}; p.breakfasts = p.breakfasts || {}; p.itemGroups = p.itemGroups || {}; p.favorites = p.favorites || {}; p.lunchDays = p.lunchDays || {}; p.breakfastDays = p.breakfastDays || {}; p.need = p.need || {};
-    p.budget = Number(p.budget || 0); p.potluckTheme = p.potluckTheme || '';
+    p.budget = Number(p.budget || 0); delete p.potluckTheme;
     if (p.updatedAt) p.syncedOnce = true;
     return p;
   }
@@ -146,7 +146,7 @@
     const ha = new Set(a.have || []), hb = new Set(b.have || []);
     for (const k of hb) if (!ha.has(k)) out.push(['have+', k]);
     for (const k of ha) if (!hb.has(k)) out.push(['have-', k]);
-    for (const k of ['spent', 'budget', 'potluckTheme', 'weekOf', 'mealsVersion']) if (!same(a[k], b[k])) out.push([k]);
+    for (const k of ['spent', 'budget', 'weekOf', 'mealsVersion']) if (!same(a[k], b[k])) out.push([k]);
     return out;
   }
   function applyPaths(from, to, paths) {
@@ -243,7 +243,7 @@
   // Past weeks live under families/<key>/weeks/<weekOf>. Saved on the phone first, sent up in the background.
   function archiveWeek() {
     const t = totals();
-    const snap = { weekOf: plan.weekOf, days: structuredClone(plan.days), lunchDays: structuredClone(plan.lunchDays || {}), breakfastDays: structuredClone(plan.breakfastDays || {}), potluckTheme: plan.potluckTheme, budget: plan.budget, spent: plan.spent, groceries: Math.round(t.groceries * 100) / 100, out: t.out, cats: spendBySection(t), savedAt: Date.now() };
+    const snap = { weekOf: plan.weekOf, days: structuredClone(plan.days), lunchDays: structuredClone(plan.lunchDays || {}), breakfastDays: structuredClone(plan.breakfastDays || {}), budget: plan.budget, spent: plan.spent, groceries: Math.round(t.groceries * 100) / 100, out: t.out, cats: spendBySection(t), savedAt: Date.now() };
     try { localStorage.setItem('hmp.week.' + plan.weekOf, JSON.stringify(snap)); localStorage.setItem('hmp.weekq.' + plan.weekOf, '1'); } catch (e) { /* ignore */ }
     flushWeekQueue();
   }
@@ -286,6 +286,11 @@
   };
   const pillsFor = keys => keys.reduce((a, k) => { const f = flagsFor(k); a.sale = a.sale || f.sale; if (f.coupon && !a.coupon) { a.coupon = true; a.couponLabel = f.couponLabel; } return a; }, {});
   // Favorites: a star on any card. Lives on the plan so both phones share it; never cleared by a new week.
+  // A day or slot that points at a card that's been deleted counts as empty.
+  const gone = d => !!(d && d.mealId && d.type !== 'out' && !meals[d.mealId]);
+  // Fill may only write over such a slot once the family's own cards have loaded, so a card that's just late never gets replaced.
+  const refill = d => gone(d) && mealsLoaded;
+  const nameOf = id => (meals[id] || {}).name || String(id || '').replace(/-lunch$/, '').replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
   const isFav = id => !!(plan.favorites && plan.favorites[id]);
   const favFirst = (a, b) => (isFav(b.id) - isFav(a.id)) || a.name.localeCompare(b.name);
   const starHtml = id => `<span class="star${isFav(id) ? ' on' : ''}" role="button" tabindex="0" aria-label="${isFav(id) ? 'Remove from favorites' : 'Add to favorites'}" data-fav="${esc(id)}">${isFav(id) ? '★' : '☆'}</span>`;
@@ -462,12 +467,12 @@
     opts = opts || {};
     const isNew = !mealId;
     const draft = isNew ? { id: '', name: '', kind: opts.kind || 'dinner', theme: opts.theme || 'wildcard', serves: 4, items: [], notes: '' } : JSON.parse(JSON.stringify(meals[mealId]));
-    const KINDS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['potluck', 'Potluck dish']];
+    const KINDS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner']];
     const THEMES = Object.entries(THEME_NAMES);
     const paint = () => {
       let html = isNew
         ? `<h3>New card</h3><div class="amount-row"><input id="cName" class="label" type="text" placeholder="What is it? (Chicken thighs and rice)" value="${esc(draft.name)}"></div>` +
-          `<div class="filters"><label class="select"><span>Meal</span><select id="cKind">${KINDS.map(([k, l]) => `<option value="${k}"${draft.kind === k || (k === 'dinner' && !['breakfast', 'lunch', 'potluck'].includes(draft.kind)) ? ' selected' : ''}>${l}</option>`).join('')}</select></label>` +
+          `<div class="filters"><label class="select"><span>Meal</span><select id="cKind">${KINDS.map(([k, l]) => `<option value="${k}"${draft.kind === k || (k === 'dinner' && !['breakfast', 'lunch'].includes(draft.kind)) ? ' selected' : ''}>${l}</option>`).join('')}</select></label>` +
           `<label class="select"><span>Night</span><select id="cTheme">${THEMES.map(([k, l]) => `<option value="${k}"${draft.theme === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>` +
           `<div class="filters"><label class="select"><span>Serves</span><select id="cServes"><option value="2"${draft.serves === 2 ? ' selected' : ''}>2</option><option value="4"${draft.serves !== 2 ? ' selected' : ''}>4</option></select></label></div>` +
           `<div class="amount-row"><input id="cNotes" class="label" type="text" placeholder="How to make it (optional)" value="${esc(draft.notes || '')}"></div>`
@@ -501,7 +506,7 @@
       body.querySelector('#cSave').addEventListener('click', async () => {
         if (isNew && !draft.name.trim()) { toast('Give it a name'); body.querySelector('#cName').focus(); return; }
         if (!draft.items.length) { toast('A card needs at least one ingredient'); return; }
-        if (isNew) { let id = slug(draft.name); while (meals[id]) id += '-2'; draft.id = id; draft.name = draft.name.trim(); if (draft.kind === 'potluck') { draft.kind = 'recipe'; draft.theme = 'potluck'; } }
+        if (isNew) { let id = slug(draft.name); while (meals[id]) id += '-2'; draft.id = id; draft.name = draft.name.trim(); }
         const ok = await saveMealCard(draft);
         if (isNew && opts.putOn) plan.days[opts.putOn] = { type: 'meal', mealId: draft.id, dropped: [], qty: {}, added: [] };
         if (isNew && opts.group) plan[opts.group][draft.id] = 1;
@@ -538,8 +543,8 @@
       btn.type = 'button'; btn.className = 'day' + (d && d.type === 'out' ? ' is-out' : '');
       btn.dataset.day = day.id;
       let mealHtml, priceHtml;
-      if (!d) {
-        mealHtml = `<div class="day-meal empty">Tap to pick dinner</div>`;
+      if (!d || gone(d)) {
+        mealHtml = `<div class="day-meal empty">${d ? 'That card was removed. Tap to pick dinner' : 'Tap to pick dinner'}</div>`;
         priceHtml = `<div class="day-price">&nbsp;</div>`;
       } else if (d.type === 'out') {
         mealHtml = `<div class="day-meal">${esc(d.label || 'Eat out')}</div><div class="day-sub">Eating out</div>`;
@@ -551,14 +556,14 @@
         mealHtml = `<div class="day-meal">${m && isFav(m.id) ? '<span class="star on mini">★</span>' : ''}${esc(m ? m.name : d.mealId)}${pillHtml(p)}</div><div class="day-sub">${m ? (m.minutes ? m.minutes + ' min · ' : '') + m.items.length + (m.items.length === 1 ? ' item' : ' items') : ''}</div>`;
         priceHtml = `<div class="day-price">${money(dayCost(d))}</div>`;
       }
-      const themeLabel = day.id === 'sun' && plan.potluckTheme ? `${day.theme}: ${esc(plan.potluckTheme)}` : day.theme;
+      const themeLabel = day.theme;
       btn.innerHTML = `<div class="day-emoji" aria-hidden="true">${d && d.type === 'out' ? '🚗' : day.emoji}</div><div class="day-main"><div class="day-head"><span class="day-name">${day.name}</span><span class="day-theme">${themeLabel}</span></div>${mealHtml}</div>${priceHtml}<span class="grip" aria-label="drag to move">⠿</span>`;
-      if (!d) btn.classList.add('is-empty');
+      if (!d || gone(d)) btn.classList.add('is-empty');
       btn.addEventListener('click', () => openDay(day.id));
       li.appendChild(btn); ol.appendChild(li);
     }
-    const empties = DAYS.filter(day => !plan.days[day.id] && day.buckets.length);
-    const lunchEmpties = LUNCH_DAYS.filter(ld => ld.bucket && !(plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId));
+    const empties = DAYS.filter(day => (!plan.days[day.id] || refill(plan.days[day.id])) && day.buckets.length);
+    const lunchEmpties = LUNCH_DAYS.filter(ld => ld.bucket && (!(plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId) || refill(plan.lunchDays[ld.id])));
     const bar = $('weekTools');
     if (bar) {
       const nFill = empties.length + lunchEmpties.length;
@@ -573,7 +578,7 @@
     const used = new Set(DAYS.map(d => plan.days[d.id] && plan.days[d.id].mealId).filter(Boolean));
     let n = 0;
     for (const day of DAYS) {
-      if (plan.days[day.id] || !day.buckets.length) continue;
+      if ((plan.days[day.id] && !refill(plan.days[day.id])) || !day.buckets.length) continue;
       const pool = Object.values(meals).filter(m => day.buckets.includes(m.theme) && !['breakfast', 'lunch'].includes(m.kind) && !used.has(m.id));
       if (!pool.length) continue;
       const favs = pool.filter(x => isFav(x.id));
@@ -584,7 +589,7 @@
     let nl = 0;
     const usedL = new Set(LUNCH_DAYS.map(ld => plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId).filter(Boolean));
     for (const ld of LUNCH_DAYS) {
-      if (!ld.bucket || (plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId)) continue;
+      if (!ld.bucket || (plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId && !refill(plan.lunchDays[ld.id]))) continue;
       const pool = Object.values(meals).filter(m => m.kind === 'lunch' && m.lunchTheme === ld.bucket && !usedL.has(m.id));
       if (!pool.length) continue;
       const favs = pool.filter(m => isFav(m.id));
@@ -606,7 +611,7 @@
   }
   function renderChecklist() {
     const t = totals();
-    const planned = DAYS.filter(d => plan.days[d.id]).length;
+    const planned = DAYS.filter(d => plan.days[d.id] && !gone(plan.days[d.id])).length;
     $('sumDinners').textContent = `${planned} of 7 · ${money(DAYS.reduce((s, d) => s + dayCost(plan.days[d.id]), 0))}`;
     $('foldDinners').setAttribute('aria-expanded', isOpen('dinners')); $('bodyDinners').classList.toggle('hidden', !isOpen('dinners'));
     const count = Object.values(plan.checklist).filter(q => q > 0).length + Object.values(plan.lunches).filter(q => q > 0).length + Object.values(plan.breakfasts).filter(q => q > 0).length;
@@ -702,7 +707,7 @@
   function openLunchDay(id, kind) {
     kind = kind || 'lunch'; const cfg = SLOTS[kind]; const store = plan[cfg.store];
     const ld = cfg.days.find(x => x.id === id); const l = store[id];
-    const cur = l && l.mealId;
+    const cur = l && meals[l.mealId] ? l.mealId : null;
     const defServes = ld.serves || (kind === 'lunch' ? 2 : 0);
     const all = Object.values(meals).filter(m => m.kind === kind).sort(favFirst);
     const themed = ld.bucket ? all.filter(m => m.lunchTheme === ld.bucket) : [], rest = ld.bucket ? all.filter(m => m.lunchTheme !== ld.bucket) : all;
@@ -884,13 +889,12 @@
 
   function openDay(dayId) {
     const day = DAYS.find(d => d.id === dayId); const d = plan.days[dayId];
-    const currentMeal = d && d.type === 'meal' ? d.mealId : null;
+    const currentMeal = d && d.type === 'meal' && meals[d.mealId] ? d.mealId : null;
     const all = Object.values(meals).filter(m => !['breakfast', 'lunch'].includes(m.kind)).sort(favFirst);
     const themed = all.filter(m => day.buckets.includes(m.theme));
     const wild = all.filter(m => !day.buckets.includes(m.theme));
-    let html = `<h3>${day.name}: ${day.theme}</h3><p class="hint">${day.id === 'sun' ? 'Pick the dish to bring.' : 'Tap a dinner.'}</p>`;
-    if (day.id === 'sun') html += `<div class="bucket-title">This week's theme from church</div><div class="amount-row"><input id="potluckTheme" class="label" type="text" placeholder="Mexican, soups, breakfast for dinner..." value="${esc(plan.potluckTheme || '')}"></div>`;
-    html += `<div class="row-actions">${currentMeal ? '<button type="button" class="btn" id="editMeal">Edit ingredients for this week</button>' : ''}<button type="button" class="btn ghost" id="newMeal">New ${day.id === 'sun' ? 'dish' : 'dinner'}</button></div>`;
+    let html = `<h3>${day.name}: ${day.theme}</h3><p class="hint">Tap a dinner.</p>`;
+    html += `<div class="row-actions">${currentMeal ? '<button type="button" class="btn" id="editMeal">Edit ingredients for this week</button>' : ''}<button type="button" class="btn ghost" id="newMeal">New dinner</button></div>`;
     html += `<input class="search" id="dayFind" type="search" placeholder="Search ${all.length} dinners" autocomplete="off">`;
     if (day.buckets.length) {
       html += `<div class="bucket-title">${day.buckets.map(b => THEME_NAMES[b]).join(' / ')}</div>`;
@@ -912,15 +916,13 @@
       const q = find.value.trim().toLowerCase();
       body.querySelectorAll('[data-meal]').forEach(b => { b.style.display = !q || b.textContent.toLowerCase().includes(q) ? '' : 'none'; });
     });
-    const themeInput = body.querySelector('#potluckTheme');
-    if (themeInput) themeInput.addEventListener('input', e => { plan.potluckTheme = e.target.value.trim(); persist(); renderWeek(); });
     body.querySelectorAll('[data-meal]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.meal;
       if (id === currentMeal) return openMealEditor(dayId);
       plan.days[dayId] = { type: 'meal', mealId: id, dropped: [], qty: {} }; save(); closeSheet();
     }));
     const edit = body.querySelector('#editMeal'); if (edit) edit.addEventListener('click', () => openMealEditor(dayId));
-    body.querySelector('#newMeal').addEventListener('click', () => openCardEditor(null, { kind: day.id === 'sun' ? 'potluck' : 'dinner', theme: day.buckets[0] || 'wildcard', putOn: dayId }));
+    body.querySelector('#newMeal').addEventListener('click', () => openCardEditor(null, { kind: 'dinner', theme: day.buckets[0] || 'wildcard', putOn: dayId }));
     body.querySelector('#outAmount').addEventListener('input', saveOut);
     body.querySelector('#outLabel').addEventListener('input', saveOut);
     body.querySelector('#setOut').addEventListener('click', () => { saveOut(); closeSheet(); });
@@ -1067,7 +1069,7 @@
       archiveWeek();
       plan.weekOf = nextSunday();
       for (const day of DAYS) plan.days[day.id] = null;
-      plan.have = []; plan.packs = {}; plan.extras = {}; plan.need = {}; plan.lunchDays = {}; plan.breakfastDays = {}; plan.spent = null; plan.potluckTheme = ''; save(); closeSheet(); toast('New week');
+      plan.have = []; plan.packs = {}; plan.extras = {}; plan.need = {}; plan.lunchDays = {}; plan.breakfastDays = {}; plan.spent = null; save(); closeSheet(); toast('New week');
     });
   });
 
@@ -1077,7 +1079,7 @@
     const lines = [`Dinner, week of ${plan.weekOf}`];
     for (const day of DAYS) {
       const d = plan.days[day.id];
-      lines.push(`${day.name}: ${!d ? 'nothing yet' : d.type === 'out' ? `${d.label} (${money(d.amount)})` : (meals[d.mealId] || {}).name || d.mealId}`);
+      lines.push(`${day.name}: ${!d || gone(d) ? 'nothing yet' : d.type === 'out' ? `${d.label} (${money(d.amount)})` : nameOf(d.mealId)}`);
     }
     lines.push('', `Groceries about ${money(t.groceries)}, eating out ${money(t.out)}, budget ${money(plan.budget)}`);
     return lines.join('\n');
@@ -1126,16 +1128,16 @@
     let html = `<h3>Past weeks</h3>` + spendingChart(weeks) + `<div class="bucket-title">Tap a week to reuse its dinners</div>`;
     for (const w of weeks) {
       const wk = new Date(w.weekOf + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-      const dinners = DAYS.map(day => { const d = w.days && w.days[day.id]; return !d ? null : d.type === 'out' ? `${day.name} ${d.label}` : `${day.name} ${(meals[d.mealId] || {}).name || d.mealId}`; }).filter(Boolean);
-      html += `<button type="button" class="option" data-week="${esc(w.weekOf)}"><div><div class="option-name">Week of ${wk}${w.potluckTheme ? ' · potluck: ' + esc(w.potluckTheme) : ''}</div>` +
+      const dinners = DAYS.map(day => { const d = w.days && w.days[day.id]; return !d ? null : d.type === 'out' ? `${day.name} ${d.label}` : `${day.name} ${nameOf(d.mealId)}`; }).filter(Boolean);
+      html += `<button type="button" class="option" data-week="${esc(w.weekOf)}"><div><div class="option-name">Week of ${wk}</div>` +
         `<div class="option-sub">${esc(dinners.join(' · ') || 'nothing planned')}</div></div>` +
         `<div class="option-price">${money(w.groceries || 0)}${w.spent != null ? `<div class="li-sub">spent ${money(w.spent)}</div>` : ''}</div></button>`;
     }
     body.innerHTML = html;
     body.querySelectorAll('[data-week]').forEach(b => b.addEventListener('click', () => {
       const w = weeks.find(x => x.weekOf === b.dataset.week);
-      const planned = DAYS.filter(day => plan.days[day.id]).length;
-      const doCopy = () => { for (const day of DAYS) plan.days[day.id] = w.days && w.days[day.id] ? structuredClone(w.days[day.id]) : null; if (w.lunchDays) plan.lunchDays = structuredClone(w.lunchDays); if (w.breakfastDays) plan.breakfastDays = structuredClone(w.breakfastDays); plan.potluckTheme = w.potluckTheme || ''; save(); closeSheet(); toast('Copied that week\'s dinners'); };
+      const planned = DAYS.filter(day => plan.days[day.id] && !gone(plan.days[day.id])).length;
+      const doCopy = () => { for (const day of DAYS) plan.days[day.id] = w.days && w.days[day.id] ? structuredClone(w.days[day.id]) : null; if (w.lunchDays) plan.lunchDays = structuredClone(w.lunchDays); if (w.breakfastDays) plan.breakfastDays = structuredClone(w.breakfastDays); save(); closeSheet(); toast('Copied that week\'s dinners'); };
       if (!planned) return doCopy();
       body.innerHTML = `<h3>Replace this week's dinners?</h3><p class="hint">You already have ${planned} night${planned > 1 ? 's' : ''} planned. Copying replaces them with the week of ${esc(w.weekOf)}. Your have-its and list tweaks stay.</p><div class="row-actions"><button type="button" class="btn danger" id="copyYes">Replace</button><button type="button" class="btn ghost" id="copyNo">Keep mine</button></div>`;
       body.querySelector('#copyYes').addEventListener('click', doCopy);

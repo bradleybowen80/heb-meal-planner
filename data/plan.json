@@ -5,8 +5,8 @@
   "days": {
     "sun": null,
     "mon": { "type": "out", "label": "Eat out", "amount": 45 },
-    "tue": { "type": "meal", "mealId": "ground-beef-tacos", "dropped": [], "qty": {} },
-    "wed": { "type": "meal", "mealId": "spaghetti-meat-sauce", "dropped": [], "qty": {} },
+    "tue": null,
+    "wed": null,
     "thu": { "type": "meal", "mealId": "kevins-chicken-broccoli-rice", "dropped": [], "qty": {} },
     "fri": { "type": "out", "label": "Eat out", "amount": 60 },
     "sat": null
