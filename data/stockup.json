@@ -1,0 +1,19 @@
+{
+  "about": "Can't-pass-up meat deals for the deep freezer. Filled in by hand during a price and ad refresh: read the weekly ad meat section at Main St and list anything at or under the per-pound limits in rules. An empty deals list hides the banner.",
+  "rules": {
+    "perLbAtOrUnder": {
+      "whole chicken, leg quarters, drumsticks": 0.99,
+      "bone-in thighs or breasts": 1.29,
+      "boneless chicken": 1.99,
+      "pork butt, shoulder or loin": 1.49,
+      "pork ribs": 1.99,
+      "brisket": 2.49,
+      "chuck or other beef roast": 3.99,
+      "ground beef": 2.99,
+      "steaks (strip, ribeye, sirloin)": 6.99
+    },
+    "also": "Anything in the meat ad marked half off or better, whatever the price."
+  },
+  "checked": null,
+  "deals": []
+}

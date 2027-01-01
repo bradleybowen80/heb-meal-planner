@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=54">
+<link rel="stylesheet" href="css/app.css?v=55">
 </head>
 <body>
 
@@ -36,6 +36,7 @@
 
 <main>
   <section class="view" id="viewPlan">
+    <div id="stockup"></div>
     <div class="pulled" id="pulled"></div>
     <button class="fold" id="foldDinners" type="button" data-fold="dinners"><span class="chev">▾</span><span class="fold-title">Dinners</span><span class="fold-sum" id="sumDinners"></span></button>
     <div id="bodyDinners">
@@ -76,6 +77,7 @@
   <section class="view hidden" id="viewDeals">
     <h2 class="section-title">On sale this week</h2>
     <p class="section-hint" id="dealsMeta"></p>
+    <div id="stockupDeals"></div>
     <div id="deals"></div>
   </section>
 
@@ -165,6 +167,6 @@
 
 <div class="toast hidden" id="toast"></div>
 
-<script src="js/app.js?v=54"></script>
+<script src="js/app.js?v=55"></script>
 </body>
 </html>

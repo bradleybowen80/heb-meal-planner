@@ -489,5 +489,16 @@ out = Path(__file__).resolve().parent.parent / "data"
 out.mkdir(exist_ok=True)
 (out / "pantry.json").write_text(json.dumps({"store": STORE, "sectionOrder": SECTION_ORDER, "items": pantry}, indent=2) + "\n")
 (out / "meals.json").write_text(json.dumps({"meals": meals}, indent=2) + "\n")
-(out / "prices.json").write_text(json.dumps({"store": STORE, "pulled": PULL_DATE, "prices": prices}, indent=2) + "\n")
+# Latest price pull. A refresh writes tools/price_pulls.json (one record per product id) and this lays it over the
+# prices typed into RAW above, so rebuilding cards never rolls prices back to an older pull.
+pulls_file = Path(__file__).resolve().parent / "price_pulls.json"
+pulled_on = PULL_DATE
+if pulls_file.exists():
+    pulls = json.loads(pulls_file.read_text())
+    for pid, rec in pulls["prices"].items():
+        if pid in prices:
+            prices[pid] = {**price_rec(rec["aisle"] or prices[pid]["aisle"], rec["listPrice"], rec["price"], rec["flag"], rec["coupon"]),
+                           "available": rec["available"], "pulled": pulls["pulled"]}
+    if all(pr["pulled"] >= pulls["pulled"] for pr in prices.values()): pulled_on = pulls["pulled"]
+(out / "prices.json").write_text(json.dumps({"store": STORE, "pulled": pulled_on, "prices": prices}, indent=2) + "\n")
 print(f"wrote {len(pantry)} pantry items, {len(meals)} meals, {len(prices)} prices")

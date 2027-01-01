@@ -37,6 +37,8 @@
   const [pantryDoc, mealsDoc, pricesDoc, checklistDoc, planSeed] = await Promise.all(
     ['pantry', 'meals', 'prices', 'checklist', 'plan'].map(n => fetch(`data/${n}.json`, { cache: 'no-cache' }).then(r => r.json()))
   );
+  // Freezer stock-up deals from the last ad refresh. Optional: the app works the same without the file.
+  const stockupDoc = await fetch('data/stockup.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null) || { deals: [] };
   // Each pantry item lists its products in order of preference. This week's pick: the first in-stock
   // product that's on sale or price-cut, otherwise the first in-stock one. `why` explains a non-default pick.
   const rawPrices = pricesDoc.prices;   // keyed by H-E-B product id
@@ -535,7 +537,7 @@
 
   function render() {
     if ((plan.mealsVersion || 0) > mealsSeen) { mealsSeen = plan.mealsVersion; loadRemoteMeals(); }
-    renderHeader(); renderWeek(); renderChecklist(); renderList(); renderDeals(); renderCatalog(); renderPulled();
+    renderHeader(); renderWeek(); renderChecklist(); renderList(); renderDeals(); renderCatalog(); renderPulled(); renderStockup();
   }
 
   function renderHeader() {
@@ -842,6 +844,16 @@
     if (document.activeElement !== spent) spent.value = plan.spent == null ? '' : plan.spent;
     $('spentDiff').textContent = plan.spent == null ? 'Enter the receipt total after the trip to see how close the estimate was.' :
       `Estimate ${money(t.groceries)} · actual ${money(plan.spent)} · ${plan.spent > t.groceries ? 'over by ' + money(plan.spent - t.groceries) : 'under by ' + money(t.groceries - plan.spent)}`;
+  }
+  // Can't-pass-up meat prices for the deep freezer, shown at the top of Plan and Deals until the deal ends.
+  function renderStockup() {
+    const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const live = (stockupDoc.deals || []).filter(x => x && x.name && (!x.ends || x.ends >= today));
+    const ends = x => x.ends ? ' · through ' + new Date(x.ends + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : '';
+    const html = !live.length ? '' : `<div class="stockup"><div class="su-title">🧊 Stock up the freezer</div>` + live.map(x =>
+      `<div class="su-row"><div><div class="su-name">${esc(x.name)}</div><div class="su-sub">${esc(x.note || '')}${ends(x)}</div></div>` +
+      `<div class="su-price">${x.was ? `<span class="was">${money(x.was)}</span>` : ''}${money(x.price)}${x.unit ? '<small>/' + esc(x.unit) + '</small>' : ''}</div></div>`).join('') + `</div>`;
+    for (const id of ['stockup', 'stockupDeals']) { const el = $(id); if (el) el.innerHTML = html; }
   }
   function renderPulled() {
     const pulled = new Date(pricesDoc.pulled + 'T12:00:00'); const today = new Date(); today.setHours(12, 0, 0, 0); const days = Math.round((today - pulled) / 864e5);

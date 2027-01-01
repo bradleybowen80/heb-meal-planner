@@ -256,6 +256,39 @@
       "notes": "Practice-night dinner. Season the thighs with whatever is on hand (lemon pepper works). Air fryer 400\u00b0 for 16 to 18 minutes. Rice pouches take 90 seconds in the microwave, broccoli steams in its bag."
     },
     {
+      "id": "rotisserie-chicken-night",
+      "name": "Rotisserie Chicken Night",
+      "kind": "heat-and-add",
+      "theme": "easy",
+      "tags": [
+        "practice night",
+        "store bought"
+      ],
+      "serves": 4,
+      "minutes": 10,
+      "items": [
+        {
+          "key": "rotisserie-chicken",
+          "qty": 1
+        },
+        {
+          "key": "ready-rice",
+          "qty": 2
+        },
+        {
+          "key": "broccoli-florets",
+          "qty": 2
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0,
+        "text": "About 6 oz pulled chicken (8 oz raw), 1 cup rice (2 carb), broccoli free. Eating the skin adds up to 1 fat."
+      },
+      "notes": "Grab a hot rotisserie chicken from Costco or H-E-B. If it comes from Costco, tap Have it on the chicken line so it stays off the H-E-B list. Pull the meat, microwave the rice pouches 90 seconds, steam the broccoli in its bag. Leftover chicken makes quesadillas or rice bowls for lunch."
+    },
+    {
       "id": "ground-beef-tacos",
       "name": "Ground Beef Tacos",
       "kind": "recipe",
