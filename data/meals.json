@@ -20,7 +20,13 @@
           "qty": 0.25
         }
       ],
-      "notes": "Two 16 oz trays feeds four (one tray is about 2 servings). Chicken heats in a pan in 5 minutes. Broccoli steams in its bag. Rice in the cooker. Where to find it: H-E-B Main St, On the Right Edge of Meal Simple. Pinned from heb.com in October; not re-checked since."
+      "notes": "Two 16 oz trays feeds four (one tray is about 2 servings). Chicken heats in a pan in 5 minutes. Broccoli steams in its bag. Rice in the cooker. Where to find it: H-E-B Main St, On the Right Edge of Meal Simple. Pinned from heb.com in October; not re-checked since.",
+      "plate": {
+        "meat": 6.0,
+        "carb": 2.5,
+        "fat": 0.5,
+        "text": "About a third of the two trays (two 5 oz label servings, 40 g protein, counted as about 6 oz meat), 1 cup rice (2 carb), sauce 0.5 carb and 0.5 fat, broccoli free. Estimated from the nutrition label."
+      }
     },
     {
       "id": "slate-shake",
@@ -1156,7 +1162,13 @@
           "qty": 0.5
         }
       ],
-      "notes": "Two packs feeds four. Chicken and sauce heat in a skillet in about 8 minutes. Rice in the cooker, green beans steamed with butter. Where to find it: H-E-B Main St, On the Right Edge of Meal Simple. Pinned from heb.com in October; not re-checked since."
+      "notes": "Two packs feeds four. Chicken and sauce heat in a skillet in about 8 minutes. Rice in the cooker, green beans steamed with butter. Where to find it: H-E-B Main St, On the Right Edge of Meal Simple. Pinned from heb.com in October; not re-checked since.",
+      "plate": {
+        "meat": 6.0,
+        "carb": 2.5,
+        "fat": 1.5,
+        "text": "About a third of the two trays (two 5 oz label servings, 40 g protein, counted as about 6 oz meat), 1 cup rice (2 carb), sauce 0.5 carb and 1.5 fat, green beans free. Estimated from the nutrition label."
+      }
     },
     {
       "id": "kevins-orange-chicken",
@@ -1183,7 +1195,13 @@
           "qty": 1
         }
       ],
-      "notes": "Two packs feeds four. Crisp the chicken in a skillet or air fryer, toss with the orange sauce. Microwave the stir-fry veggies. Serve over rice. Where to find it: H-E-B Main St, On the Right Edge of Meal Simple. Pinned from heb.com in October; not re-checked since."
+      "notes": "Two packs feeds four. Crisp the chicken in a skillet or air fryer, toss with the orange sauce. Microwave the stir-fry veggies. Serve over rice. Where to find it: H-E-B Main St, On the Right Edge of Meal Simple. Pinned from heb.com in October; not re-checked since.",
+      "plate": {
+        "meat": 6.0,
+        "carb": 3.0,
+        "fat": 0.5,
+        "text": "About a third of the two trays (two 5 oz label servings, 40 g protein, counted as about 6 oz meat), 1 cup rice (2 carb), sauce 1 carb and 0.5 fat, stir-fry vegetables free. Estimated from the nutrition label."
+      }
     },
     {
       "id": "taco-beef-rice-bowls-lunch",
@@ -1531,7 +1549,14 @@
         }
       ],
       "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 4.0,
+        "carb": 1.0,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 28 g protein (counted as about 4 oz meat), 31 g carbs (1 carb), 13 g fat (1 fat). Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "kevins-bolognese-bowls-lunch",
@@ -1551,7 +1576,14 @@
         }
       ],
       "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 3.0,
+        "carb": 1.5,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 20 g protein (counted as about 3 oz meat), 33 g carbs (1.5 carb), 12 g fat (1 fat). Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "kevins-butter-bowls-lunch",
@@ -1571,7 +1603,14 @@
         }
       ],
       "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 4.5,
+        "carb": 1.0,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 30 g protein (counted as about 4.5 oz meat), 27 g carbs (1 carb), 10 g fat (1 fat). Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "kevins-teriyaki-bowls-lunch",
@@ -1591,7 +1630,14 @@
         }
       ],
       "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 3.5,
+        "carb": 0.5,
+        "fat": 0.5,
+        "text": "One bowl each. Label: 25 g protein (counted as about 3.5 oz meat), 17 g carbs (0.5 carb), 4.5 g fat (0.5 fat). Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "kevins-mushroom-bowls-lunch",
@@ -1611,7 +1657,14 @@
         }
       ],
       "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 3.5,
+        "carb": 1.0,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 25 g protein (counted as about 3.5 oz meat), 30 g carbs (1 carb), 10 g fat (1 fat). Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "kevins-korean-bowls-lunch",
@@ -1631,7 +1684,14 @@
         }
       ],
       "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 3.0,
+        "carb": 1.5,
+        "fat": 0.5,
+        "text": "One bowl each. Label: 21 g protein (counted as about 3 oz meat), 43 g carbs (1.5 carb), 4.5 g fat (0.5 fat). Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "kevins-parmesan-bowls-lunch",
@@ -1651,7 +1711,14 @@
         }
       ],
       "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 5.0,
+        "carb": 0.5,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 34 g protein (counted as about 5 oz meat), 10 g carbs (0.5 carb), 10 g fat (1 fat). Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "kevins-orange-bowls-lunch",
@@ -1671,7 +1738,14 @@
         }
       ],
       "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 3.0,
+        "carb": 1.5,
+        "fat": 0.5,
+        "text": "One bowl each. Label: 21 g protein (counted as about 3 oz meat), 42 g carbs (1.5 carb), 3 g fat (0.5 fat). Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "kevins-thai-bowls-lunch",
@@ -1691,7 +1765,14 @@
         }
       ],
       "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 3.5,
+        "carb": 0.5,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 24 g protein (counted as about 3.5 oz meat), 11 g carbs (0.5 carb), 10 g fat (1 fat). Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "kevins-tomato-pasta-bowls-lunch",
@@ -1711,7 +1792,14 @@
         }
       ],
       "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 3.5,
+        "carb": 1.0,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 23 g protein (counted as about 3.5 oz meat), 23 g carbs (1 carb), 10 g fat (1 fat). Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "dal-tadka-rice-lunch",
@@ -1733,7 +1821,14 @@
         }
       ],
       "notes": "One pouch each. Add hot water, cover 5 minutes. Rice in the cooker (or a microwave rice cup). Where to find it: H-E-B Main St, Aisle 7. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 1.0,
+        "carb": 3.0,
+        "fat": 0.5,
+        "text": "Half a pack each over 1 cup rice. Label: 6 g protein (about 1 oz), 19 g carbs (1 carb) plus the rice (2 carb), 7 g fat (0.5 fat). Lentils, so very little of the day's meat. Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "dal-makhani-rice-lunch",
@@ -1755,7 +1850,14 @@
         }
       ],
       "notes": "Same idea as the dal tadka, creamier. One pouch each, hot water, 5 minutes, over rice. Where to find it: H-E-B Main St, Aisle 7. Pinned from heb.com in October; not re-checked since.",
-      "lunchTheme": "heat"
+      "lunchTheme": "heat",
+      "plate": {
+        "meat": 1.0,
+        "carb": 2.5,
+        "fat": 1.0,
+        "text": "Half a pack each over 1 cup rice. Label: 7 g protein (about 1 oz), 18 g carbs (0.5 carb) plus the rice (2 carb), 13 g fat (1 fat). Lentils, so very little of the day's meat. Estimated from the nutrition label.",
+        "each": true
+      }
     },
     {
       "id": "oikos-pro-drink",

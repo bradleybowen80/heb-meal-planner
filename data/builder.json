@@ -2091,5 +2091,277 @@
       "plate": "2 sausage patties (about 2.5 oz)",
       "how": "Brown the sausage patties in a hot pan."
     }
+  ],
+  "snacks": [
+    {
+      "id": "meat-sticks",
+      "group": "protein",
+      "name": "2 meat sticks",
+      "meat": 1,
+      "carb": 0,
+      "fat": 0.5,
+      "portion": "2 Tillamook zero sugar mini sticks: 6 g protein (1 oz), 6 g fat (½ fat)"
+    },
+    {
+      "id": "boiled-egg",
+      "group": "protein",
+      "name": "Boiled egg",
+      "meat": 1,
+      "carb": 0,
+      "fat": 0,
+      "portion": "1 egg (1 oz)"
+    },
+    {
+      "id": "slate-shake",
+      "group": "protein",
+      "name": "Slate shake",
+      "meat": 3,
+      "carb": 0,
+      "fat": 0,
+      "portion": "20 g protein (about 3 oz)"
+    },
+    {
+      "id": "oikos-drink",
+      "group": "protein",
+      "name": "Oikos Pro drink",
+      "meat": 3.5,
+      "carb": 0,
+      "fat": 0,
+      "portion": "23 g protein (about 3.5 oz)"
+    },
+    {
+      "id": "apple",
+      "group": "carb",
+      "name": "Apple",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "1 medium apple (1 carb)"
+    },
+    {
+      "id": "banana",
+      "group": "carb",
+      "name": "Banana",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "1 banana (1 carb)"
+    },
+    {
+      "id": "pear",
+      "group": "carb",
+      "name": "Pear",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "1 pear (1 carb)"
+    },
+    {
+      "id": "orange",
+      "group": "carb",
+      "name": "Orange",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "1 large orange (1 carb)"
+    },
+    {
+      "id": "clementines",
+      "group": "carb",
+      "name": "Clementines",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "3 clementines (1 carb)"
+    },
+    {
+      "id": "plums",
+      "group": "carb",
+      "name": "Plums",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "3 plums (1 carb)"
+    },
+    {
+      "id": "blueberries",
+      "group": "carb",
+      "name": "Blueberries",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "1¼ cups blueberries (1 carb)"
+    },
+    {
+      "id": "strawberries",
+      "group": "carb",
+      "name": "Strawberries",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "2 cups strawberries (1 carb)"
+    },
+    {
+      "id": "raspberries",
+      "group": "carb",
+      "name": "Raspberries",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "1½ cups raspberries (1 carb)"
+    },
+    {
+      "id": "blackberries",
+      "group": "carb",
+      "name": "Blackberries",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "1½ cups blackberries (1 carb)"
+    },
+    {
+      "id": "grapes",
+      "group": "carb",
+      "name": "Grapes",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "20 grapes (1 carb)"
+    },
+    {
+      "id": "peaches",
+      "group": "carb",
+      "name": "Peaches",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "2 peaches (1 carb)"
+    },
+    {
+      "id": "pineapple",
+      "group": "carb",
+      "name": "Pineapple",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "1 cup pineapple (1 carb)"
+    },
+    {
+      "id": "watermelon",
+      "group": "carb",
+      "name": "Watermelon",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "2 cups watermelon (1 carb)"
+    },
+    {
+      "id": "dates",
+      "group": "carb",
+      "name": "Dates",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "2 Medjool dates (1 carb)"
+    },
+    {
+      "id": "yogurt",
+      "group": "carb",
+      "name": "Yogurt",
+      "meat": 0,
+      "carb": 1,
+      "fat": 0,
+      "portion": "½ cup yogurt (1 carb)"
+    },
+    {
+      "id": "pistachios",
+      "group": "fat",
+      "name": "Pistachios",
+      "meat": 0,
+      "carb": 0,
+      "fat": 1,
+      "portion": "20 g pistachios (1 fat)"
+    },
+    {
+      "id": "walnuts",
+      "group": "fat",
+      "name": "Walnuts",
+      "meat": 0,
+      "carb": 0,
+      "fat": 1,
+      "portion": "15 g walnuts (1 fat)"
+    },
+    {
+      "id": "macadamias",
+      "group": "fat",
+      "name": "Macadamias",
+      "meat": 0,
+      "carb": 0,
+      "fat": 1,
+      "portion": "15 g macadamias (1 fat)"
+    },
+    {
+      "id": "avocado",
+      "group": "fat",
+      "name": "Avocado",
+      "meat": 0,
+      "carb": 0,
+      "fat": 1,
+      "portion": "½ cup avocado (1 fat)"
+    },
+    {
+      "id": "cheese",
+      "group": "fat",
+      "name": "Cheese",
+      "meat": 0,
+      "carb": 0,
+      "fat": 1,
+      "portion": "1 oz cheese (1 fat)"
+    },
+    {
+      "id": "carrots",
+      "group": "free",
+      "name": "Baby carrots",
+      "meat": 0,
+      "carb": 0,
+      "fat": 0,
+      "portion": "free"
+    },
+    {
+      "id": "celery",
+      "group": "free",
+      "name": "Celery",
+      "meat": 0,
+      "carb": 0,
+      "fat": 0,
+      "portion": "free"
+    },
+    {
+      "id": "cucumbers",
+      "group": "free",
+      "name": "Cucumbers",
+      "meat": 0,
+      "carb": 0,
+      "fat": 0,
+      "portion": "free"
+    },
+    {
+      "id": "radishes",
+      "group": "free",
+      "name": "Radishes",
+      "meat": 0,
+      "carb": 0,
+      "fat": 0,
+      "portion": "free"
+    },
+    {
+      "id": "bell-peppers",
+      "group": "free",
+      "name": "Bell pepper strips",
+      "meat": 0,
+      "carb": 0,
+      "fat": 0,
+      "portion": "free"
+    }
   ]
 }

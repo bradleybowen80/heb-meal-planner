@@ -23,7 +23,7 @@
     { id: 'sun', name: 'Sun', emoji: '🍽️', theme: '', bucket: null, serves: 4 },
   ];
   // Breakfast: a slot every day, no theme. Fill leaves these alone.
-  const BREAKFAST_DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(id => ({ id, name: id[0].toUpperCase() + id.slice(1), emoji: ['sat', 'sun'].includes(id) ? '🥞' : '☕', theme: '', bucket: null }));
+  const BREAKFAST_DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(id => ({ id, name: id[0].toUpperCase() + id.slice(1), emoji: ['sat', 'sun'].includes(id) ? '🥞' : '☕', theme: '', bucket: null, serves: ['sat', 'sun'].includes(id) ? 4 : 2 }));
   const SLOTS = { lunch: { store: 'lunchDays', days: LUNCH_DAYS, label: 'lunch' }, breakfast: { store: 'breakfastDays', days: BREAKFAST_DAYS, label: 'breakfast' } };
   const STORE_KEY = 'hmp.plan.v1';
   const UI_KEY = 'hmp.ui.v1';
@@ -121,7 +121,7 @@
   function normalize(p) {
     p.days = p.days || {}; for (const d of DAYS) if (p.days[d.id] === undefined) p.days[d.id] = null;
     if (!p.checklist || !Object.keys(p.checklist).length) p.checklist = { ...checklistDoc.defaults };
-    p.have = p.have || []; p.packs = p.packs || {}; p.extras = p.extras || {}; p.lunches = p.lunches || {}; p.breakfasts = p.breakfasts || {}; p.itemGroups = p.itemGroups || {}; p.favorites = p.favorites || {}; p.lunchDays = p.lunchDays || {}; p.breakfastDays = p.breakfastDays || {}; p.need = p.need || {};
+    p.have = p.have || []; p.packs = p.packs || {}; p.extras = p.extras || {}; p.lunches = p.lunches || {}; p.breakfasts = p.breakfasts || {}; p.itemGroups = p.itemGroups || {}; p.favorites = p.favorites || {}; p.lunchDays = p.lunchDays || {}; p.breakfastDays = p.breakfastDays || {}; p.snackDays = p.snackDays || {}; p.need = p.need || {};
     p.budget = Number(p.budget || 0); delete p.potluckTheme;
     if (p.updatedAt) p.syncedOnce = true;
     return p;
@@ -143,7 +143,7 @@
     for (const k of new Set([...Object.keys(a.checklist || {}), ...Object.keys(b.checklist || {})])) if (!same((a.checklist || {})[k], (b.checklist || {})[k])) out.push(['checklist', k]);
     for (const k of new Set([...Object.keys(a.packs || {}), ...Object.keys(b.packs || {})])) if (!same((a.packs || {})[k], (b.packs || {})[k])) out.push(['packs', k]);
     for (const k of new Set([...Object.keys(a.extras || {}), ...Object.keys(b.extras || {})])) if (!same((a.extras || {})[k], (b.extras || {})[k])) out.push(['extras', k]);
-    for (const grp of ['lunches', 'breakfasts', 'itemGroups', 'favorites', 'lunchDays', 'breakfastDays', 'need']) for (const k of new Set([...Object.keys(a[grp] || {}), ...Object.keys(b[grp] || {})])) if (!same((a[grp] || {})[k], (b[grp] || {})[k])) out.push([grp, k]);
+    for (const grp of ['lunches', 'breakfasts', 'itemGroups', 'favorites', 'lunchDays', 'breakfastDays', 'snackDays', 'need']) for (const k of new Set([...Object.keys(a[grp] || {}), ...Object.keys(b[grp] || {})])) if (!same((a[grp] || {})[k], (b[grp] || {})[k])) out.push([grp, k]);
     const ha = new Set(a.have || []), hb = new Set(b.have || []);
     for (const k of hb) if (!ha.has(k)) out.push(['have+', k]);
     for (const k of ha) if (!hb.has(k)) out.push(['have-', k]);
@@ -244,7 +244,7 @@
   // Past weeks live under families/<key>/weeks/<weekOf>. Saved on the phone first, sent up in the background.
   function archiveWeek() {
     const t = totals();
-    const snap = { weekOf: plan.weekOf, days: structuredClone(plan.days), lunchDays: structuredClone(plan.lunchDays || {}), breakfastDays: structuredClone(plan.breakfastDays || {}), budget: plan.budget, spent: plan.spent, groceries: Math.round(t.groceries * 100) / 100, out: t.out, cats: spendBySection(t), savedAt: Date.now() };
+    const snap = { weekOf: plan.weekOf, days: structuredClone(plan.days), lunchDays: structuredClone(plan.lunchDays || {}), breakfastDays: structuredClone(plan.breakfastDays || {}), snackDays: structuredClone(plan.snackDays || {}), budget: plan.budget, spent: plan.spent, groceries: Math.round(t.groceries * 100) / 100, out: t.out, cats: spendBySection(t), savedAt: Date.now() };
     try { localStorage.setItem('hmp.week.' + plan.weekOf, JSON.stringify(snap)); localStorage.setItem('hmp.weekq.' + plan.weekOf, '1'); } catch (e) { /* ignore */ }
     flushWeekQueue();
   }
@@ -301,6 +301,7 @@
   const GUIDE = (builderDoc && builderDoc.guide) || { brad: { meat: 22, slots: 10 }, sarah: { meat: 16, slots: 7 } };
   // Dinner and lunch cards show Brad's plate; Sarah's share of the meat is her 16 oz a day against his 22. Breakfast cards are per person, so they count the same for both.
   const sarahMeat = (oz, kind) => kind === 'breakfast' ? oz : Math.round(oz * GUIDE.sarah.meat / GUIDE.brad.meat * 2) / 2;
+  const SNACKS = Object.fromEntries(((builderDoc && builderDoc.snacks) || []).map(x => [x.id, x]));
   function dayTally(dayId, skipKind) {
     const t = { brad: { meat: 0, slots: 0 }, sarah: { meat: 0, slots: 0 }, counted: 0, unknown: [] };
     const slots = [['breakfast', plan.breakfastDays[dayId]], ['lunch', plan.lunchDays[dayId]], ['dinner', plan.days[dayId]]];
@@ -310,15 +311,18 @@
       const m = e.mealId && meals[e.mealId]; if (!m) continue;
       if (!m.plate) { t.unknown.push(m.name); continue; }
       const s = (m.plate.carb || 0) + (m.plate.fat || 0);
-      t.brad.meat += m.plate.meat || 0; t.brad.slots += s; t.sarah.meat += sarahMeat(m.plate.meat || 0, m.kind); t.sarah.slots += s; t.counted++;
+      t.brad.meat += m.plate.meat || 0; t.brad.slots += s; t.sarah.meat += sarahMeat(m.plate.meat || 0, m.plate.each ? 'breakfast' : m.kind); t.sarah.slots += s; t.counted++;
     }
+    // Snacks are picked per person and only count; they don't go on the shopping list.
+    const sn = (plan.snackDays || {})[dayId] || {};
+    for (const who of ['brad', 'sarah']) for (const id of sn[who] || []) { const x = SNACKS[id]; if (!x) continue; t[who].meat += x.meat || 0; t[who].slots += (x.carb || 0) + (x.fat || 0); t.snacked = true; }
     return t;
   }
   // The day-by-day count is drawn on each day card (guideStrip). This line just says what the bars are.
   function renderTally() {
     const el = $('tally'); if (!el) return;
-    const any = DAYS.some(day => { const t = dayTally(day.id); return t.counted || t.unknown.length; });
-    el.innerHTML = any ? `<div class="tally-key"><b>Guide count</b> on each day: meat, then add-on slots. Brad ${GUIDE.brad.meat} oz · ${GUIDE.brad.slots}, Sarah ${GUIDE.sarah.meat} oz · ${GUIDE.sarah.slots}. Snacks aren't counted.</div>` : '';
+    const any = DAYS.some(day => { const t = dayTally(day.id); return t.counted || t.unknown.length || t.snacked; });
+    el.innerHTML = any ? `<div class="tally-key"><b>Guide count</b> on each day: meat, then add-on slots. Brad ${GUIDE.brad.meat} oz · ${GUIDE.brad.slots}, Sarah ${GUIDE.sarah.meat} oz · ${GUIDE.sarah.slots}.</div>` : '';
   }
   const isFav = id => !!(plan.favorites && plan.favorites[id]);
   const favFirst = (a, b) => (isFav(b.id) - isFav(a.id)) || a.name.localeCompare(b.name);
@@ -514,7 +518,7 @@
       if (draft.plate) {
         // The guide is for the two adults. A full plate (6 oz of meat or more) is Brad's; Sarah's meat is her 16 oz a day against his 22.
         const adult = draft.kind !== 'breakfast' && draft.plate.meat >= 4, family = adult && draft.serves === 4 && draft.kind !== 'lunch';
-        const sarah = sarahMeat(draft.plate.meat, draft.kind);
+        const sarah = sarahMeat(draft.plate.meat, draft.plate.each ? 'breakfast' : draft.kind);
         html += `<div class="notes plate"><strong>${adult ? "Brad's plate" : 'Per serving'}: ${plateTxt(draft)}</strong>${draft.plate.text ? '<br>' + esc(draft.plate.text) : ''}` +
           (adult ? `<br>Sarah's plate: about ${slotNum(sarah)} oz of the meat.` : '') +
           (family ? ` The kids aren't on the guide. The card buys regular kid portions for them, about 4 oz of meat each.` : '') + `</div>`;
@@ -578,7 +582,7 @@
 
   // One card per day: dinner is the big row, breakfast and lunch sit right under it, and the day's guide count closes the card.
   function guideStrip(dayId) {
-    const t = dayTally(dayId); if (!t.counted && !t.unknown.length) return '';
+    const t = dayTally(dayId); if (!t.counted && !t.unknown.length && !t.snacked) return '';
     const more = t.unknown.length ? '+' : '';
     const bar = (v, max, cap) => { const pct = Math.min(100, max ? v / max * 100 : 0); const cls = v > max ? ' over' : cap && v >= max * 0.9 ? ' near' : ''; return `<span class="g-bar"><i class="${cls.trim()}" style="width:${pct}%"></i></span>`; };
     const who = (name, x, g) => `<div class="g-row"><b>${name}</b>${bar(x.meat, g.meat, false)}<span class="g-num${x.meat > g.meat ? ' over' : ''}">${slotNum(x.meat)}${more}<small>/${g.meat} oz</small></span>${bar(x.slots, g.slots, true)}<span class="g-num${x.slots > g.slots ? ' over' : ''}">${slotNum(x.slots)}${more}<small>/${g.slots}</small></span></div>`;
@@ -623,50 +627,114 @@
         b.addEventListener('click', () => openLunchDay(day.id, kind));
         more.appendChild(b);
       }
+      if (Object.keys(SNACKS).length) {
+        const sn = (plan.snackDays || {})[day.id] || {}, nm = ids => (ids || []).map(id => (SNACKS[id] || {}).name).filter(Boolean);
+        const b = nm(sn.brad), sa = nm(sn.sarah), same = b.join('|') === sa.join('|');
+        const label = !b.length && !sa.length ? 'Add' : same ? b.join(', ') : [b.length ? 'Brad: ' + b.join(', ') : '', sa.length ? 'Sarah: ' + sa.join(', ') : ''].filter(Boolean).join(' · ');
+        const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'mini wide' + (b.length || sa.length ? ' set' : ''); sb.dataset.slot = 'snacks'; sb.dataset.day = day.id;
+        sb.innerHTML = `<span class="mini-k">Snacks</span><span class="mini-v">${esc(label)}</span>`;
+        sb.addEventListener('click', () => openSnacks(day.id));
+        more.appendChild(sb);
+      }
       li.appendChild(more);
       li.insertAdjacentHTML('beforeend', guideStrip(day.id));
       ol.appendChild(li);
     }
     const empties = DAYS.filter(day => !plan.days[day.id] || refill(plan.days[day.id]));
-    const slotTaken = l => !!(l && (l.mealId || l.type === 'out'));
-    const lunchEmpties = LUNCH_DAYS.filter(ld => ld.fill && (!slotTaken(plan.lunchDays[ld.id]) || refill(plan.lunchDays[ld.id])));
+    const slotOpen = (kind, id) => { const l = plan[SLOTS[kind].store][id]; return !slotTaken(l) || refill(l); };
+    const otherEmpties = DAYS.filter(day => slotOpen('lunch', day.id)).length + DAYS.filter(day => slotOpen('breakfast', day.id)).length;
     const bar = $('weekTools');
     if (bar) {
-      const nFill = empties.length + lunchEmpties.length;
-      const fillLabel = empties.length && lunchEmpties.length ? 'the week' : empties.length ? empties.length + ' empty night' + (empties.length > 1 ? 's' : '') : lunchEmpties.length + ' lunch' + (lunchEmpties.length > 1 ? 'es' : '');
-      bar.innerHTML = nFill ? `<button type="button" class="btn fun" id="btnFill">🪄 Fill ${fillLabel}</button>` + (empties.length >= 5 ? `<button type="button" class="btn ghost" id="btnCopyPast">↺ Reuse a past week</button>` : '') : '';
+      const fillLabel = empties.length === 7 ? 'the week' : empties.length + otherEmpties > 0 ? 'the rest of the week' : '';
+      bar.innerHTML = fillLabel ? `<button type="button" class="btn fun" id="btnFill">🪄 Fill ${fillLabel}</button>` + (empties.length >= 5 ? `<button type="button" class="btn ghost" id="btnCopyPast">↺ Reuse a past week</button>` : '') : '';
       const f = $('btnFill'); if (f) f.addEventListener('click', fillEmpty);
       const c = $('btnCopyPast'); if (c) c.addEventListener('click', () => $('btnPast').click());
     }
   }
-  // Pick a dinner for every empty night, skipping anything already on the plan. BBQ cards are left for Brad to toss in himself.
+  const slotTaken = l => !!(l && (l.mealId || l.type === 'out'));
+  // Make (or reuse) the card for a set of plate-builder picks without opening the builder. Same ids and sizing as the builder's own button.
+  function builtCardId(kind, pick) {
+    if (!builderDoc) return null;
+    const proteinGroup = kind === 'breakfast' ? 'breakfast' : 'proteins';
+    const order = [proteinGroup, 'starches', 'sides', 'extras'].filter(g => (builderDoc[g] || []).length && !(kind === 'breakfast' && g === 'starches'));
+    const chosen = g => (builderDoc[g] || []).filter(x => (pick[g] || []).includes(x.id));
+    const ps = order.flatMap(chosen); if (!chosen(proteinGroup).length) return null;
+    const scale = g => kind === 'dinner' ? 1 : kind === 'lunch' ? (g === proteinGroup ? 0.6 : 0.5) : (g === proteinGroup ? 1 : 0.25);
+    const items = {}; for (const g of order) for (const x of chosen(g)) for (const it of x.items) items[it.key] = Math.round(((items[it.key] || 0) + it.qty * scale(g)) * 100) / 100;
+    const single = kind !== 'breakfast';
+    const id = (kind === 'dinner' ? 'build-' : kind === 'lunch' ? 'lunch-build-' : 'bfast-build-') + [single ? ((pick.proteins || [])[0] || 'none') : null, single ? ((pick.starches || [])[0] || 'none') : null].filter(Boolean)
+      .concat(order.filter(g => g !== 'proteins' && g !== 'starches').flatMap(g => chosen(g).map(x => x.id))).join('--');
+    if (meals[id]) return id;
+    const meat = chosen(proteinGroup).reduce((n, x) => n + (x.meat || 0), 0), carb = ps.reduce((n, x) => n + (x.carb || 0), 0), fat = ps.reduce((n, x) => n + (x.fat || 0), 0);
+    const lead = chosen(proteinGroup)[0];
+    saveMealCard({ id, name: ps.map(x => x.name).join(', ') + (kind === 'lunch' ? ' (for 2)' : ''), kind: kind === 'dinner' ? 'recipe' : kind, theme: kind === 'dinner' ? lead.theme : kind, tags: ['built'],
+      serves: kind === 'dinner' ? 4 : kind === 'lunch' ? 2 : 1, minutes: Math.max(0, ...ps.map(x => x.minutes || 0)), items: Object.keys(items).map(key => ({ key, qty: items[key] })),
+      plate: { meat, carb, fat, text: ps.map(x => x.plate).join(' · ') + '.' }, notes: ps.map(x => x.how).concat(ps.map(x => x.note)).filter(Boolean).join(' ') });
+    return id;
+  }
+  // Fill the week: every empty dinner, lunch and breakfast gets a pick, then meat snacks top each of them up toward the day's number.
+  // Weekday breakfast and lunch are for 2 (Brad and Sarah); dinners and weekends are for 4. Nothing already planned is touched,
+  // and a meal out stays put. Fill never adds fruit, nuts or other slot snacks on its own: those are theirs to choose.
   function fillEmpty() {
+    const rnd = a => a[Math.floor(Math.random() * a.length)];
+    const fav = pool => { const f = pool.filter(x => isFav(x.id)); return rnd(f.length && Math.random() < 0.5 ? f : pool); };   // favorites come up more often
+    const weekend = id => id === 'sat' || id === 'sun';
+    let n = 0, nl = 0, nb = 0, ns = 0;
+    // Dinners: a saved card, or now and then a simple built plate (one meat, one starch, one free veggie), leaning on what's in the freezer.
     const used = new Set(DAYS.map(d => plan.days[d.id] && plan.days[d.id].mealId).filter(Boolean));
-    let n = 0;
+    const builtPlate = () => {
+      if (!builderDoc) return null;
+      const onHand = x => x.items.some(it => pantry[it.key] && pantry[it.key].stock === 'freezer');
+      const prot = builderDoc.proteins.filter(x => x.theme !== 'bbq'), frz = prot.filter(onHand);
+      const veg = builderDoc.sides.filter(x => !x.carb && !x.fat), st = builderDoc.starches.filter(x => (x.carb || 0) <= 2);
+      for (let i = 0; i < 12; i++) { const id = builtCardId('dinner', { proteins: [rnd(frz.length ? frz : prot).id], starches: [rnd(st).id], sides: [rnd(veg).id] }); if (id && !used.has(id)) return id; }
+      return null;
+    };
     for (const day of DAYS) {
       if (plan.days[day.id] && !refill(plan.days[day.id])) continue;
       const pool = Object.values(meals).filter(m => m.theme !== 'bbq' && !['breakfast', 'lunch'].includes(m.kind) && !used.has(m.id));
-      if (!pool.length) continue;
-      const favs = pool.filter(x => isFav(x.id));
-      const pickFrom = favs.length && Math.random() < 0.5 ? favs : pool;   // favorites come up more often
-      const m = pickFrom[Math.floor(Math.random() * pickFrom.length)];
-      plan.days[day.id] = { type: 'meal', mealId: m.id, dropped: [], qty: {}, added: [] }; used.add(m.id); n++;
+      const id = (!pool.length || Math.random() < 0.25) ? (builtPlate() || (pool.length ? fav(pool).id : null)) : fav(pool).id;
+      if (!id) continue;
+      plan.days[day.id] = { type: 'meal', mealId: id, dropped: [], qty: {}, added: [] }; used.add(id); n++;
     }
-    let nl = 0;
-    const usedL = new Set(LUNCH_DAYS.map(ld => plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId).filter(Boolean));
-    for (const ld of LUNCH_DAYS) {
-      const cur = plan.lunchDays[ld.id];
-      if (!ld.fill || (cur && (cur.mealId || cur.type === 'out') && !refill(cur))) continue;
-      const pool = Object.values(meals).filter(m => m.kind === 'lunch' && !usedL.has(m.id));
+    // Lunches, every day.
+    const usedL = new Set(DAYS.map(d => plan.lunchDays[d.id] && plan.lunchDays[d.id].mealId).filter(Boolean));
+    for (const day of DAYS) {
+      const cur = plan.lunchDays[day.id]; if (slotTaken(cur) && !refill(cur)) continue;
+      let pool = Object.values(meals).filter(m => m.kind === 'lunch' && !usedL.has(m.id)); if (!pool.length) pool = Object.values(meals).filter(m => m.kind === 'lunch');
       if (!pool.length) continue;
-      const favs = pool.filter(m => isFav(m.id));
-      const pickFrom = favs.length && Math.random() < 0.5 ? favs : pool;   // favorites come up more often
-      const m = pickFrom[Math.floor(Math.random() * pickFrom.length)];
-      plan.lunchDays[ld.id] = { mealId: m.id, serves: 2 }; usedL.add(m.id); nl++;
+      // Keep the day inside both of their slot caps where a lunch allows it (Sarah's 7 is the tight one).
+      const t = dayTally(day.id, 'lunch'), sl = m => m.plate ? (m.plate.carb || 0) + (m.plate.fat || 0) : 0;
+      const roomy = pool.filter(m => t.sarah.slots + sl(m) <= GUIDE.sarah.slots && t.brad.slots + sl(m) <= GUIDE.brad.slots);
+      const m = fav(roomy.length ? roomy : pool.slice().sort((x, y) => sl(x) - sl(y)).slice(0, 1)); plan.lunchDays[day.id] = { mealId: m.id, serves: weekend(day.id) ? 4 : 2 }; usedL.add(m.id); nl++;
     }
-    if ((n || nl) && navigator.vibrate) navigator.vibrate([30, 50, 30]);
-    const parts = [n ? `${n} dinner${n > 1 ? 's' : ''}` : '', nl ? `${nl} lunch${nl > 1 ? 'es' : ''}` : ''].filter(Boolean);
-    save(); toast(parts.length ? `Filled ${parts.join(' and ')}. Tap any day to swap it.` : 'Nothing to fill');
+    // Breakfasts: a protein drink, alone or with an egg bite or a breakfast taco, whichever lands Brad closest to his day without going over.
+    const bOpts = !builderDoc ? [] : [['slate-shake'], ['oikos-drink'], ['slate-shake', 'egg-bite'], ['slate-shake', 'breakfast-taco'], ['oikos-drink', 'egg-bite'], ['oikos-drink', 'breakfast-taco']]
+      .filter(ids => ids.every(id => builderDoc.breakfast.some(x => x.id === id)))
+      .map(ids => ({ ids, meat: ids.reduce((s2, id) => s2 + (builderDoc.breakfast.find(x => x.id === id).meat || 0), 0), slots: ids.reduce((s2, id) => { const x = builderDoc.breakfast.find(y => y.id === id); return s2 + (x.carb || 0) + (x.fat || 0); }, 0) }));
+    for (const day of DAYS) {
+      const cur = plan.breakfastDays[day.id]; if ((slotTaken(cur) && !refill(cur)) || !bOpts.length) continue;
+      const t = dayTally(day.id, 'breakfast');
+      const fits = bOpts.filter(o => t.brad.meat + o.meat <= GUIDE.brad.meat && t.sarah.meat + o.meat <= GUIDE.sarah.meat && t.brad.slots + o.slots <= GUIDE.brad.slots && t.sarah.slots + o.slots <= GUIDE.sarah.slots);
+      const best = (fits.length ? fits : [bOpts[0]]).slice().sort((x, y) => y.meat - x.meat), top = best.filter(o => o.meat >= best[0].meat - 0.5);
+      const id = builtCardId('breakfast', { breakfast: rnd(top).ids }); if (!id) continue;
+      plan.breakfastDays[day.id] = { mealId: id, serves: weekend(day.id) ? 4 : 2 }; nb++;
+    }
+    // Snacks: only on days with no snacks picked yet, and only protein, to close the gap to each person's meat number.
+    for (const day of DAYS) {
+      const sn = plan.snackDays[day.id] || {}; if ((sn.brad || []).length || (sn.sarah || []).length || !SNACKS['meat-sticks']) continue;
+      const t = dayTally(day.id); if (!t.counted || t.unknown.length) continue;   // a meal out that day isn't counted, so leave room for it
+      const out = {};
+      for (const who of ['brad', 'sarah']) {
+        let gap = GUIDE[who].meat - t[who].meat, room = GUIDE[who].slots - t[who].slots; const picks = [];
+        for (const id of ['slate-shake', 'meat-sticks', 'boiled-egg']) { const x = SNACKS[id], sl = x ? (x.carb || 0) + (x.fat || 0) : 0; if (x && gap >= x.meat && gap >= 1 && sl <= room) { picks.push(id); gap -= x.meat; room -= sl; } }
+        if (picks.length) out[who] = picks;
+      }
+      if (Object.keys(out).length) { plan.snackDays[day.id] = out; ns++; }
+    }
+    if ((n || nl || nb) && navigator.vibrate) navigator.vibrate([30, 50, 30]);
+    const parts = [n ? `${n} dinner${n > 1 ? 's' : ''}` : '', nl ? `${nl} lunch${nl > 1 ? 'es' : ''}` : '', nb ? `${nb} breakfast${nb > 1 ? 's' : ''}` : '', ns ? 'snacks' : ''].filter(Boolean);
+    save(); toast(parts.length ? `Filled ${parts.join(', ')}. Tap anything to swap it.` : 'Nothing to fill');
   }
 
   const isOpen = id => id === 'dinners' ? ui.open[id] !== false : ui.open[id] === true;
@@ -690,22 +758,11 @@
       let grpCost = ids.reduce((s, id) => s + plan[grp][id] * meals[id].items.reduce((x, it) => x + it.qty * price(it.key), 0), 0);
       let nPicked = ids.length;
       for (const ld of SLOTS[kind].days) { const l = plan[SLOTS[kind].store][ld.id]; if (l && l.type === 'out') nPicked++; else if (l && meals[l.mealId]) { nPicked++; grpCost += lunchItems(l).reduce((x, it) => x + it.qty * price(it.key), 0); } }
-      wrap.appendChild(foldButton(grp, label, nPicked ? `${nPicked} · ${money(grpCost)}` : 'none'));
+      // Day-by-day breakfast and lunch live on the day cards now. This fold only shows old "every day" picks so they can be removed.
+      if (!ids.length) continue;
+      wrap.appendChild(foldButton(grp, 'Extra ' + label.toLowerCase(), `${ids.length} · ${money(ids.reduce((s, id) => s + plan[grp][id] * meals[id].items.reduce((x, it) => x + it.qty * price(it.key), 0), 0))}`));
       if (!isOpen(grp)) continue;
       const box = document.createElement('div'); box.className = 'group';
-      const cfg = SLOTS[kind];
-      {
-        for (const ld of cfg.days) {
-          const l = plan[cfg.store][ld.id]; const m = l && meals[l.mealId];
-          const isOut = !!(l && l.type === 'out');
-          const row = document.createElement('button'); row.type = 'button'; row.className = 'lrow' + (m || isOut ? '' : ' empty');
-          const cost = m ? lunchItems(l).reduce((x, it) => x + it.qty * price(it.key), 0) : 0;
-          row.innerHTML = `<span class="lrow-emoji" aria-hidden="true">${isOut ? '🚗' : ld.emoji}</span><span class="lrow-main"><span class="lrow-head"><b>${ld.name}</b></span><span class="lrow-meal">${isOut ? esc(l.label || 'Out to eat') : m ? (isFav(m.id) ? '<span class="star on mini">★</span>' : '') + esc(m.name.replace(/ \((for 2|family|2 kids)\)$/, '')) : 'Tap to pick ' + kind}</span>${isOut ? '<span class="crow-sub">Eating out</span>' : m ? `<span class="crow-sub">for ${l.serves || m.serves || 2}${m.plate ? ' · ' + plateTxt(m) : ''}</span>` : ''}</span><span class="crow-price">${isOut ? (l.amount ? money(l.amount) : '') : m ? money(cost) : ''}</span>`;
-          row.addEventListener('click', () => openLunchDay(ld.id, kind));
-          box.appendChild(row);
-        }
-        if (ids.length) { const h = document.createElement('div'); h.className = 'bucket-title'; h.textContent = 'Extra ' + label.toLowerCase(); box.appendChild(h); }
-      }
       for (const id of ids) {
         const m = meals[id], days = plan[grp][id];
         const perDay = m.items.reduce((s, it) => s + it.qty * price(it.key), 0);
@@ -772,6 +829,34 @@
     input.addEventListener('input', draw); draw(); return draw;
   }
   const servesToggle = (cur) => `<div class="serves"><span>Cooking for</span>${[2, 4].map(n => `<button type="button" class="seg${cur === n ? ' on' : ''}" data-serves="${n}">${n}</button>`).join('')}</div>`;
+  // Snacks for one day, per person. They count toward the day's bars and never touch the shopping list (snacks are bought from the weekly lists).
+  function openSnacks(dayId) {
+    const day = DAYS.find(d => d.id === dayId), list = (builderDoc && builderDoc.snacks) || [];
+    let who = 'both';
+    const cur = () => { const x = plan.snackDays[dayId] || {}; return { brad: x.brad || [], sarah: x.sarah || [] }; };
+    const groups = [['protein', 'Protein'], ['carb', 'Fruit and yogurt (1 carb each)'], ['fat', 'Nuts, avocado, cheese (1 fat each)'], ['free', 'Free veggies']];
+    const paint = () => {
+      const c = cur(), has = id => who === 'both' ? c.brad.includes(id) && c.sarah.includes(id) : c[who].includes(id);
+      const t = dayTally(dayId), nm = ids => ids.map(id => (SNACKS[id] || {}).name).filter(Boolean).join(', ') || 'none';
+      const line = (name, x, g, ids) => `<div class="build-line ${x.meat > g.meat || x.slots > g.slots ? 'over' : ''}">${name}: ${slotNum(x.meat)} of ${g.meat} oz · ${slotNum(x.slots)} of ${g.slots} slots</div><div class="fine">Snacks: ${esc(nm(ids))}</div>`;
+      let html = `<h3>${day.full} snacks</h3><p class="hint">Tap what you plan to snack on. It counts toward the day. Snacks are bought from the snack lists on the Plan tab, so nothing here changes the shopping list.</p>`;
+      html += `<div class="serves"><span>For</span>${[['both', 'Both'], ['brad', 'Brad'], ['sarah', 'Sarah']].map(([k, l]) => `<button type="button" class="seg${who === k ? ' on' : ''}" data-who="${k}">${l}</button>`).join('')}</div>`;
+      for (const [g, label] of groups) { const xs = list.filter(x => x.group === g); if (xs.length) html += `<div class="bucket-title">${label}</div><div class="chips">` + xs.map(x => `<button type="button" class="chip${has(x.id) ? ' on' : ''}" data-snack="${esc(x.id)}">${esc(x.name)}<small>${esc(x.portion)}</small></button>`).join('') + `</div>`; }
+      html += `<div class="build-foot"><div class="build-sum"><strong>${day.full} so far</strong>${line('Brad', t.brad, GUIDE.brad, c.brad)}${line('Sarah', t.sarah, GUIDE.sarah, c.sarah)}</div>` +
+        `<div class="row-actions"><button type="button" class="btn" id="snackDone">Done</button>${c.brad.length || c.sarah.length ? '<button type="button" class="btn ghost" id="snackClear">Clear snacks</button>' : ''}</div></div>`;
+      const top = sheet.scrollTop; body.innerHTML = html; sheet.scrollTop = top;
+      body.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => { who = b.dataset.who; paint(); }));
+      body.querySelectorAll('[data-snack]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.snack, c2 = cur(), on = has(id);
+        for (const w of who === 'both' ? ['brad', 'sarah'] : [who]) c2[w] = on ? c2[w].filter(x => x !== id) : [...new Set([...c2[w], id])];
+        if (c2.brad.length || c2.sarah.length) { const v = {}; if (c2.brad.length) v.brad = c2.brad; if (c2.sarah.length) v.sarah = c2.sarah; plan.snackDays[dayId] = v; } else delete plan.snackDays[dayId];
+        persist(); renderWeek(); renderTally(); paint();
+      }));
+      body.querySelector('#snackDone').addEventListener('click', closeSheet);
+      const clr = body.querySelector('#snackClear'); if (clr) clr.addEventListener('click', () => { delete plan.snackDays[dayId]; persist(); renderWeek(); renderTally(); paint(); });
+    };
+    openSheet(''); paint();
+  }
   // "Out to eat" is a card like any other, for dinner, lunch or breakfast. It holds the spot, puts nothing on the list,
   // and takes an optional place and cost (the cost counts toward the week's total).
   function outBlock(e) {
@@ -801,11 +886,12 @@
     const plural = kind === 'lunch' ? 'lunches' : 'breakfasts';
     const isOut = !!(l && l.type === 'out');
     let html = `<h3>${DAYS.find(x => x.id === id).full} ${kind}</h3>` + servesToggle((l && l.serves) || defServes || (cur && meals[cur].serves) || 4);
+    if (builderDoc) html += `<div class="row-actions"><button type="button" class="btn" id="lunchBuild">🍽 ${kind === 'lunch' ? 'Build a plate' : 'Pick more than one (shake + taco, egg bite...)'}</button></div>`;
     html += `<input class="search" id="lunchFind" type="search" placeholder="Search ${all.length} ${plural}" autocomplete="off">`;
     if (ld.bucket) html += `<div class="bucket-title">${esc(ld.theme)}</div>` + (themed.length ? themed.map(opt).join('') : `<div class="empty-bucket">No ${esc(ld.theme.toLowerCase())} ${plural} yet.</div>`);
     html += outBlock(l);
     html += `<div class="bucket-title">${ld.bucket ? 'Everything else' : 'All ' + plural}</div>` + rest.map(opt).join('');
-    html += `<div class="row-actions">${builderDoc ? `<button type="button" class="btn" id="lunchBuild">🍽 Build ${kind === 'lunch' ? 'a plate' : 'your own'}</button>` : ''}<button type="button" class="btn ghost" id="lunchNew">New ${kind} card</button>${cur || isOut ? `<button type="button" class="btn ghost" id="lunchClear">No ${kind} planned</button>` : ''}</div>`;
+    html += `<div class="row-actions"><button type="button" class="btn ghost" id="lunchNew">New ${kind} card</button>${cur || isOut ? `<button type="button" class="btn ghost" id="lunchClear">No ${kind} planned</button>` : ''}</div>`;
     openSheet(html);
     wireOut(() => store[id], v => { store[id] = v; }, `${ld.name} ${kind}`);
     body.querySelectorAll('[data-serves]').forEach(b => b.addEventListener('click', () => {
@@ -1256,7 +1342,7 @@
       archiveWeek();
       plan.weekOf = nextSunday();
       for (const day of DAYS) plan.days[day.id] = null;
-      plan.have = []; plan.packs = {}; plan.extras = {}; plan.need = {}; plan.lunchDays = {}; plan.breakfastDays = {}; plan.spent = null; save(); closeSheet(); toast('New week');
+      plan.have = []; plan.packs = {}; plan.extras = {}; plan.need = {}; plan.lunchDays = {}; plan.breakfastDays = {}; plan.snackDays = {}; plan.spent = null; save(); closeSheet(); toast('New week');
     });
   });
 
@@ -1324,7 +1410,7 @@
     body.querySelectorAll('[data-week]').forEach(b => b.addEventListener('click', () => {
       const w = weeks.find(x => x.weekOf === b.dataset.week);
       const planned = DAYS.filter(day => plan.days[day.id] && !gone(plan.days[day.id])).length;
-      const doCopy = () => { for (const day of DAYS) plan.days[day.id] = w.days && w.days[day.id] ? structuredClone(w.days[day.id]) : null; if (w.lunchDays) plan.lunchDays = structuredClone(w.lunchDays); if (w.breakfastDays) plan.breakfastDays = structuredClone(w.breakfastDays); save(); closeSheet(); toast('Copied that week\'s dinners'); };
+      const doCopy = () => { for (const day of DAYS) plan.days[day.id] = w.days && w.days[day.id] ? structuredClone(w.days[day.id]) : null; if (w.lunchDays) plan.lunchDays = structuredClone(w.lunchDays); if (w.breakfastDays) plan.breakfastDays = structuredClone(w.breakfastDays); plan.snackDays = structuredClone(w.snackDays || {}); save(); closeSheet(); toast('Copied that week\'s dinners'); };
       if (!planned) return doCopy();
       body.innerHTML = `<h3>Replace this week's dinners?</h3><p class="hint">You already have ${planned} night${planned > 1 ? 's' : ''} planned. Copying replaces them with the week of ${esc(w.weekOf)}. Your have-its and list tweaks stay.</p><div class="row-actions"><button type="button" class="btn danger" id="copyYes">Replace</button><button type="button" class="btn ghost" id="copyNo">Keep mine</button></div>`;
       body.querySelector('#copyYes').addEventListener('click', doCopy);

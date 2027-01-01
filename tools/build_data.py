@@ -515,6 +515,108 @@ for card in json.loads((Path(__file__).resolve().parent / "recipes.json").read_t
     if card["items"]:
         meals.append(card); _ids.add(card["id"])
 
+
+# Guide numbers for the heat-and-eat cards, worked out from each product's nutrition label on heb.com (Jan 1, 2027):
+# meat oz = protein g / 6.67 (the same rule that makes a 20 g shake 3 oz), carb slots = carb g x 4 / 100,
+# fat slots = fat g x 9 / 100, each rounded to the nearest half. These are estimates, and the card text says so.
+LABEL_PLATES = {
+    "kevins-burrito-bowls-lunch": {
+        "meat": 4.0,
+        "carb": 1.0,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 28 g protein (counted as about 4 oz meat), 31 g carbs (1 carb), 13 g fat (1 fat). Estimated from the nutrition label."
+    },
+    "kevins-bolognese-bowls-lunch": {
+        "meat": 3.0,
+        "carb": 1.5,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 20 g protein (counted as about 3 oz meat), 33 g carbs (1.5 carb), 12 g fat (1 fat). Estimated from the nutrition label."
+    },
+    "kevins-butter-bowls-lunch": {
+        "meat": 4.5,
+        "carb": 1.0,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 30 g protein (counted as about 4.5 oz meat), 27 g carbs (1 carb), 10 g fat (1 fat). Estimated from the nutrition label."
+    },
+    "kevins-teriyaki-bowls-lunch": {
+        "meat": 3.5,
+        "carb": 0.5,
+        "fat": 0.5,
+        "text": "One bowl each. Label: 25 g protein (counted as about 3.5 oz meat), 17 g carbs (0.5 carb), 4.5 g fat (0.5 fat). Estimated from the nutrition label."
+    },
+    "kevins-mushroom-bowls-lunch": {
+        "meat": 3.5,
+        "carb": 1.0,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 25 g protein (counted as about 3.5 oz meat), 30 g carbs (1 carb), 10 g fat (1 fat). Estimated from the nutrition label."
+    },
+    "kevins-korean-bowls-lunch": {
+        "meat": 3.0,
+        "carb": 1.5,
+        "fat": 0.5,
+        "text": "One bowl each. Label: 21 g protein (counted as about 3 oz meat), 43 g carbs (1.5 carb), 4.5 g fat (0.5 fat). Estimated from the nutrition label."
+    },
+    "kevins-parmesan-bowls-lunch": {
+        "meat": 5.0,
+        "carb": 0.5,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 34 g protein (counted as about 5 oz meat), 10 g carbs (0.5 carb), 10 g fat (1 fat). Estimated from the nutrition label."
+    },
+    "kevins-orange-bowls-lunch": {
+        "meat": 3.0,
+        "carb": 1.5,
+        "fat": 0.5,
+        "text": "One bowl each. Label: 21 g protein (counted as about 3 oz meat), 42 g carbs (1.5 carb), 3 g fat (0.5 fat). Estimated from the nutrition label."
+    },
+    "kevins-thai-bowls-lunch": {
+        "meat": 3.5,
+        "carb": 0.5,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 24 g protein (counted as about 3.5 oz meat), 11 g carbs (0.5 carb), 10 g fat (1 fat). Estimated from the nutrition label."
+    },
+    "kevins-tomato-pasta-bowls-lunch": {
+        "meat": 3.5,
+        "carb": 1.0,
+        "fat": 1.0,
+        "text": "One bowl each. Label: 23 g protein (counted as about 3.5 oz meat), 23 g carbs (1 carb), 10 g fat (1 fat). Estimated from the nutrition label."
+    },
+    "kevins-chicken-broccoli-rice": {
+        "meat": 6.0,
+        "carb": 2.5,
+        "fat": 0.5,
+        "text": "About a third of the two trays (two 5 oz label servings, 40 g protein, counted as about 6 oz meat), 1 cup rice (2 carb), sauce 0.5 carb and 0.5 fat, broccoli free. Estimated from the nutrition label."
+    },
+    "kevins-thai-coconut-chicken": {
+        "meat": 6.0,
+        "carb": 2.5,
+        "fat": 1.5,
+        "text": "About a third of the two trays (two 5 oz label servings, 40 g protein, counted as about 6 oz meat), 1 cup rice (2 carb), sauce 0.5 carb and 1.5 fat, green beans free. Estimated from the nutrition label."
+    },
+    "kevins-orange-chicken": {
+        "meat": 6.0,
+        "carb": 3.0,
+        "fat": 0.5,
+        "text": "About a third of the two trays (two 5 oz label servings, 40 g protein, counted as about 6 oz meat), 1 cup rice (2 carb), sauce 1 carb and 0.5 fat, stir-fry vegetables free. Estimated from the nutrition label."
+    },
+    "dal-tadka-rice-lunch": {
+        "meat": 1.0,
+        "carb": 3.0,
+        "fat": 0.5,
+        "text": "Half a pack each over 1 cup rice. Label: 6 g protein (about 1 oz), 19 g carbs (1 carb) plus the rice (2 carb), 7 g fat (0.5 fat). Lentils, so very little of the day's meat. Estimated from the nutrition label."
+    },
+    "dal-makhani-rice-lunch": {
+        "meat": 1.0,
+        "carb": 2.5,
+        "fat": 1.0,
+        "text": "Half a pack each over 1 cup rice. Label: 7 g protein (about 1 oz), 18 g carbs (0.5 carb) plus the rice (2 carb), 13 g fat (1 fat). Lentils, so very little of the day's meat. Estimated from the nutrition label."
+    }
+}
+for _m in meals:
+    if _m["id"] in LABEL_PLATES and not _m.get("plate"):
+        _m["plate"] = dict(LABEL_PLATES[_m["id"]])
+        # One bowl or half a pack each: Sarah's plate is the same as Brad's, not three quarters of it.
+        if _m["kind"] == "lunch": _m["plate"]["each"] = True
+
 out = Path(__file__).resolve().parent.parent / "data"
 out.mkdir(exist_ok=True)
 (out / "pantry.json").write_text(json.dumps({"store": STORE, "sectionOrder": SECTION_ORDER, "items": pantry}, indent=2) + "\n")
