@@ -4,11 +4,11 @@
   "spent": null,
   "days": {
     "sun": null,
-    "mon": { "type": "out", "label": "Eat out", "amount": 45 },
+    "mon": null,
     "tue": null,
     "wed": null,
-    "thu": { "type": "meal", "mealId": "kevins-chicken-broccoli-rice", "dropped": [], "qty": {} },
-    "fri": { "type": "out", "label": "Eat out", "amount": 60 },
+    "thu": null,
+    "fri": null,
     "sat": null
   },
   "checklist": {},

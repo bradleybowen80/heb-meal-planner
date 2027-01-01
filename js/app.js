@@ -2,18 +2,14 @@
 (async function () {
   'use strict';
 
-  const DAYS = [
-    { id: 'sun', name: 'Sun', emoji: '🍗', theme: 'Pizza or BBQ', buckets: ['pizza', 'bbq'] },
-    { id: 'mon', name: 'Mon', emoji: '🥡', theme: 'Easy or out', buckets: ['easy'] },
-    { id: 'tue', name: 'Tue', emoji: '🌮', theme: 'Tacos', buckets: ['tacos'] },
-    { id: 'wed', name: 'Wed', emoji: '🍝', theme: 'Pasta or pork', buckets: ['pasta', 'pork'] },
-    { id: 'thu', name: 'Thu', emoji: '🍖', theme: 'Meat and three', buckets: ['meat-and-three'] },
-    { id: 'fri', name: 'Fri', emoji: '🍔', theme: 'Out', buckets: [] },
-    { id: 'sat', name: 'Sat', emoji: '🍕', theme: 'Pizza or BBQ', buckets: ['pizza', 'bbq'] },
-  ];
+  // Plain days: no themed nights (Brad, Jan 2027). Any dinner, or Out to eat, can go on any day.
+  const DAYS = [['sun', 'Sunday'], ['mon', 'Monday'], ['tue', 'Tuesday'], ['wed', 'Wednesday'], ['thu', 'Thursday'], ['fri', 'Friday'], ['sat', 'Saturday']]
+    .map(([id, full]) => ({ id, name: full.slice(0, 3), full }));
+  // The picture on a day card comes from the dinner that's on it, not from the day.
+  const THEME_EMOJI = { easy: '⚡', tacos: '🌮', pasta: '🍝', pork: '🥩', 'meat-and-three': '🍗', pizza: '🍕', bbq: '🔥', wildcard: '🍽️' };
   const THEME_NAMES = {
     easy: 'Easy', tacos: 'Tacos', pasta: 'Pasta', pork: 'Pork',
-    'meat-and-three': 'Meat and three', pizza: 'Pizza', bbq: 'BBQ', wildcard: 'Any night', breakfast: 'Breakfast', lunch: 'Lunch',
+    'meat-and-three': 'Meat and sides', pizza: 'Pizza', bbq: 'BBQ', wildcard: 'Other dinners', breakfast: 'Breakfast', lunch: 'Lunch',
   };
   // Weekday lunches have a theme, like dinners. Fill picks from the day's theme.
   const LUNCH_DAYS = [
@@ -23,8 +19,8 @@
     { id: 'wed', name: 'Wed', emoji: '🍽️', theme: '', bucket: null, fill: true },
     { id: 'thu', name: 'Thu', emoji: '🍽️', theme: '', bucket: null, fill: true },
     { id: 'fri', name: 'Fri', emoji: '🍽️', theme: '', bucket: null, fill: true },
-    { id: 'sat', name: 'Sat', emoji: '🧺', theme: 'Weekend', bucket: null, serves: 4 },
-    { id: 'sun', name: 'Sun', emoji: '🧺', theme: 'Weekend', bucket: null, serves: 4 },
+    { id: 'sat', name: 'Sat', emoji: '🍽️', theme: '', bucket: null, serves: 4 },
+    { id: 'sun', name: 'Sun', emoji: '🍽️', theme: '', bucket: null, serves: 4 },
   ];
   // Breakfast: a slot every day, no theme. Fill leaves these alone.
   const BREAKFAST_DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(id => ({ id, name: id[0].toUpperCase() + id.slice(1), emoji: ['sat', 'sun'].includes(id) ? '🥞' : '☕', theme: '', bucket: null }));
@@ -318,16 +314,11 @@
     }
     return t;
   }
+  // The day-by-day count is drawn on each day card (guideStrip). This line just says what the bars are.
   function renderTally() {
     const el = $('tally'); if (!el) return;
-    const cell = (v, max, unit, more) => `<span class="${v > max ? 'over' : ''}">${slotNum(v)}${more ? '+' : ''}<small>/${max}${unit}</small></span>`;
-    const rows = DAYS.map(day => {
-      const t = dayTally(day.id), more = t.unknown.length > 0;
-      if (!t.counted && !t.unknown.length) return `<div class="tally-row empty"><b>${day.name}</b><span class="tally-none">nothing planned</span></div>`;
-      return `<div class="tally-row"><b>${day.name}</b><span class="tally-who">${cell(t.brad.meat, GUIDE.brad.meat, ' oz', more)}${cell(t.brad.slots, GUIDE.brad.slots, '', more)}</span><span class="tally-who">${cell(t.sarah.meat, GUIDE.sarah.meat, ' oz', more)}${cell(t.sarah.slots, GUIDE.sarah.slots, '', more)}</span>` +
-        (t.unknown.length ? `<span class="tally-note">plus ${esc(t.unknown.join(', '))} (not counted)</span>` : '') + `</div>`;
-    }).join('');
-    el.innerHTML = `<div class="tally"><div class="tally-head"><b>Guide count</b><span class="tally-who">Brad <small>meat · slots</small></span><span class="tally-who">Sarah <small>meat · slots</small></span></div>${rows}<div class="tally-foot">Adds up each day's breakfast, lunch and dinner. Snacks aren't counted.</div></div>`;
+    const any = DAYS.some(day => { const t = dayTally(day.id); return t.counted || t.unknown.length; });
+    el.innerHTML = any ? `<div class="tally-key"><b>Guide count</b> on each day: meat, then add-on slots. Brad ${GUIDE.brad.meat} oz · ${GUIDE.brad.slots}, Sarah ${GUIDE.sarah.meat} oz · ${GUIDE.sarah.slots}. Snacks aren't counted.</div>` : '';
   }
   const isFav = id => !!(plan.favorites && plan.favorites[id]);
   const favFirst = (a, b) => (isFav(b.id) - isFav(a.id)) || a.name.localeCompare(b.name);
@@ -415,7 +406,8 @@
   function totals() {
     const lines = shoppingLines();
     const groceries = lines.reduce((s, l) => s + l.total, 0);
-    const out = DAYS.reduce((s, d) => s + (plan.days[d.id] && plan.days[d.id].type === 'out' ? Number(plan.days[d.id].amount || 0) : 0), 0);
+    const outOf = e => e && e.type === 'out' ? Number(e.amount || 0) : 0;
+    const out = DAYS.reduce((s, d) => s + outOf(plan.days[d.id]) + outOf(plan.lunchDays[d.id]) + outOf(plan.breakfastDays[d.id]), 0);
     const lunchCost = m => m.items.reduce((s, it) => s + it.qty * price(it.key), 0);
     const weekly = Object.entries(plan.checklist).reduce((s, [k, q]) => s + (pantry[k] && pantry[k].saleOnly && !flagsFor(k).sale ? 0 : q * price(k)), 0)
       + ['breakfasts', 'lunches'].reduce((s, grp) => s + Object.entries(plan[grp]).reduce((t, [id, d]) => t + (meals[id] ? d * lunchCost(meals[id]) : 0), 0), 0);
@@ -515,7 +507,7 @@
       let html = isNew
         ? `<h3>New card</h3><div class="amount-row"><input id="cName" class="label" type="text" placeholder="What is it? (Chicken thighs and rice)" value="${esc(draft.name)}"></div>` +
           `<div class="filters"><label class="select"><span>Meal</span><select id="cKind">${KINDS.map(([k, l]) => `<option value="${k}"${draft.kind === k || (k === 'dinner' && !['breakfast', 'lunch'].includes(draft.kind)) ? ' selected' : ''}>${l}</option>`).join('')}</select></label>` +
-          `<label class="select"><span>Night</span><select id="cTheme">${THEMES.map(([k, l]) => `<option value="${k}"${draft.theme === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>` +
+          `<label class="select"><span>Kind of dinner</span><select id="cTheme">${THEMES.map(([k, l]) => `<option value="${k}"${draft.theme === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>` +
           `<div class="filters"><label class="select"><span>Serves</span><select id="cServes"><option value="2"${draft.serves === 2 ? ' selected' : ''}>2</option><option value="4"${draft.serves !== 2 ? ' selected' : ''}>4</option></select></label></div>` +
           `<div class="amount-row"><input id="cNotes" class="label" type="text" placeholder="How to make it (optional)" value="${esc(draft.notes || '')}"></div>`
         : `<h3>${starHtml(draft.id)}${esc(draft.name)}</h3><p class="hint">${esc(THEME_NAMES[draft.theme] || draft.theme || '')} · serves ${draft.serves || 4}. Changes stick when you tap Save to card.</p>`;
@@ -584,36 +576,60 @@
     fill.className = 'budget-fill' + (t.combined > plan.budget ? ' over' : pct > 85 ? ' warn' : '');
   }
 
+  // One card per day: dinner is the big row, breakfast and lunch sit right under it, and the day's guide count closes the card.
+  function guideStrip(dayId) {
+    const t = dayTally(dayId); if (!t.counted && !t.unknown.length) return '';
+    const more = t.unknown.length ? '+' : '';
+    const bar = (v, max, cap) => { const pct = Math.min(100, max ? v / max * 100 : 0); const cls = v > max ? ' over' : cap && v >= max * 0.9 ? ' near' : ''; return `<span class="g-bar"><i class="${cls.trim()}" style="width:${pct}%"></i></span>`; };
+    const who = (name, x, g) => `<div class="g-row"><b>${name}</b>${bar(x.meat, g.meat, false)}<span class="g-num${x.meat > g.meat ? ' over' : ''}">${slotNum(x.meat)}${more}<small>/${g.meat} oz</small></span>${bar(x.slots, g.slots, true)}<span class="g-num${x.slots > g.slots ? ' over' : ''}">${slotNum(x.slots)}${more}<small>/${g.slots}</small></span></div>`;
+    return `<div class="day-guide">${who('Brad', t.brad, GUIDE.brad)}${who('Sarah', t.sarah, GUIDE.sarah)}` +
+      (t.unknown.length ? `<div class="g-note">plus ${esc(t.unknown.join(', '))} (not counted)</div>` : '') + `</div>`;
+  }
   function renderWeek() {
     const ol = $('week'); ol.innerHTML = '';
     for (const day of DAYS) {
       const d = plan.days[day.id];
-      const li = document.createElement('li');
+      const li = document.createElement('li'); li.className = 'daycard';
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'day' + (d && d.type === 'out' ? ' is-out' : '');
       btn.dataset.day = day.id;
-      let mealHtml, priceHtml;
+      let mealHtml, priceHtml, emoji = '🍽️';
       if (!d || gone(d)) {
         mealHtml = `<div class="day-meal empty">${d ? 'That card was removed. Tap to pick dinner' : 'Tap to pick dinner'}</div>`;
         priceHtml = `<div class="day-price">&nbsp;</div>`;
       } else if (d.type === 'out') {
-        mealHtml = `<div class="day-meal">${esc(d.label || 'Eat out')}</div><div class="day-sub">Eating out</div>`;
-        priceHtml = `<div class="day-price out">${money(d.amount || 0)}</div>`;
+        emoji = '🚗';
+        mealHtml = `<div class="day-meal">${esc(d.label || 'Out to eat')}</div><div class="day-sub">Eating out</div>`;
+        priceHtml = `<div class="day-price out">${d.amount ? money(d.amount) : '&nbsp;'}</div>`;
       } else {
         const m = meals[d.mealId];
+        emoji = THEME_EMOJI[m && m.theme] || '🍽️';
         const p = pillsFor(dayItems(d).map(it => it.key));
         p.edited = (d.dropped && d.dropped.length) || (d.qty && Object.keys(d.qty).length) || (d.added && d.added.length);
         mealHtml = `<div class="day-meal">${m && isFav(m.id) ? '<span class="star on mini">★</span>' : ''}${esc(m ? m.name : d.mealId)}${pillHtml(p)}</div><div class="day-sub">${m ? subOf(m) : ''}</div>`;
         priceHtml = `<div class="day-price">${money(dayCost(d))}</div>`;
       }
-      const themeLabel = day.theme;
-      btn.innerHTML = `<div class="day-emoji" aria-hidden="true">${d && d.type === 'out' ? '🚗' : day.emoji}</div><div class="day-main"><div class="day-head"><span class="day-name">${day.name}</span><span class="day-theme">${themeLabel}</span></div>${mealHtml}</div>${priceHtml}<span class="grip" aria-label="drag to move">⠿</span>`;
+      btn.innerHTML = `<div class="day-emoji" aria-hidden="true">${emoji}</div><div class="day-main"><div class="day-head"><span class="day-name">${day.full}</span><span class="day-kind">Dinner</span></div>${mealHtml}</div>${priceHtml}<span class="grip" aria-label="drag to move">⠿</span>`;
       if (!d || gone(d)) btn.classList.add('is-empty');
       btn.addEventListener('click', () => openDay(day.id));
-      li.appendChild(btn); ol.appendChild(li);
+      li.appendChild(btn);
+      const more = document.createElement('div'); more.className = 'day-more';
+      for (const kind of ['breakfast', 'lunch']) {
+        const l = plan[SLOTS[kind].store][day.id], m = l && meals[l.mealId], isOut = !!(l && l.type === 'out');
+        const label = isOut ? (l.label || 'Out to eat') : m ? m.name.replace(/ \((for 2|family|2 kids)\)$/, '') : l && gone(l) ? 'Pick again' : 'Add';
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'mini' + (m || isOut ? ' set' : '') + (isOut ? ' out' : '');
+        b.dataset.slot = kind; b.dataset.day = day.id;
+        b.innerHTML = `<span class="mini-k">${kind === 'breakfast' ? 'Breakfast' : 'Lunch'}</span><span class="mini-v">${isOut ? '🚗 ' : ''}${esc(label)}</span>`;
+        b.addEventListener('click', () => openLunchDay(day.id, kind));
+        more.appendChild(b);
+      }
+      li.appendChild(more);
+      li.insertAdjacentHTML('beforeend', guideStrip(day.id));
+      ol.appendChild(li);
     }
-    const empties = DAYS.filter(day => (!plan.days[day.id] || refill(plan.days[day.id])) && day.buckets.length);
-    const lunchEmpties = LUNCH_DAYS.filter(ld => ld.fill && (!(plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId) || refill(plan.lunchDays[ld.id])));
+    const empties = DAYS.filter(day => !plan.days[day.id] || refill(plan.days[day.id]));
+    const slotTaken = l => !!(l && (l.mealId || l.type === 'out'));
+    const lunchEmpties = LUNCH_DAYS.filter(ld => ld.fill && (!slotTaken(plan.lunchDays[ld.id]) || refill(plan.lunchDays[ld.id])));
     const bar = $('weekTools');
     if (bar) {
       const nFill = empties.length + lunchEmpties.length;
@@ -623,13 +639,13 @@
       const c = $('btnCopyPast'); if (c) c.addEventListener('click', () => $('btnPast').click());
     }
   }
-  // Pick a dinner for every empty night from that night's theme, skipping anything already on the plan.
+  // Pick a dinner for every empty night, skipping anything already on the plan. BBQ cards are left for Brad to toss in himself.
   function fillEmpty() {
     const used = new Set(DAYS.map(d => plan.days[d.id] && plan.days[d.id].mealId).filter(Boolean));
     let n = 0;
     for (const day of DAYS) {
-      if ((plan.days[day.id] && !refill(plan.days[day.id])) || !day.buckets.length) continue;
-      const pool = Object.values(meals).filter(m => day.buckets.includes(m.theme) && !['breakfast', 'lunch'].includes(m.kind) && !used.has(m.id));
+      if (plan.days[day.id] && !refill(plan.days[day.id])) continue;
+      const pool = Object.values(meals).filter(m => m.theme !== 'bbq' && !['breakfast', 'lunch'].includes(m.kind) && !used.has(m.id));
       if (!pool.length) continue;
       const favs = pool.filter(x => isFav(x.id));
       const pickFrom = favs.length && Math.random() < 0.5 ? favs : pool;   // favorites come up more often
@@ -639,7 +655,8 @@
     let nl = 0;
     const usedL = new Set(LUNCH_DAYS.map(ld => plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId).filter(Boolean));
     for (const ld of LUNCH_DAYS) {
-      if (!ld.fill || (plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId && !refill(plan.lunchDays[ld.id]))) continue;
+      const cur = plan.lunchDays[ld.id];
+      if (!ld.fill || (cur && (cur.mealId || cur.type === 'out') && !refill(cur))) continue;
       const pool = Object.values(meals).filter(m => m.kind === 'lunch' && !usedL.has(m.id));
       if (!pool.length) continue;
       const favs = pool.filter(m => isFav(m.id));
@@ -652,7 +669,7 @@
     save(); toast(parts.length ? `Filled ${parts.join(' and ')}. Tap any day to swap it.` : 'Nothing to fill');
   }
 
-  const isOpen = id => (id === 'dinners' || id === 'lunches') ? ui.open[id] !== false : ui.open[id] === true;
+  const isOpen = id => id === 'dinners' ? ui.open[id] !== false : ui.open[id] === true;
   function foldButton(id, title, sum) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'fold'; b.setAttribute('aria-expanded', isOpen(id));
     b.innerHTML = `<span class="chev">▾</span><span class="fold-title">${esc(title)}</span><span class="fold-sum">${esc(sum)}</span>`;
@@ -672,7 +689,7 @@
       const ids = Object.keys(plan[grp]).filter(id => plan[grp][id] > 0 && meals[id]);
       let grpCost = ids.reduce((s, id) => s + plan[grp][id] * meals[id].items.reduce((x, it) => x + it.qty * price(it.key), 0), 0);
       let nPicked = ids.length;
-      for (const ld of SLOTS[kind].days) { const l = plan[SLOTS[kind].store][ld.id]; if (l && meals[l.mealId]) { nPicked++; grpCost += lunchItems(l).reduce((x, it) => x + it.qty * price(it.key), 0); } }
+      for (const ld of SLOTS[kind].days) { const l = plan[SLOTS[kind].store][ld.id]; if (l && l.type === 'out') nPicked++; else if (l && meals[l.mealId]) { nPicked++; grpCost += lunchItems(l).reduce((x, it) => x + it.qty * price(it.key), 0); } }
       wrap.appendChild(foldButton(grp, label, nPicked ? `${nPicked} · ${money(grpCost)}` : 'none'));
       if (!isOpen(grp)) continue;
       const box = document.createElement('div'); box.className = 'group';
@@ -680,9 +697,10 @@
       {
         for (const ld of cfg.days) {
           const l = plan[cfg.store][ld.id]; const m = l && meals[l.mealId];
-          const row = document.createElement('button'); row.type = 'button'; row.className = 'lrow' + (m ? '' : ' empty');
+          const isOut = !!(l && l.type === 'out');
+          const row = document.createElement('button'); row.type = 'button'; row.className = 'lrow' + (m || isOut ? '' : ' empty');
           const cost = m ? lunchItems(l).reduce((x, it) => x + it.qty * price(it.key), 0) : 0;
-          row.innerHTML = `<span class="lrow-emoji" aria-hidden="true">${ld.emoji}</span><span class="lrow-main"><span class="lrow-head"><b>${ld.name}</b> <span class="day-theme">${esc(ld.theme)}</span></span><span class="lrow-meal">${m ? (isFav(m.id) ? '<span class="star on mini">★</span>' : '') + esc(m.name.replace(/ \((for 2|family|2 kids)\)$/, '')) : 'Tap to pick ' + kind}</span>${m ? `<span class="crow-sub">for ${l.serves || m.serves || 2}${m.plate ? ' · ' + plateTxt(m) : ''}</span>` : ''}</span><span class="crow-price">${m ? money(cost) : ''}</span>`;
+          row.innerHTML = `<span class="lrow-emoji" aria-hidden="true">${isOut ? '🚗' : ld.emoji}</span><span class="lrow-main"><span class="lrow-head"><b>${ld.name}</b></span><span class="lrow-meal">${isOut ? esc(l.label || 'Out to eat') : m ? (isFav(m.id) ? '<span class="star on mini">★</span>' : '') + esc(m.name.replace(/ \((for 2|family|2 kids)\)$/, '')) : 'Tap to pick ' + kind}</span>${isOut ? '<span class="crow-sub">Eating out</span>' : m ? `<span class="crow-sub">for ${l.serves || m.serves || 2}${m.plate ? ' · ' + plateTxt(m) : ''}</span>` : ''}</span><span class="crow-price">${isOut ? (l.amount ? money(l.amount) : '') : m ? money(cost) : ''}</span>`;
           row.addEventListener('click', () => openLunchDay(ld.id, kind));
           box.appendChild(row);
         }
@@ -754,6 +772,24 @@
     input.addEventListener('input', draw); draw(); return draw;
   }
   const servesToggle = (cur) => `<div class="serves"><span>Cooking for</span>${[2, 4].map(n => `<button type="button" class="seg${cur === n ? ' on' : ''}" data-serves="${n}">${n}</button>`).join('')}</div>`;
+  // "Out to eat" is a card like any other, for dinner, lunch or breakfast. It holds the spot, puts nothing on the list,
+  // and takes an optional place and cost (the cost counts toward the week's total).
+  function outBlock(e) {
+    const on = !!(e && e.type === 'out');
+    return `<button type="button" class="option out${on ? ' current' : ''}" id="outPick"><div><div class="option-name">🚗 Out to eat</div><div class="option-sub">${on ? 'Chosen. Add where and what it cost if you want.' : 'Holds the spot. Nothing goes on the list.'}</div></div><div class="option-price">${on && e.amount ? money(e.amount) : ''}</div></button>` +
+      (on ? `<div class="out-fields"><div class="amount-row"><input id="outLabel" class="label" type="text" placeholder="Where (optional)" value="${esc(e.label && !/^(Out to eat|Eat out)$/.test(e.label) ? e.label : '')}"></div>` +
+        `<div class="amount-row">$ <input id="outAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="${esc(e.amount || '')}"><button type="button" class="btn" id="setOut">Done</button></div></div>` : '');
+  }
+  function wireOut(get, set, what) {
+    body.querySelector('#outPick').addEventListener('click', () => {
+      const e = get(); if (e && e.type === 'out') return;
+      set({ type: 'out', label: 'Out to eat', amount: 0 }); save(); closeSheet(); toast(`${what}: Out to eat`);
+    });
+    const amt = body.querySelector('#outAmount'), lab = body.querySelector('#outLabel'); if (!amt) return;
+    const upd = () => { set({ type: 'out', label: lab.value.trim() || 'Out to eat', amount: Number(amt.value || 0) }); persist(); renderHeader(); renderWeek(); renderChecklist(); renderList(); };
+    amt.addEventListener('input', upd); lab.addEventListener('input', upd);
+    body.querySelector('#setOut').addEventListener('click', () => { upd(); closeSheet(); });
+  }
   function openLunchDay(id, kind) {
     kind = kind || 'lunch'; const cfg = SLOTS[kind]; const store = plan[cfg.store];
     const ld = cfg.days.find(x => x.id === id); const l = store[id];
@@ -763,14 +799,18 @@
     const themed = ld.bucket ? all.filter(m => m.lunchTheme === ld.bucket) : [], rest = ld.bucket ? all.filter(m => m.lunchTheme !== ld.bucket) : all;
     const opt = m => `<button type="button" class="option${m.id === cur ? ' current' : ''}" data-lunch="${esc(m.id)}"><div><div class="option-name">${starHtml(m.id)}${esc(m.name)}</div><div class="option-sub">${subOf(m)}${m.id === cur ? ' · chosen, tap to see it' : ''}</div></div><div class="option-price">${money(lunchItems({ mealId: m.id, serves: (l && l.serves) || defServes || m.serves }).reduce((x, it) => x + it.qty * price(it.key), 0))}</div></button>`;
     const plural = kind === 'lunch' ? 'lunches' : 'breakfasts';
-    let html = `<h3>${ld.emoji} ${ld.name} ${kind}${ld.theme ? ': ' + esc(ld.theme) : ''}</h3>` + servesToggle((l && l.serves) || defServes || (cur && meals[cur].serves) || 4);
+    const isOut = !!(l && l.type === 'out');
+    let html = `<h3>${DAYS.find(x => x.id === id).full} ${kind}</h3>` + servesToggle((l && l.serves) || defServes || (cur && meals[cur].serves) || 4);
     html += `<input class="search" id="lunchFind" type="search" placeholder="Search ${all.length} ${plural}" autocomplete="off">`;
     if (ld.bucket) html += `<div class="bucket-title">${esc(ld.theme)}</div>` + (themed.length ? themed.map(opt).join('') : `<div class="empty-bucket">No ${esc(ld.theme.toLowerCase())} ${plural} yet.</div>`);
+    html += outBlock(l);
     html += `<div class="bucket-title">${ld.bucket ? 'Everything else' : 'All ' + plural}</div>` + rest.map(opt).join('');
-    html += `<div class="row-actions">${builderDoc ? `<button type="button" class="btn" id="lunchBuild">🍽 Build ${kind === 'lunch' ? 'a plate' : 'your own'}</button>` : ''}<button type="button" class="btn ghost" id="lunchNew">New ${kind} card</button>${cur ? `<button type="button" class="btn ghost" id="lunchClear">No ${kind} planned</button>` : ''}</div>`;
+    html += `<div class="row-actions">${builderDoc ? `<button type="button" class="btn" id="lunchBuild">🍽 Build ${kind === 'lunch' ? 'a plate' : 'your own'}</button>` : ''}<button type="button" class="btn ghost" id="lunchNew">New ${kind} card</button>${cur || isOut ? `<button type="button" class="btn ghost" id="lunchClear">No ${kind} planned</button>` : ''}</div>`;
     openSheet(html);
+    wireOut(() => store[id], v => { store[id] = v; }, `${ld.name} ${kind}`);
     body.querySelectorAll('[data-serves]').forEach(b => b.addEventListener('click', () => {
       const n = Number(b.dataset.serves); store[id] = { ...(store[id] || {}), serves: n }; if (!store[id].mealId) delete store[id].mealId;
+      if (!store[id].mealId && store[id].type !== 'out') { const keep = store[id]; store[id] = { serves: keep.serves }; }
       body.querySelectorAll('[data-serves]').forEach(x => x.classList.toggle('on', x === b)); save();
     }));
     const find = body.querySelector('#lunchFind');
@@ -818,15 +858,12 @@
   function renderList() {
     const t = totals();
     const wrap = $('list'); wrap.innerHTML = '';
-    const bySec = {};
-    for (const l of t.lines) { const s = pantry[l.key].section; (bySec[s] = bySec[s] || []).push(l); }
+    // Checked-off items drop into one folded section at the bottom so what's left to grab stays on top.
+    const bySec = {}, done = t.lines.filter(l => l.have);
+    for (const l of t.lines) if (!l.have) { const s = pantry[l.key].section; (bySec[s] = bySec[s] || []).push(l); }
     const secs = [...sectionOrder.filter(s => bySec[s]), ...Object.keys(bySec).filter(s => !sectionOrder.includes(s))];
     let coupons = 0;
-    for (const s of secs) {
-      const box = document.createElement('div'); box.className = 'sec';
-      const secTotal = bySec[s].reduce((a, l) => a + l.total, 0);
-      box.innerHTML = `<div class="sec-name"><span>${esc(s)}</span><span>${money(secTotal)}</span></div>`;
-      for (const l of bySec[s]) {
+    const mkRow = l => {
         const p = pantry[l.key], pr = prices[l.key] || {}, f = flagsFor(l.key);
         if (f.coupon) coupons++;
         const forTxt = l.from.filter(x => x !== 'weekly' && x !== 'extra').map(x => x === 'breakfasts' ? 'breakfast' : x === 'lunches' ? 'lunch' : x).join(', ');
@@ -847,8 +884,23 @@
           plan.have = [...new Set([...plan.have, l.key])]; save();               // otherwise: you have it
         });
         plus.addEventListener('click', () => setPacks(l.key, l.packs + 1, l.base));
-        box.appendChild(row);
-      }
+        // The whole row is the tap target in the store, not just the little box.
+        row.addEventListener('click', e => { if (e.target.closest('button, input, a')) return; const c = row.querySelector('.li-check'); c.checked = !c.checked; c.dispatchEvent(new Event('change')); });
+        return row;
+    };
+    for (const s of secs) {
+      const box = document.createElement('div'); box.className = 'sec';
+      const secTotal = bySec[s].reduce((a, l) => a + l.total, 0);
+      box.innerHTML = `<div class="sec-name"><span>${esc(SECTION_LABEL[s] || s)}</span><span>${money(secTotal)}</span></div>`;
+      for (const l of bySec[s]) box.appendChild(mkRow(l));
+      wrap.appendChild(box);
+    }
+    if (done.length) {
+      const box = document.createElement('div'); box.className = 'sec done';
+      const openDone = ui.open.done === true;
+      box.innerHTML = `<button type="button" class="sec-name done-toggle" aria-expanded="${openDone}"><span>✓ Checked off (${done.length})</span><span>${openDone ? 'Hide' : 'Show'}</span></button>`;
+      box.querySelector('.done-toggle').addEventListener('click', () => { ui.open.done = !openDone; saveUi(); renderList(); });
+      if (openDone) for (const l of done) box.appendChild(mkRow(l));
       wrap.appendChild(box);
     }
     if (!t.lines.length) wrap.innerHTML = '<div class="empty-bucket">Nothing on the list yet. Pick some dinners on the Plan tab.</div>';
@@ -971,25 +1023,15 @@
     const day = DAYS.find(d => d.id === dayId); const d = plan.days[dayId];
     const currentMeal = d && d.type === 'meal' && meals[d.mealId] ? d.mealId : null;
     const all = Object.values(meals).filter(m => !['breakfast', 'lunch'].includes(m.kind)).sort(favFirst);
-    const themed = all.filter(m => day.buckets.includes(m.theme));
-    const wild = all.filter(m => !day.buckets.includes(m.theme));
-    let html = `<h3>${day.name}: ${day.theme}</h3><p class="hint">Tap a dinner.</p>`;
+    let html = `<h3>${day.full} dinner</h3><p class="hint">Tap a dinner.</p>`;
     html += `<div class="row-actions">${currentMeal ? '<button type="button" class="btn" id="editMeal">Edit ingredients for this week</button>' : ''}${builderDoc ? '<button type="button" class="btn" id="buildPlate">🍽 Build a plate</button>' : ''}<button type="button" class="btn ghost" id="newMeal">New dinner</button></div>`;
     html += `<input class="search" id="dayFind" type="search" placeholder="Search ${all.length} dinners" autocomplete="off">`;
-    if (day.buckets.length) {
-      html += `<div class="bucket-title">${day.buckets.map(b => THEME_NAMES[b]).join(' / ')}</div>`;
-      html += themed.length ? themed.map(m => mealOption(m, m.id === currentMeal)).join('') : `<div class="empty-bucket">No ${day.theme.toLowerCase()} meals saved yet. Tell Claude what you cook on ${day.name} and it will add the cards.</div>`;
-    }
-    html += `<div class="bucket-title">Eat out</div><p class="hint">Saves as you type.</p>`;
-    html += `<div class="amount-row"><input id="outLabel" class="label" type="text" placeholder="Where (optional)" value="${esc(d && d.type === 'out' ? d.label || '' : '')}"></div>`;
-    html += `<div class="amount-row">$ <input id="outAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="${esc(d && d.type === 'out' ? d.amount || '' : '')}"><button type="button" class="btn" id="setOut">Done</button></div>`;
-    if (wild.length) html += `<div class="bucket-title">Everything else</div>` + wild.map(m => mealOption(m, m.id === currentMeal)).join('');
+    html += outBlock(d);
+    // Grouped by the kind of dinner so a card is easy to find. The groups are about the cards, not the day.
+    const order = ['meat-and-three', 'tacos', 'pasta', 'pork', 'easy', 'pizza', 'bbq', 'wildcard'];
+    const kinds = [...order, ...new Set(all.map(m => m.theme).filter(t => !order.includes(t)))];
+    for (const k of kinds) { const g = all.filter(m => m.theme === k); if (g.length) html += `<div class="bucket-title">${esc(THEME_NAMES[k] || k)}</div>` + g.map(m => mealOption(m, m.id === currentMeal)).join(''); }
     html += `<div class="row-actions"><button type="button" class="btn ghost" id="clearDay">Nothing planned</button></div>`;
-    const saveOut = () => {
-      const amount = Number(body.querySelector('#outAmount').value || 0), label = body.querySelector('#outLabel').value.trim();
-      if (!amount && !label) return;
-      plan.days[dayId] = { type: 'out', label: label || 'Eat out', amount }; persist(); renderHeader(); renderWeek(); renderList();
-    };
     openSheet(html);
     const find = body.querySelector('#dayFind');
     if (find) find.addEventListener('input', () => {
@@ -1002,11 +1044,9 @@
       plan.days[dayId] = { type: 'meal', mealId: id, dropped: [], qty: {} }; save(); closeSheet();
     }));
     const edit = body.querySelector('#editMeal'); if (edit) edit.addEventListener('click', () => openMealEditor(dayId));
-    body.querySelector('#newMeal').addEventListener('click', () => openCardEditor(null, { kind: 'dinner', theme: day.buckets[0] || 'wildcard', putOn: dayId }));
+    body.querySelector('#newMeal').addEventListener('click', () => openCardEditor(null, { kind: 'dinner', theme: 'wildcard', putOn: dayId }));
     const bp = body.querySelector('#buildPlate'); if (bp) bp.addEventListener('click', () => openBuilder({ kind: 'dinner', dayId }));
-    body.querySelector('#outAmount').addEventListener('input', saveOut);
-    body.querySelector('#outLabel').addEventListener('input', saveOut);
-    body.querySelector('#setOut').addEventListener('click', () => { saveOut(); closeSheet(); });
+    wireOut(() => plan.days[dayId], v => { plan.days[dayId] = v; }, day.name);
     body.querySelector('#clearDay').addEventListener('click', () => { plan.days[dayId] = null; save(); closeSheet(); });
   }
 
@@ -1139,9 +1179,8 @@
     if (using.length) {
       html += `<div class="bucket-title">Dinners that use it</div>`;
       for (const m of using) {
-        const days = DAYS.filter(day => day.buckets.includes(m.theme));
         html += `<div class="option static"><div><div class="option-name">${esc(m.name)}</div><div class="option-sub">Put it on</div>` +
-          `<div class="row-actions tight">${(days.length ? days : DAYS.filter(x => x.buckets.length)).map(day => `<button type="button" class="btn ghost small" data-put="${day.id}" data-meal="${esc(m.id)}">${day.name}</button>`).join('')}</div></div></div>`;
+          `<div class="row-actions tight">${DAYS.map(day => `<button type="button" class="btn ghost small" data-put="${day.id}" data-meal="${esc(m.id)}">${day.name}</button>`).join('')}</div></div></div>`;
       }
     } else {
       html += `<div class="empty-bucket">No saved dinner uses this yet.</div>`;
@@ -1344,7 +1383,10 @@
   let toastTimer;
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 2200); }
 
-  render();
+  // The list's section headers stick just under the top bar, so they need its height.
+  const setTop = () => document.documentElement.style.setProperty('--top', ((document.querySelector('.topbar') || {}).offsetHeight || 0) + 'px');
+  window.addEventListener('resize', setTop);
+  render(); setTop();
   pull(true);
   loadRemoteMeals();
 })();
