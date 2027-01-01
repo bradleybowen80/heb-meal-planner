@@ -216,15 +216,15 @@
       "pulled": "2027-01-01"
     },
     "5244502": {
-      "price": 14.65,
+      "price": 22.98,
       "listPrice": 22.98,
-      "onSale": true,
+      "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Meat Market on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "2177042": {
       "price": 4.29,
@@ -253,77 +253,77 @@
       "listPrice": 2.48,
       "onSale": false,
       "priceCut": false,
-      "coupon": "2 for $4 when you buy 2 (exp 2026-11-03)",
-      "couponType": "coupon",
+      "coupon": null,
+      "couponType": null,
       "aisle": "Aisle 6",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "10984012": {
-      "price": 2.97,
-      "listPrice": 3.57,
+      "price": 4.33,
+      "listPrice": 4.33,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "In Produce",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "10986009": {
+      "price": 4.97,
+      "listPrice": 4.97,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "In Produce",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "1562550": {
+      "price": 8.98,
+      "listPrice": 8.98,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "In Produce on the Front Wall",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "1266309": {
+      "price": 8.98,
+      "listPrice": 8.98,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "In Produce on the Front Wall",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "321286": {
+      "price": 3.97,
+      "listPrice": 4.99,
       "onSale": true,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Produce",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "10986009": {
-      "price": 5.22,
-      "listPrice": 5.22,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "In Produce",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "1562550": {
-      "price": 9.43,
-      "listPrice": 9.43,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
       "aisle": "In Produce on the Front Wall",
       "available": true,
-      "pulled": "2026-10-21"
-    },
-    "1266309": {
-      "price": 9.43,
-      "listPrice": 9.43,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "In Produce on the Front Wall",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "321286": {
-      "price": 2.77,
-      "listPrice": 2.77,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "In Produce on the Front Wall",
-      "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1146492": {
-      "price": 4.19,
-      "listPrice": 4.19,
+      "price": 4.97,
+      "listPrice": 4.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Front Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1669538": {
       "price": 2.77,
@@ -337,37 +337,37 @@
       "pulled": "2026-10-21"
     },
     "320727": {
-      "price": 3.44,
-      "listPrice": 3.44,
+      "price": 5.96,
+      "listPrice": 5.96,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "8630008": {
-      "price": 4.7,
-      "listPrice": 4.7,
+      "price": 4.78,
+      "listPrice": 4.78,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1196328": {
-      "price": 6.02,
-      "listPrice": 6.02,
+      "price": 5.74,
+      "listPrice": 5.74,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Front Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "377497": {
       "price": 1.18,
@@ -389,7 +389,7 @@
       "couponType": null,
       "aisle": "In Produce",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "15810062": {
       "price": 3.28,
@@ -418,22 +418,22 @@
       "listPrice": 5.0,
       "onSale": false,
       "priceCut": false,
-      "coupon": "2 for $8 when you buy 2 (exp 2026-11-03)",
-      "couponType": "coupon",
+      "coupon": null,
+      "couponType": null,
       "aisle": "Aisle 27",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "7421540": {
       "price": 8.98,
       "listPrice": 8.98,
       "onSale": false,
       "priceCut": false,
-      "coupon": "Buy 2, get free H-E-B Twisters cookies (exp 2026-11-03)",
-      "couponType": "combo",
+      "coupon": null,
+      "couponType": null,
       "aisle": "Aisle 25",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "3766635": {
       "price": 3.28,
@@ -447,136 +447,136 @@
       "pulled": "2027-01-01"
     },
     "1445080": {
-      "price": 9.48,
-      "listPrice": 9.48,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 27",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "1256960": {
-      "price": 7.75,
-      "listPrice": 7.75,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 4",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "5850098": {
-      "price": 22.54,
-      "listPrice": 22.54,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 4",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "1057226": {
-      "price": 11.48,
-      "listPrice": 11.48,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 27",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "15819032": {
-      "price": 1.94,
-      "listPrice": 1.94,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 5",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "16106014": {
-      "price": 24.13,
-      "listPrice": 24.13,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 4",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "1059685": {
-      "price": 12.05,
-      "listPrice": 12.05,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 27",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "4774005": {
-      "price": 22.66,
-      "listPrice": 25.18,
+      "price": 7.97,
+      "listPrice": 9.97,
       "onSale": false,
       "priceCut": true,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 27",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
+    },
+    "1256960": {
+      "price": 7.38,
+      "listPrice": 7.38,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 4",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "5850098": {
+      "price": 21.47,
+      "listPrice": 21.47,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": "20% off any Celsius or Alani Nu, 12 pk., 12 oz., variety pack (exp 2027-01-05)",
+      "couponType": "coupon",
+      "aisle": "Aisle 6",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "1057226": {
+      "price": 10.34,
+      "listPrice": 11.48,
+      "onSale": false,
+      "priceCut": true,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 27",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "15819032": {
+      "price": 1.94,
+      "listPrice": 1.94,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": "4 for $7 (when you buy 4) BUM Energy Drink, 12 oz. singles, assorted varieties (exp 2027-01-05)",
+      "couponType": "coupon",
+      "aisle": "Aisle 5",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "16106014": {
+      "price": 22.98,
+      "listPrice": 22.98,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 4",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "1059685": {
+      "price": 10.34,
+      "listPrice": 11.48,
+      "onSale": false,
+      "priceCut": true,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 27",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "4774005": {
+      "price": 24.97,
+      "listPrice": 24.97,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 27",
+      "available": true,
+      "pulled": "2027-01-01"
     },
     "2764002": {
-      "price": 7.32,
-      "listPrice": 7.32,
+      "price": 7.47,
+      "listPrice": 7.47,
       "onSale": false,
       "priceCut": false,
-      "coupon": null,
-      "couponType": null,
+      "coupon": "$3.00 OFF FOUR (4) PEPSI\u00ae, MOUNTAIN DEW\u00ae, STARRY\u00ae, MUG\u00ae, Bubly, MANZANITA SOL\u00ae, GATORADE\u00ae, LAY\u2019S\u00ae, DORITOS\u00ae, CHEETOS\u00ae, TOSTITOS\u00ae, RUFFLES\u00ae, FRITOS\u00ae, SMARTFOOD\u00ae, SUNCHIPS\u00ae, MISS VICKIE'S\u00ae, FRITO-LAY\u00ae DIPS (exp 2027-01-29)",
+      "couponType": "coupon",
       "aisle": "Aisle 24",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1540546": {
-      "price": 2.5,
-      "listPrice": 2.5,
+      "price": 2.38,
+      "listPrice": 2.38,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 24",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1540553": {
-      "price": 2.5,
-      "listPrice": 2.5,
+      "price": 2.38,
+      "listPrice": 2.38,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 24",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1870737": {
-      "price": 3.64,
-      "listPrice": 3.64,
+      "price": 3.68,
+      "listPrice": 3.68,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 24",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "126850": {
       "price": 5.0,
@@ -587,7 +587,7 @@
       "couponType": null,
       "aisle": "Aisle 27",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "127787": {
       "price": 5.0,
@@ -598,18 +598,18 @@
       "couponType": null,
       "aisle": "Aisle 27",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "149725": {
-      "price": 6.97,
-      "listPrice": 6.97,
+      "price": 7.47,
+      "listPrice": 7.47,
       "onSale": false,
       "priceCut": false,
-      "coupon": null,
-      "couponType": null,
+      "coupon": "$3.00 OFF FOUR (4) PEPSI\u00ae, MOUNTAIN DEW\u00ae, STARRY\u00ae, MUG\u00ae, Bubly, MANZANITA SOL\u00ae, GATORADE\u00ae, LAY\u2019S\u00ae, DORITOS\u00ae, CHEETOS\u00ae, TOSTITOS\u00ae, RUFFLES\u00ae, FRITOS\u00ae, SMARTFOOD\u00ae, SUNCHIPS\u00ae, MISS VICKIE'S\u00ae, FRITO-LAY\u00ae DIPS (exp 2027-01-29)",
+      "couponType": "coupon",
       "aisle": "Aisle 24",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1540560": {
       "price": 2.38,
@@ -620,7 +620,7 @@
       "couponType": null,
       "aisle": "Aisle 24",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "5808502": {
       "price": 3.52,
@@ -631,18 +631,18 @@
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1894949": {
-      "price": 3.89,
+      "price": 3.5,
       "listPrice": 3.89,
-      "onSale": false,
+      "onSale": true,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Meat Market on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1581938": {
       "price": 2.62,
@@ -664,7 +664,7 @@
       "couponType": null,
       "aisle": "Aisle 9",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1387370": {
       "price": 3.58,
@@ -675,7 +675,7 @@
       "couponType": null,
       "aisle": "Aisle 12",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "288583": {
       "price": 4.46,
@@ -722,15 +722,15 @@
       "pulled": "2026-10-21"
     },
     "371743": {
-      "price": 16.26,
-      "listPrice": 16.26,
+      "price": 15.49,
+      "listPrice": 15.49,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Meat Market",
+      "aisle": "In Meat Market on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "371801": {
       "price": 9.89,
@@ -744,15 +744,15 @@
       "pulled": "2026-10-21"
     },
     "371837": {
-      "price": 25.43,
-      "listPrice": 25.43,
+      "price": 24.23,
+      "listPrice": 24.23,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Meat Market",
+      "aisle": "In Meat Market on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "371450": {
       "price": 13.96,
@@ -777,26 +777,26 @@
       "pulled": "2027-01-01"
     },
     "372693": {
-      "price": 6.35,
-      "listPrice": 6.35,
+      "price": 6.05,
+      "listPrice": 6.05,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Meat Market",
+      "aisle": "In Meat Market on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "960257": {
-      "price": 9.72,
-      "listPrice": 9.72,
+      "price": 9.26,
+      "listPrice": 9.26,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Meat Market",
+      "aisle": "In Meat Market on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "372757": {
       "price": 8.54,
@@ -843,37 +843,37 @@
       "pulled": "2026-10-21"
     },
     "938526": {
-      "price": 3.91,
-      "listPrice": 3.91,
+      "price": 3.72,
+      "listPrice": 3.72,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Meat Market",
+      "aisle": "In Meat Market on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "529848": {
-      "price": 5.13,
-      "listPrice": 5.13,
+      "price": 4.89,
+      "listPrice": 4.89,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Meat Market",
+      "aisle": "In Meat Market on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "3608031": {
-      "price": 13.62,
-      "listPrice": 13.62,
+      "price": 12.97,
+      "listPrice": 12.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Seafood on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "373281": {
       "price": 8.27,
@@ -931,15 +931,15 @@
       "pulled": "2027-01-01"
     },
     "2057447": {
-      "price": 3.8,
-      "listPrice": 3.8,
+      "price": 3.62,
+      "listPrice": 3.62,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 7",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1527031": {
       "price": 4.18,
@@ -953,15 +953,15 @@
       "pulled": "2027-01-01"
     },
     "2112928": {
-      "price": 4.7,
-      "listPrice": 4.7,
+      "price": 4.48,
+      "listPrice": 4.48,
       "onSale": false,
       "priceCut": false,
-      "coupon": null,
-      "couponType": null,
+      "coupon": "50\u00a2 off H-E-B Bakery Sourdough Bread (exp 2027-01-05)",
+      "couponType": "coupon",
       "aisle": "On the Right Edge of Bakery",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "178352": {
       "price": 7.33,
@@ -1005,7 +1005,7 @@
       "couponType": null,
       "aisle": "Aisle 6",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "5635588": {
       "price": 3.98,
@@ -1041,15 +1041,15 @@
       "pulled": "2026-10-21"
     },
     "318866": {
-      "price": 4.92,
-      "listPrice": 4.92,
+      "price": 4.32,
+      "listPrice": 4.32,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "374723": {
       "price": 2.59,
@@ -1074,15 +1074,15 @@
       "pulled": "2026-10-21"
     },
     "125656": {
-      "price": 1.45,
-      "listPrice": 1.45,
+      "price": 1.38,
+      "listPrice": 1.38,
       "onSale": false,
       "priceCut": false,
-      "coupon": null,
-      "couponType": null,
+      "coupon": "$2 off your basket when you buy $10 of any H-E-B or Central Market Frozen Fruit or Vegetables (exp 2027-01-12)",
+      "couponType": "coupon",
       "aisle": "Aisle 17",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "126276": {
       "price": 1.34,
@@ -1096,70 +1096,70 @@
       "pulled": "2027-01-01"
     },
     "321289": {
-      "price": 2.7,
-      "listPrice": 2.7,
-      "onSale": false,
+      "price": 1.67,
+      "listPrice": 2.57,
+      "onSale": true,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Front Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "321290": {
-      "price": 3.01,
-      "listPrice": 3.01,
-      "onSale": false,
+      "price": 1.67,
+      "listPrice": 3.39,
+      "onSale": true,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Front Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1623373": {
-      "price": 6.28,
-      "listPrice": 6.28,
+      "price": 5.98,
+      "listPrice": 5.98,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce",
-      "available": true,
-      "pulled": "2026-10-21"
+      "available": false,
+      "pulled": "2027-01-01"
     },
     "320978": {
-      "price": 1.66,
-      "listPrice": 1.66,
+      "price": 2.11,
+      "listPrice": 2.11,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1626659": {
-      "price": 5.12,
-      "listPrice": 5.12,
+      "price": 4.88,
+      "listPrice": 4.88,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 6",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "313850": {
-      "price": 3.74,
-      "listPrice": 3.74,
+      "price": 3.56,
+      "listPrice": 3.56,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Dairy on the Back Wall",
+      "aisle": "Aisle 24",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1507870": {
       "price": 5.84,
@@ -1250,70 +1250,70 @@
       "pulled": "2027-01-01"
     },
     "1475819": {
-      "price": 4.61,
-      "listPrice": 4.61,
+      "price": 4.39,
+      "listPrice": 4.39,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Meat Market",
+      "aisle": "In Meat Market on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "676456": {
-      "price": 4.98,
-      "listPrice": 4.98,
+      "price": 4.82,
+      "listPrice": 4.82,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "583960": {
-      "price": 2.6,
-      "listPrice": 2.6,
+      "price": 2.54,
+      "listPrice": 2.54,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "15341015": {
-      "price": 6.81,
-      "listPrice": 6.81,
+      "price": 7.49,
+      "listPrice": 7.49,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "Aisle 11",
+      "aisle": "Back Edge of Produce",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1627673": {
-      "price": 5.75,
-      "listPrice": 5.75,
+      "price": 5.48,
+      "listPrice": 5.48,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 4",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "13948511": {
-      "price": 5.23,
-      "listPrice": 5.23,
+      "price": 4.98,
+      "listPrice": 4.98,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "Aisle 11",
+      "aisle": "Back Edge of Produce",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "540107": {
       "price": 7.9,
@@ -1360,15 +1360,15 @@
       "pulled": "2027-01-01"
     },
     "605648": {
-      "price": 3.12,
-      "listPrice": 3.12,
+      "price": 2.97,
+      "listPrice": 2.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "374816": {
       "price": 2.67,
@@ -1415,15 +1415,15 @@
       "pulled": "2027-01-01"
     },
     "325170": {
-      "price": 1.32,
-      "listPrice": 1.32,
+      "price": 1.26,
+      "listPrice": 1.26,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "374854": {
       "price": 0.73,
@@ -1459,15 +1459,15 @@
       "pulled": "2026-10-21"
     },
     "984624": {
-      "price": 2.29,
-      "listPrice": 2.29,
-      "onSale": false,
+      "price": 1.97,
+      "listPrice": 2.27,
+      "onSale": true,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "319730": {
       "price": 3.67,
@@ -1503,48 +1503,48 @@
       "pulled": "2026-10-21"
     },
     "325173": {
-      "price": 2.07,
-      "listPrice": 2.07,
+      "price": 1.69,
+      "listPrice": 1.69,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "4833574": {
-      "price": 1.23,
-      "listPrice": 1.39,
-      "onSale": false,
-      "priceCut": true,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "In Produce on the Front Wall",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "11439511": {
-      "price": 2.6,
-      "listPrice": 2.6,
+      "price": 0.93,
+      "listPrice": 0.93,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Front Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
+    },
+    "11439511": {
+      "price": 2.48,
+      "listPrice": 2.48,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "In Produce on the Front Wall",
+      "available": true,
+      "pulled": "2027-01-01"
     },
     "374791": {
-      "price": 2.56,
-      "listPrice": 2.56,
+      "price": 2.15,
+      "listPrice": 2.15,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "374790": {
       "price": 2.45,
@@ -1613,26 +1613,26 @@
       "pulled": "2026-10-21"
     },
     "909594": {
-      "price": 4.7,
-      "listPrice": 5.23,
+      "price": 4.48,
+      "listPrice": 4.98,
       "onSale": false,
       "priceCut": true,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 24",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1762752": {
-      "price": 1.76,
-      "listPrice": 1.76,
+      "price": 1.68,
+      "listPrice": 1.68,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 6",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1762750": {
       "price": 1.86,
@@ -1668,15 +1668,15 @@
       "pulled": "2026-10-21"
     },
     "4915012": {
-      "price": 2.18,
-      "listPrice": 2.18,
+      "price": 2.08,
+      "listPrice": 2.08,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "374686": {
       "price": 0.17,
@@ -1712,26 +1712,26 @@
       "pulled": "2026-10-21"
     },
     "374744": {
-      "price": 0.61,
-      "listPrice": 0.61,
+      "price": 0.64,
+      "listPrice": 0.64,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "374745": {
-      "price": 0.65,
-      "listPrice": 0.65,
+      "price": 0.64,
+      "listPrice": 0.64,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Produce on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "5695503": {
       "price": 3.92,
@@ -1932,565 +1932,565 @@
       "pulled": "2026-10-21"
     },
     "1644005": {
-      "price": 4.45,
-      "listPrice": 4.45,
+      "price": 4.24,
+      "listPrice": 4.24,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 25",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1502146": {
-      "price": 6.27,
-      "listPrice": 6.27,
+      "price": 5.97,
+      "listPrice": 5.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1297099": {
-      "price": 7.31,
-      "listPrice": 7.31,
+      "price": 6.96,
+      "listPrice": 6.96,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "11369027": {
-      "price": 6.27,
-      "listPrice": 6.27,
+      "price": 5.97,
+      "listPrice": 5.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "5748010": {
-      "price": 4.9,
-      "listPrice": 4.9,
+      "price": 4.67,
+      "listPrice": 4.67,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1970756": {
-      "price": 5.22,
-      "listPrice": 5.22,
+      "price": 4.97,
+      "listPrice": 4.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1621055": {
-      "price": 7.22,
-      "listPrice": 7.22,
+      "price": 6.98,
+      "listPrice": 6.98,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "3771003": {
-      "price": 7.22,
-      "listPrice": 7.22,
+      "price": 6.98,
+      "listPrice": 6.98,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "4923544": {
-      "price": 5.52,
-      "listPrice": 5.52,
+      "price": 5.26,
+      "listPrice": 5.26,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "5142533": {
-      "price": 4.14,
-      "listPrice": 4.14,
+      "price": 3.94,
+      "listPrice": 3.94,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "16312516": {
-      "price": 10.15,
-      "listPrice": 10.15,
+      "price": 9.67,
+      "listPrice": 9.67,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "4155021": {
-      "price": 2.91,
-      "listPrice": 2.91,
+      "price": 2.77,
+      "listPrice": 2.77,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "14811013": {
-      "price": 3.85,
-      "listPrice": 3.85,
+      "price": 3.67,
+      "listPrice": 3.67,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "15421038": {
-      "price": 2.29,
-      "listPrice": 2.29,
+      "price": 2.18,
+      "listPrice": 2.18,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "In Dairy on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "3775001": {
-      "price": 3.15,
-      "listPrice": 4.18,
+      "price": 3.97,
+      "listPrice": 3.97,
       "onSale": false,
-      "priceCut": true,
-      "coupon": null,
-      "couponType": null,
+      "priceCut": false,
+      "coupon": "$3.00 OFF FOUR (4) PEPSI\u00ae, MOUNTAIN DEW\u00ae, STARRY\u00ae, MUG\u00ae, Bubly, MANZANITA SOL\u00ae, GATORADE\u00ae, LAY\u2019S\u00ae, DORITOS\u00ae, CHEETOS\u00ae, TOSTITOS\u00ae, RUFFLES\u00ae, FRITOS\u00ae, SMARTFOOD\u00ae, SUNCHIPS\u00ae, MISS VICKIE'S\u00ae, FRITO-LAY\u00ae DIPS (exp 2027-01-29)",
+      "couponType": "coupon",
       "aisle": "Aisle 12",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "3723092": {
-      "price": 6.28,
-      "listPrice": 6.28,
+      "price": 6.47,
+      "listPrice": 6.47,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 12",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "782520": {
-      "price": 5.22,
-      "listPrice": 5.22,
+      "price": 4.97,
+      "listPrice": 4.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "16199014": {
-      "price": 10.47,
-      "listPrice": 10.47,
+      "price": 9.87,
+      "listPrice": 9.87,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 12",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "460909": {
-      "price": 4.16,
-      "listPrice": 4.16,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 11",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "1733783": {
-      "price": 6.27,
-      "listPrice": 6.27,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 11",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "15239035": {
-      "price": 3.74,
-      "listPrice": 3.74,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 11",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "661103": {
-      "price": 7.52,
-      "listPrice": 7.52,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 11",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "2309575": {
-      "price": 10.47,
-      "listPrice": 10.47,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 12",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "9603009": {
-      "price": 20.98,
-      "listPrice": 20.98,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 12",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "5423002": {
-      "price": 5.23,
-      "listPrice": 5.23,
-      "onSale": false,
-      "priceCut": false,
-      "coupon": null,
-      "couponType": null,
-      "aisle": "Aisle 12",
-      "available": true,
-      "pulled": "2026-10-21"
-    },
-    "1835790": {
-      "price": 3.96,
+      "price": 3.46,
       "listPrice": 3.96,
       "onSale": false,
+      "priceCut": true,
+      "coupon": "$1 off Chex Mix, Gardetto's or Bugles Snacks, 7.5 - 28 oz., assorted varieties (exp 2027-01-12)",
+      "couponType": "coupon",
+      "aisle": "Aisle 11",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "1733783": {
+      "price": 5.97,
+      "listPrice": 5.97,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": "$1 off Chex Mix, Gardetto's or Bugles Snacks, 7.5 - 28 oz., assorted varieties (exp 2027-01-12)",
+      "couponType": "coupon",
+      "aisle": "Aisle 11",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "15239035": {
+      "price": 3.56,
+      "listPrice": 3.56,
+      "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
+    },
+    "661103": {
+      "price": 7.16,
+      "listPrice": 7.16,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 11",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "2309575": {
+      "price": 10.48,
+      "listPrice": 10.48,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": "$1 off Frito Lay Variety Pack, 18 ct., assorted varieties (exp 2027-01-12)",
+      "couponType": "coupon",
+      "aisle": "Aisle 6",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "9603009": {
+      "price": 20.97,
+      "listPrice": 20.97,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 12",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "5423002": {
+      "price": 4.98,
+      "listPrice": 4.98,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 12",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "1835790": {
+      "price": 3.87,
+      "listPrice": 3.87,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": "Buy Topo Chico Colecci\u00f3n or Sabores Sparkling Water, 8 pk. / 12 oz. cans, assorted varieties get FREE Cheez-It Crackers or Snack Mix, 9 - 12.4 oz., assorted varieties (exp 2027-01-05)",
+      "couponType": "combo",
+      "aisle": "Aisle 11",
+      "available": true,
+      "pulled": "2027-01-01"
     },
     "4921024": {
-      "price": 10.46,
-      "listPrice": 10.46,
+      "price": 9.96,
+      "listPrice": 9.96,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "2030694": {
-      "price": 9.2,
-      "listPrice": 10.25,
+      "price": 9.76,
+      "listPrice": 9.76,
       "onSale": false,
-      "priceCut": true,
+      "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1709855": {
-      "price": 4.17,
-      "listPrice": 4.17,
+      "price": 3.97,
+      "listPrice": 3.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "15734517": {
-      "price": 2.63,
-      "listPrice": 2.63,
+      "price": 2.5,
+      "listPrice": 2.5,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1420193": {
-      "price": 7.33,
-      "listPrice": 7.33,
+      "price": 6.98,
+      "listPrice": 6.98,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 12",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "618568": {
-      "price": 5.23,
-      "listPrice": 5.23,
+      "price": 4.98,
+      "listPrice": 4.98,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "15047038": {
-      "price": 6.27,
-      "listPrice": 6.27,
+      "price": 5.97,
+      "listPrice": 5.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "15049512": {
-      "price": 6.27,
-      "listPrice": 6.27,
+      "price": 5.97,
+      "listPrice": 5.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "2003233": {
-      "price": 4.18,
-      "listPrice": 4.18,
+      "price": 3.98,
+      "listPrice": 3.98,
       "onSale": false,
       "priceCut": false,
-      "coupon": null,
-      "couponType": null,
+      "coupon": "$3.00 OFF FOUR (4) PEPSI\u00ae, MOUNTAIN DEW\u00ae, STARRY\u00ae, MUG\u00ae, Bubly, MANZANITA SOL\u00ae, GATORADE\u00ae, LAY\u2019S\u00ae, DORITOS\u00ae, CHEETOS\u00ae, TOSTITOS\u00ae, RUFFLES\u00ae, FRITOS\u00ae, SMARTFOOD\u00ae, SUNCHIPS\u00ae, MISS VICKIE'S\u00ae, FRITO-LAY\u00ae DIPS (exp 2027-01-29)",
+      "couponType": "coupon",
       "aisle": "Aisle 12",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "3723083": {
-      "price": 6.28,
-      "listPrice": 6.28,
+      "price": 6.47,
+      "listPrice": 6.47,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 12",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "3723088": {
-      "price": 6.28,
-      "listPrice": 6.28,
+      "price": 6.47,
+      "listPrice": 6.47,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 12",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "3723076": {
-      "price": 6.28,
-      "listPrice": 6.28,
+      "price": 6.47,
+      "listPrice": 6.47,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 12",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1715701": {
-      "price": 4.18,
-      "listPrice": 4.18,
+      "price": 4.48,
+      "listPrice": 4.48,
       "onSale": false,
       "priceCut": false,
-      "coupon": null,
-      "couponType": null,
+      "coupon": "$3.00 OFF FOUR (4) PEPSI\u00ae, MOUNTAIN DEW\u00ae, STARRY\u00ae, MUG\u00ae, Bubly, MANZANITA SOL\u00ae, GATORADE\u00ae, LAY\u2019S\u00ae, DORITOS\u00ae, CHEETOS\u00ae, TOSTITOS\u00ae, RUFFLES\u00ae, FRITOS\u00ae, SMARTFOOD\u00ae, SUNCHIPS\u00ae, MISS VICKIE'S\u00ae, FRITO-LAY\u00ae DIPS (exp 2027-01-29)",
+      "couponType": "coupon",
       "aisle": "Aisle 12",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1238572": {
-      "price": 9.18,
-      "listPrice": 9.18,
+      "price": 8.74,
+      "listPrice": 8.74,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 9",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "6015004": {
-      "price": 5.75,
-      "listPrice": 5.75,
+      "price": 5.48,
+      "listPrice": 5.48,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 9",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1557594": {
-      "price": 7.32,
-      "listPrice": 7.32,
+      "price": 6.97,
+      "listPrice": 6.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 9",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1770172": {
-      "price": 6.11,
-      "listPrice": 6.11,
+      "price": 5.82,
+      "listPrice": 5.82,
       "onSale": false,
       "priceCut": false,
-      "coupon": null,
-      "couponType": null,
+      "coupon": "25% off Clif, Zbar Energy or Zbar Protein Bars, 5 - 6 ct., assorted varieties (exp 2027-01-12)",
+      "couponType": "coupon",
       "aisle": "Aisle 9",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "118778": {
-      "price": 3.44,
-      "listPrice": 3.44,
+      "price": 3.28,
+      "listPrice": 3.28,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 9",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "2029849": {
-      "price": 5.21,
-      "listPrice": 5.21,
+      "price": 4.96,
+      "listPrice": 4.96,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 9",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1785330": {
-      "price": 8.37,
-      "listPrice": 8.37,
+      "price": 7.97,
+      "listPrice": 7.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 9",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "4122598": {
-      "price": 2.49,
-      "listPrice": 2.49,
+      "price": 2.37,
+      "listPrice": 2.37,
       "onSale": false,
       "priceCut": false,
-      "coupon": null,
-      "couponType": null,
+      "coupon": "Buy 2 H-E-B Fruit Cups, 4 ct., assorted varieties get FREE H-E-B Apple Sauce Cups, 6 ct., assorted varieties (exp 2027-01-12)",
+      "couponType": "combo",
       "aisle": "Aisle 9",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1017050": {
-      "price": 3.11,
-      "listPrice": 3.11,
+      "price": 2.96,
+      "listPrice": 2.96,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Dairy on the Back Wall",
+      "aisle": "Aisle 24",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "4343501": {
-      "price": 7.33,
-      "listPrice": 7.33,
+      "price": 6.98,
+      "listPrice": 6.98,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Back Edge of Deli",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "1627553": {
-      "price": 5.22,
-      "listPrice": 5.22,
+      "price": 4.97,
+      "listPrice": 4.97,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 11",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "2215070": {
-      "price": 10.33,
-      "listPrice": 10.33,
+      "price": 9.84,
+      "listPrice": 9.84,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 14",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "3272545": {
       "price": 9.78,
@@ -2702,15 +2702,15 @@
       "pulled": "2026-10-21"
     },
     "1077766": {
-      "price": 5.89,
-      "listPrice": 5.89,
+      "price": 5.61,
+      "listPrice": 5.61,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Meat Market",
+      "aisle": "In Meat Market on the Left Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "921748": {
       "price": 0.92,
@@ -2735,15 +2735,15 @@
       "pulled": "2026-10-21"
     },
     "5432019": {
-      "price": 6.81,
-      "listPrice": 6.81,
+      "price": 6.49,
+      "listPrice": 6.49,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
-      "aisle": "In Meat Market",
+      "aisle": "In Meat Market on the Back Wall",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "10800562": {
       "price": 3.52,
@@ -3054,15 +3054,15 @@
       "pulled": "2026-10-21"
     },
     "1707986": {
-      "price": 4.39,
-      "listPrice": 4.39,
+      "price": 4.18,
+      "listPrice": 4.18,
       "onSale": false,
       "priceCut": false,
-      "coupon": null,
-      "couponType": null,
+      "coupon": "$3 off your basket when you buy $15 of H-E-B Organics items (excludes beef) (exp 2027-01-12)",
+      "couponType": "coupon",
       "aisle": "Aisle 6",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "395866": {
       "price": 2.39,

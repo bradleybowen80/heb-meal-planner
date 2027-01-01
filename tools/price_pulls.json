@@ -1,7 +1,7 @@
 {
  "pulled": "2027-01-01",
  "store": 789,
- "note": "In-store prices at H-E-B Main St (the price heb.com shows with In-store selected), looked up one page at a time. Covers what the current cards use, not the whole pantry.",
+ "note": "In-store prices at H-E-B Main St (the price heb.com shows with In-store selected), looked up one page at a time on Jan 1, 2027. Covers everything the cards, the plate builder and the weekly checklists use, not the whole pantry.",
  "prices": {
   "81424": {
    "listPrice": 2.48,
@@ -657,6 +657,998 @@
    "flag": "",
    "coupon": null,
    "aisle": "On the Right Edge of Meal Simple",
+   "available": true
+  },
+  "118778": {
+   "listPrice": 3.28,
+   "price": 3.28,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 9",
+   "available": true
+  },
+  "125656": {
+   "listPrice": 1.38,
+   "price": 1.38,
+   "flag": "",
+   "coupon": "$2 off your basket when you buy $10 of any H-E-B or Central Market Frozen Fruit or Vegetables (exp 2027-01-12)",
+   "aisle": "Aisle 17",
+   "available": true
+  },
+  "126644": {
+   "listPrice": 5.0,
+   "price": 5.0,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 27",
+   "available": true
+  },
+  "126850": {
+   "listPrice": 5.0,
+   "price": 5.0,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 27",
+   "available": true
+  },
+  "127787": {
+   "listPrice": 5.0,
+   "price": 5.0,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 27",
+   "available": true
+  },
+  "149725": {
+   "listPrice": 7.47,
+   "price": 7.47,
+   "flag": "",
+   "coupon": "$3.00 OFF FOUR (4) PEPSI®, MOUNTAIN DEW®, STARRY®, MUG®, Bubly, MANZANITA SOL®, GATORADE®, LAY’S®, DORITOS®, CHEETOS®, TOSTITOS®, RUFFLES®, FRITOS®, SMARTFOOD®, SUNCHIPS®, MISS VICKIE'S®, FRITO-LAY® DIPS (exp 2027-01-29)",
+   "aisle": "Aisle 24",
+   "available": true
+  },
+  "313850": {
+   "listPrice": 3.56,
+   "price": 3.56,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 24",
+   "available": true
+  },
+  "318866": {
+   "listPrice": 4.32,
+   "price": 4.32,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "320727": {
+   "listPrice": 5.96,
+   "price": 5.96,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "320978": {
+   "listPrice": 2.11,
+   "price": 2.11,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "321286": {
+   "listPrice": 4.99,
+   "price": 3.97,
+   "flag": "sale",
+   "coupon": null,
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "321289": {
+   "listPrice": 2.57,
+   "price": 1.67,
+   "flag": "sale",
+   "coupon": null,
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "321290": {
+   "listPrice": 3.39,
+   "price": 1.67,
+   "flag": "sale",
+   "coupon": null,
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "325170": {
+   "listPrice": 1.26,
+   "price": 1.26,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "325173": {
+   "listPrice": 1.69,
+   "price": 1.69,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "371743": {
+   "listPrice": 15.49,
+   "price": 15.49,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "371837": {
+   "listPrice": 24.23,
+   "price": 24.23,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "372693": {
+   "listPrice": 6.05,
+   "price": 6.05,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "374744": {
+   "listPrice": 0.64,
+   "price": 0.64,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "374745": {
+   "listPrice": 0.64,
+   "price": 0.64,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "374791": {
+   "listPrice": 2.15,
+   "price": 2.15,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "395830": {
+   "listPrice": 2.48,
+   "price": 2.48,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "460909": {
+   "listPrice": 3.96,
+   "price": 3.46,
+   "flag": "pricecut",
+   "coupon": "$1 off Chex Mix, Gardetto's or Bugles Snacks, 7.5 - 28 oz., assorted varieties (exp 2027-01-12)",
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "529848": {
+   "listPrice": 4.89,
+   "price": 4.89,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Left Wall",
+   "available": true
+  },
+  "583960": {
+   "listPrice": 2.54,
+   "price": 2.54,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "605648": {
+   "listPrice": 2.97,
+   "price": 2.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "618568": {
+   "listPrice": 4.98,
+   "price": 4.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "661103": {
+   "listPrice": 7.16,
+   "price": 7.16,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "672611": {
+   "listPrice": 2.68,
+   "price": 2.38,
+   "flag": "pricecut",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "676456": {
+   "listPrice": 4.82,
+   "price": 4.82,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "782520": {
+   "listPrice": 4.97,
+   "price": 4.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "909594": {
+   "listPrice": 4.98,
+   "price": 4.48,
+   "flag": "pricecut",
+   "coupon": null,
+   "aisle": "Aisle 24",
+   "available": true
+  },
+  "938526": {
+   "listPrice": 3.72,
+   "price": 3.72,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Left Wall",
+   "available": true
+  },
+  "960257": {
+   "listPrice": 9.26,
+   "price": 9.26,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "984624": {
+   "listPrice": 2.27,
+   "price": 1.97,
+   "flag": "sale",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "1017050": {
+   "listPrice": 2.96,
+   "price": 2.96,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 24",
+   "available": true
+  },
+  "1057226": {
+   "listPrice": 11.48,
+   "price": 10.34,
+   "flag": "pricecut",
+   "coupon": null,
+   "aisle": "Aisle 27",
+   "available": true
+  },
+  "1059685": {
+   "listPrice": 11.48,
+   "price": 10.34,
+   "flag": "pricecut",
+   "coupon": null,
+   "aisle": "Aisle 27",
+   "available": true
+  },
+  "1077766": {
+   "listPrice": 5.61,
+   "price": 5.61,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Left Wall",
+   "available": true
+  },
+  "1146492": {
+   "listPrice": 4.97,
+   "price": 4.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "1196328": {
+   "listPrice": 5.74,
+   "price": 5.74,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "1238572": {
+   "listPrice": 8.74,
+   "price": 8.74,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 9",
+   "available": true
+  },
+  "1256960": {
+   "listPrice": 7.38,
+   "price": 7.38,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 4",
+   "available": true
+  },
+  "1266309": {
+   "listPrice": 8.98,
+   "price": 8.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "1297099": {
+   "listPrice": 6.96,
+   "price": 6.96,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "1387370": {
+   "listPrice": 3.98,
+   "price": 3.58,
+   "flag": "pricecut",
+   "coupon": null,
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "1420193": {
+   "listPrice": 6.98,
+   "price": 6.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "1445080": {
+   "listPrice": 9.97,
+   "price": 7.97,
+   "flag": "pricecut",
+   "coupon": null,
+   "aisle": "Aisle 27",
+   "available": true
+  },
+  "1475819": {
+   "listPrice": 4.39,
+   "price": 4.39,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "1502146": {
+   "listPrice": 5.97,
+   "price": 5.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "1540546": {
+   "listPrice": 2.38,
+   "price": 2.38,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 24",
+   "available": true
+  },
+  "1540553": {
+   "listPrice": 2.38,
+   "price": 2.38,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 24",
+   "available": true
+  },
+  "1540560": {
+   "listPrice": 2.38,
+   "price": 2.38,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 24",
+   "available": true
+  },
+  "1557594": {
+   "listPrice": 6.97,
+   "price": 6.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 9",
+   "available": true
+  },
+  "1562550": {
+   "listPrice": 8.98,
+   "price": 8.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "1621055": {
+   "listPrice": 6.98,
+   "price": 6.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "1623373": {
+   "listPrice": 5.98,
+   "price": 5.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": false
+  },
+  "1626659": {
+   "listPrice": 4.88,
+   "price": 4.88,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "1627553": {
+   "listPrice": 4.97,
+   "price": 4.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "1627673": {
+   "listPrice": 5.48,
+   "price": 5.48,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 4",
+   "available": true
+  },
+  "1644005": {
+   "listPrice": 4.24,
+   "price": 4.24,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 25",
+   "available": true
+  },
+  "1707986": {
+   "listPrice": 4.18,
+   "price": 4.18,
+   "flag": "",
+   "coupon": "$3 off your basket when you buy $15 of H-E-B Organics items (excludes beef) (exp 2027-01-12)",
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "1709855": {
+   "listPrice": 3.97,
+   "price": 3.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "1715701": {
+   "listPrice": 4.48,
+   "price": 4.48,
+   "flag": "",
+   "coupon": "$3.00 OFF FOUR (4) PEPSI®, MOUNTAIN DEW®, STARRY®, MUG®, Bubly, MANZANITA SOL®, GATORADE®, LAY’S®, DORITOS®, CHEETOS®, TOSTITOS®, RUFFLES®, FRITOS®, SMARTFOOD®, SUNCHIPS®, MISS VICKIE'S®, FRITO-LAY® DIPS (exp 2027-01-29)",
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "1733783": {
+   "listPrice": 5.97,
+   "price": 5.97,
+   "flag": "",
+   "coupon": "$1 off Chex Mix, Gardetto's or Bugles Snacks, 7.5 - 28 oz., assorted varieties (exp 2027-01-12)",
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "1762752": {
+   "listPrice": 1.68,
+   "price": 1.68,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "1770172": {
+   "listPrice": 5.82,
+   "price": 5.82,
+   "flag": "",
+   "coupon": "25% off Clif, Zbar Energy or Zbar Protein Bars, 5 - 6 ct., assorted varieties (exp 2027-01-12)",
+   "aisle": "Aisle 9",
+   "available": true
+  },
+  "1785330": {
+   "listPrice": 7.97,
+   "price": 7.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 9",
+   "available": true
+  },
+  "1835790": {
+   "listPrice": 3.87,
+   "price": 3.87,
+   "flag": "",
+   "coupon": "Buy Topo Chico Colección or Sabores Sparkling Water, 8 pk. / 12 oz. cans, assorted varieties get FREE Cheez-It Crackers or Snack Mix, 9 - 12.4 oz., assorted varieties (exp 2027-01-05)",
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "1870737": {
+   "listPrice": 3.68,
+   "price": 3.68,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 24",
+   "available": true
+  },
+  "1894949": {
+   "listPrice": 3.89,
+   "price": 3.5,
+   "flag": "sale",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "1970756": {
+   "listPrice": 4.97,
+   "price": 4.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "2003233": {
+   "listPrice": 3.98,
+   "price": 3.98,
+   "flag": "",
+   "coupon": "$3.00 OFF FOUR (4) PEPSI®, MOUNTAIN DEW®, STARRY®, MUG®, Bubly, MANZANITA SOL®, GATORADE®, LAY’S®, DORITOS®, CHEETOS®, TOSTITOS®, RUFFLES®, FRITOS®, SMARTFOOD®, SUNCHIPS®, MISS VICKIE'S®, FRITO-LAY® DIPS (exp 2027-01-29)",
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "2029849": {
+   "listPrice": 4.96,
+   "price": 4.96,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 9",
+   "available": true
+  },
+  "2030694": {
+   "listPrice": 9.76,
+   "price": 9.76,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "2057447": {
+   "listPrice": 3.62,
+   "price": 3.62,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "2112928": {
+   "listPrice": 4.48,
+   "price": 4.48,
+   "flag": "",
+   "coupon": "50¢ off H-E-B Bakery Sourdough Bread (exp 2027-01-05)",
+   "aisle": "On the Right Edge of Bakery",
+   "available": true
+  },
+  "2215070": {
+   "listPrice": 9.84,
+   "price": 9.84,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 14",
+   "available": true
+  },
+  "2309575": {
+   "listPrice": 10.48,
+   "price": 10.48,
+   "flag": "",
+   "coupon": "$1 off Frito Lay Variety Pack, 18 ct., assorted varieties (exp 2027-01-12)",
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "2764002": {
+   "listPrice": 7.47,
+   "price": 7.47,
+   "flag": "",
+   "coupon": "$3.00 OFF FOUR (4) PEPSI®, MOUNTAIN DEW®, STARRY®, MUG®, Bubly, MANZANITA SOL®, GATORADE®, LAY’S®, DORITOS®, CHEETOS®, TOSTITOS®, RUFFLES®, FRITOS®, SMARTFOOD®, SUNCHIPS®, MISS VICKIE'S®, FRITO-LAY® DIPS (exp 2027-01-29)",
+   "aisle": "Aisle 24",
+   "available": true
+  },
+  "2772004": {
+   "listPrice": 3.48,
+   "price": 3.48,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 9",
+   "available": true
+  },
+  "3608031": {
+   "listPrice": 12.97,
+   "price": 12.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Seafood on the Left Wall",
+   "available": true
+  },
+  "3723076": {
+   "listPrice": 6.47,
+   "price": 6.47,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "3723083": {
+   "listPrice": 6.47,
+   "price": 6.47,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "3723088": {
+   "listPrice": 6.47,
+   "price": 6.47,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "3723092": {
+   "listPrice": 6.47,
+   "price": 6.47,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "3771003": {
+   "listPrice": 6.98,
+   "price": 6.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "3775001": {
+   "listPrice": 3.97,
+   "price": 3.97,
+   "flag": "",
+   "coupon": "$3.00 OFF FOUR (4) PEPSI®, MOUNTAIN DEW®, STARRY®, MUG®, Bubly, MANZANITA SOL®, GATORADE®, LAY’S®, DORITOS®, CHEETOS®, TOSTITOS®, RUFFLES®, FRITOS®, SMARTFOOD®, SUNCHIPS®, MISS VICKIE'S®, FRITO-LAY® DIPS (exp 2027-01-29)",
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "4122598": {
+   "listPrice": 2.37,
+   "price": 2.37,
+   "flag": "",
+   "coupon": "Buy 2 H-E-B Fruit Cups, 4 ct., assorted varieties get FREE H-E-B Apple Sauce Cups, 6 ct., assorted varieties (exp 2027-01-12)",
+   "aisle": "Aisle 9",
+   "available": true
+  },
+  "4155021": {
+   "listPrice": 2.77,
+   "price": 2.77,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "4343501": {
+   "listPrice": 6.98,
+   "price": 6.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Back Edge of Deli",
+   "available": true
+  },
+  "4774005": {
+   "listPrice": 24.97,
+   "price": 24.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 27",
+   "available": true
+  },
+  "4833574": {
+   "listPrice": 0.93,
+   "price": 0.93,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "4915012": {
+   "listPrice": 2.08,
+   "price": 2.08,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "4921024": {
+   "listPrice": 9.96,
+   "price": 9.96,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "4923544": {
+   "listPrice": 5.26,
+   "price": 5.26,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "5142533": {
+   "listPrice": 3.94,
+   "price": 3.94,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "5244502": {
+   "listPrice": 22.98,
+   "price": 22.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "5423002": {
+   "listPrice": 4.98,
+   "price": 4.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "5432019": {
+   "listPrice": 6.49,
+   "price": 6.49,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "5748010": {
+   "listPrice": 4.67,
+   "price": 4.67,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "5808502": {
+   "listPrice": 3.52,
+   "price": 3.52,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "5850098": {
+   "listPrice": 21.47,
+   "price": 21.47,
+   "flag": "",
+   "coupon": "20% off any Celsius or Alani Nu, 12 pk., 12 oz., variety pack (exp 2027-01-05)",
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "6015004": {
+   "listPrice": 5.48,
+   "price": 5.48,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 9",
+   "available": true
+  },
+  "7421540": {
+   "listPrice": 8.98,
+   "price": 8.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 25",
+   "available": true
+  },
+  "8630008": {
+   "listPrice": 4.78,
+   "price": 4.78,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "9603009": {
+   "listPrice": 20.97,
+   "price": 20.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "10984012": {
+   "listPrice": 4.33,
+   "price": 4.33,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "10986009": {
+   "listPrice": 4.97,
+   "price": 4.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "11369027": {
+   "listPrice": 5.97,
+   "price": 5.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "11439511": {
+   "listPrice": 2.48,
+   "price": 2.48,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "12118021": {
+   "listPrice": 7.99,
+   "price": 7.99,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "13948511": {
+   "listPrice": 4.98,
+   "price": 4.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Back Edge of Produce",
+   "available": true
+  },
+  "14811013": {
+   "listPrice": 3.67,
+   "price": 3.67,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "15047038": {
+   "listPrice": 5.97,
+   "price": 5.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "15049512": {
+   "listPrice": 5.97,
+   "price": 5.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "15239035": {
+   "listPrice": 3.56,
+   "price": 3.56,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "15341015": {
+   "listPrice": 7.49,
+   "price": 7.49,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Back Edge of Produce",
+   "available": true
+  },
+  "15421038": {
+   "listPrice": 2.18,
+   "price": 2.18,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "15734517": {
+   "listPrice": 2.5,
+   "price": 2.5,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 11",
+   "available": true
+  },
+  "15819032": {
+   "listPrice": 1.94,
+   "price": 1.94,
+   "flag": "",
+   "coupon": "4 for $7 (when you buy 4) BUM Energy Drink, 12 oz. singles, assorted varieties (exp 2027-01-05)",
+   "aisle": "Aisle 5",
+   "available": true
+  },
+  "16106014": {
+   "listPrice": 22.98,
+   "price": 22.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 4",
+   "available": true
+  },
+  "16199014": {
+   "listPrice": 9.87,
+   "price": 9.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 12",
+   "available": true
+  },
+  "16312516": {
+   "listPrice": 9.67,
+   "price": 9.67,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
    "available": true
   }
  }
