@@ -3701,6 +3701,78 @@
       "aisle": "Aisle 10",
       "available": true,
       "pulled": "2027-01-01"
+    },
+    "unpinned-topo-chico": {
+      "price": 0,
+      "listPrice": 0,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "",
+      "available": true,
+      "pulled": null,
+      "unpriced": true
+    },
+    "unpinned-sparkling-flavored": {
+      "price": 0,
+      "listPrice": 0,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "",
+      "available": true,
+      "pulled": null,
+      "unpriced": true
+    },
+    "unpinned-chicken-wings": {
+      "price": 0,
+      "listPrice": 0,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "",
+      "available": true,
+      "pulled": null,
+      "unpriced": true
+    },
+    "unpinned-sliced-almonds": {
+      "price": 0,
+      "listPrice": 0,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "",
+      "available": true,
+      "pulled": null,
+      "unpriced": true
+    },
+    "unpinned-chuck-roast": {
+      "price": 0,
+      "listPrice": 0,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "",
+      "available": true,
+      "pulled": null,
+      "unpriced": true
+    },
+    "unpinned-plums": {
+      "price": 0,
+      "listPrice": 0,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "",
+      "available": true,
+      "pulled": null,
+      "unpriced": true
     }
   }
 }

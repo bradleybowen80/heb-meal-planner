@@ -428,3 +428,19 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .build-line { font-size: 14px; font-weight: 700; margin-top: 6px; }
 .build-line.over { color: var(--primary); }
 .btn:disabled { opacity: 0.45; }
+
+.pill.noprice { background: #ECE7DF; color: var(--ink-2); }
+
+/* Guide count: each day's planned meals against Brad's and Sarah's daily numbers */
+.tally { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 10px 12px; margin: 4px 0 10px; font-size: 14px; }
+.tally-head, .tally-row { display: grid; grid-template-columns: 44px 1fr 1fr; gap: 8px; align-items: baseline; padding: 4px 0; }
+.tally-head { color: var(--ink-2); font-size: 12.5px; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 2px; }
+.tally-head b { color: var(--ink); font-size: 13px; white-space: nowrap; }
+.tally-head { grid-template-columns: 96px 1fr 1fr; } .tally-row { grid-template-columns: 96px 1fr 1fr; }
+.tally-who { display: flex; gap: 10px; font-weight: 800; }
+.tally-who small { font-weight: 600; color: var(--ink-2); font-size: 11.5px; }
+.tally-who .over { color: var(--primary); }
+.tally-row.empty { grid-template-columns: 96px 1fr; color: var(--ink-2); }
+.tally-none { font-size: 12.5px; }
+.tally-note { grid-column: 2 / -1; font-size: 11.5px; color: var(--ink-2); margin-top: -2px; }
+.tally-foot { font-size: 11.5px; color: var(--ink-2); border-top: 1px solid var(--line); margin-top: 4px; padding-top: 6px; }

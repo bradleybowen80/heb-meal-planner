@@ -395,7 +395,7 @@ FREEZER = {"thighs-boneless", "ground-beef-90", "ground-pork", "ny-strip"}
 GUIDE = {
     "blueberries": "1¼ cups = 1 carb", "strawberries": "2 cups = 1 carb", "raspberries": "1½ cups = 1 carb", "blackberries": "1½ cups = 1 carb",
     "apples": "1 medium apple = 1 carb", "bananas": "1 banana = 1 carb", "pears": "1 pear = 1 carb", "oranges": "1 large orange = 1 carb",
-    "mandarins": "3 clementines = 1 carb", "dates": "2 dates = 1 carb", "pineapple": "1 cup = 1 carb", "grapes-red": "20 grapes = 1 carb",
+    "mandarins": "3 clementines = 1 carb", "plums": "3 plums = 1 carb", "dates": "2 dates = 1 carb", "pineapple": "1 cup = 1 carb", "grapes-red": "20 grapes = 1 carb",
     "grapes-green": "20 grapes = 1 carb", "peaches": "2 peaches = 1 carb", "watermelon-cut": "2 cups = 1 carb",
     "pistachios": "20 g = 1 fat", "walnuts": "15 g = 1 fat", "avocados": "½ cup = 1 fat",
     "baby-carrots": "free veggie", "celery": "free veggie", "mini-cucumbers": "free veggie", "radishes": "free veggie", "bell-peppers": "free veggie",
@@ -446,6 +446,26 @@ for key, pid, name, size, section, aisle, list_price, price, flag, coupon in RAW
     item = {"key": key, "section": section, "products": products}
     if key in SALE_ONLY: item["saleOnly"] = True
     if key in STOCK: item["stock"] = STOCK[key]
+    if key in GUIDE: item["guide"] = GUIDE[key]
+    pantry.append(item)
+
+# Things Brad wants on the list that have not been matched to an H-E-B product yet (heb.com was blocking lookups on Jan 1, 2027).
+# They go on the list with no price and a "no price yet" tag. To finish one: look it up, move it into RAW with its real id and price.
+UNPINNED = [
+    ("topo-chico",         "Topo Chico Mineral Water",          "12 pk",        "Beverages"),
+    ("sparkling-flavored", "Flavored Sparkling Water",          "12 pk",        "Beverages"),
+    ("chicken-wings",      "Chicken Wings",                     "about 3 lb",   "Meat"),
+    ("sliced-almonds",     "Sliced Almonds",                    "small bag",    "Pantry"),
+    ("chuck-roast",        "Beef Chuck Roast",                  "about 3 lb",   "Meat"),
+    ("plums",              "Plums",                             "each",         "Produce"),
+]
+seen_keys = {i["key"] for i in pantry}
+for key, name, size, section in UNPINNED:
+    assert key not in seen_keys, key
+    seen_keys.add(key)
+    pid = "unpinned-" + key
+    prices[pid] = {**price_rec("", 0, 0, "", None), "pulled": None, "unpriced": True}
+    item = {"key": key, "section": section, "products": [{"hebId": pid, "name": name, "size": size}]}
     if key in GUIDE: item["guide"] = GUIDE[key]
     pantry.append(item)
 
@@ -509,6 +529,6 @@ if pulls_file.exists():
         if pid in prices:
             prices[pid] = {**price_rec(rec["aisle"] or prices[pid]["aisle"], rec["listPrice"], rec["price"], rec["flag"], rec["coupon"]),
                            "available": rec["available"], "pulled": pulls["pulled"]}
-    if all(pr["pulled"] >= pulls["pulled"] for pr in prices.values()): pulled_on = pulls["pulled"]
+    if all((pr["pulled"] or pulls["pulled"]) >= pulls["pulled"] for pr in prices.values()): pulled_on = pulls["pulled"]
 (out / "prices.json").write_text(json.dumps({"store": STORE, "pulled": pulled_on, "prices": prices}, indent=2) + "\n")
 print(f"wrote {len(pantry)} pantry items, {len(meals)} meals, {len(prices)} prices")

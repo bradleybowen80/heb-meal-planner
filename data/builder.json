@@ -163,13 +163,17 @@
       "name": "Chicken Wings",
       "theme": "easy",
       "minutes": 30,
-      "items": [],
+      "items": [
+        {
+          "key": "chicken-wings",
+          "qty": 1
+        }
+      ],
       "meat": 8,
       "carb": 0,
       "fat": 0,
       "plate": "About 1 lb of wings on the bone (8 oz of meat)",
-      "how": "Pat the wings dry, season, air fry at 400° for 22 to 25 minutes, shaking halfway. About 3 lb feeds the four of you.",
-      "note": "Chicken wings aren't on the shopping list yet; add them by hand."
+      "how": "Pat the wings dry, season, air fry at 400° for 22 to 25 minutes, shaking halfway. About 3 lb feeds the four of you."
     },
     {
       "id": "rotisserie-chicken",
@@ -368,6 +372,27 @@
       "fat": 0,
       "plate": "A ½ lb patty with lettuce, tomato and pickles",
       "how": "Shape the patties to fit: ½ lb for Brad, 6 oz for Sarah, ¼ lb each for the kids (give the kids buns if they want them). Salt and pepper, grill or pan-sear 4 minutes a side."
+    },
+    {
+      "id": "beef-roast",
+      "name": "Beef Roast",
+      "theme": "wildcard",
+      "minutes": 480,
+      "items": [
+        {
+          "key": "chuck-roast",
+          "qty": 1
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.15
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "About 5 oz cooked roast (8 oz raw)",
+      "how": "Season the roast and sear all sides. Slow cooker on low 8 hours with a sliced onion and 1 cup of water or broth, until it pulls apart. A 3 lb roast leaves leftovers."
     },
     {
       "id": "ny-strip",
@@ -1393,13 +1418,16 @@
         {
           "key": "green-beans",
           "qty": 1
+        },
+        {
+          "key": "sliced-almonds",
+          "qty": 0.25
         }
       ],
       "carb": 0,
       "fat": 0.5,
       "plate": "green beans with a spoon of sliced almonds (about ½ fat)",
-      "how": "Stir-fry the green beans in a hot pan 6 to 8 minutes, toss with sliced almonds.",
-      "note": "Sliced almonds aren't on the shopping list yet."
+      "how": "Stir-fry the green beans in a hot pan 6 to 8 minutes, toss with sliced almonds."
     },
     {
       "id": "brussels-bacon",
@@ -1646,6 +1674,21 @@
       "carb": 1,
       "fat": 0,
       "plate": "3 clementines (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "plums",
+      "name": "Plums",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "plums",
+          "qty": 12
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "3 plums (1 carb)",
       "how": ""
     },
     {

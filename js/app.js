@@ -287,9 +287,9 @@
   const price = key => (prices[key] && prices[key].price) || 0;
   const flagsFor = key => {
     const p = prices[key] || {};
-    return { sale: !!(p.onSale || p.priceCut), coupon: !!p.coupon, couponLabel: p.couponType === 'combo' ? 'combo deal' : 'coupon' };
+    return { sale: !!(p.onSale || p.priceCut), coupon: !!p.coupon, couponLabel: p.couponType === 'combo' ? 'combo deal' : 'coupon', noPrice: !!p.unpriced };
   };
-  const pillsFor = keys => keys.reduce((a, k) => { const f = flagsFor(k); a.sale = a.sale || f.sale; if (f.coupon && !a.coupon) { a.coupon = true; a.couponLabel = f.couponLabel; } return a; }, {});
+  const pillsFor = keys => keys.reduce((a, k) => { const f = flagsFor(k); a.sale = a.sale || f.sale; a.noPrice = a.noPrice || f.noPrice; if (f.coupon && !a.coupon) { a.coupon = true; a.couponLabel = f.couponLabel; } return a; }, {});
   // Favorites: a star on any card. Lives on the plan so both phones share it; never cleared by a new week.
   // A day or slot that points at a card that's been deleted counts as empty.
   const gone = d => !!(d && d.mealId && d.type !== 'out' && !meals[d.mealId]);
@@ -301,6 +301,34 @@
   const plateTxt = m => { const p = m && m.plate; return !p ? '' : `${p.meat ? slotNum(p.meat) + ' oz meat' : 'no meat'} · ${slotNum(p.carb || 0)} carb · ${slotNum(p.fat || 0)} fat`; };
   const mins = m => m.minutes >= 120 ? Math.round(m.minutes / 60) + ' hr' : m.minutes + ' min';
   const subOf = m => (m.minutes ? mins(m) + ' · ' : '') + (m.plate ? plateTxt(m) : m.items.length + (m.items.length === 1 ? ' item' : ' items'));
+  // ---------- guide count: what Brad and Sarah have planned for a day against their daily numbers ----------
+  const GUIDE = (builderDoc && builderDoc.guide) || { brad: { meat: 22, slots: 10 }, sarah: { meat: 16, slots: 7 } };
+  // Dinner and lunch cards show Brad's plate; Sarah's share of the meat is her 16 oz a day against his 22. Breakfast cards are per person, so they count the same for both.
+  const sarahMeat = (oz, kind) => kind === 'breakfast' ? oz : Math.round(oz * GUIDE.sarah.meat / GUIDE.brad.meat * 2) / 2;
+  function dayTally(dayId, skipKind) {
+    const t = { brad: { meat: 0, slots: 0 }, sarah: { meat: 0, slots: 0 }, counted: 0, unknown: [] };
+    const slots = [['breakfast', plan.breakfastDays[dayId]], ['lunch', plan.lunchDays[dayId]], ['dinner', plan.days[dayId]]];
+    for (const [kind, e] of slots) {
+      if (kind === skipKind || !e) continue;
+      if (e.type === 'out') { t.unknown.push('eating out'); continue; }
+      const m = e.mealId && meals[e.mealId]; if (!m) continue;
+      if (!m.plate) { t.unknown.push(m.name); continue; }
+      const s = (m.plate.carb || 0) + (m.plate.fat || 0);
+      t.brad.meat += m.plate.meat || 0; t.brad.slots += s; t.sarah.meat += sarahMeat(m.plate.meat || 0, m.kind); t.sarah.slots += s; t.counted++;
+    }
+    return t;
+  }
+  function renderTally() {
+    const el = $('tally'); if (!el) return;
+    const cell = (v, max, unit, more) => `<span class="${v > max ? 'over' : ''}">${slotNum(v)}${more ? '+' : ''}<small>/${max}${unit}</small></span>`;
+    const rows = DAYS.map(day => {
+      const t = dayTally(day.id), more = t.unknown.length > 0;
+      if (!t.counted && !t.unknown.length) return `<div class="tally-row empty"><b>${day.name}</b><span class="tally-none">nothing planned</span></div>`;
+      return `<div class="tally-row"><b>${day.name}</b><span class="tally-who">${cell(t.brad.meat, GUIDE.brad.meat, ' oz', more)}${cell(t.brad.slots, GUIDE.brad.slots, '', more)}</span><span class="tally-who">${cell(t.sarah.meat, GUIDE.sarah.meat, ' oz', more)}${cell(t.sarah.slots, GUIDE.sarah.slots, '', more)}</span>` +
+        (t.unknown.length ? `<span class="tally-note">plus ${esc(t.unknown.join(', '))} (not counted)</span>` : '') + `</div>`;
+    }).join('');
+    el.innerHTML = `<div class="tally"><div class="tally-head"><b>Guide count</b><span class="tally-who">Brad <small>meat · slots</small></span><span class="tally-who">Sarah <small>meat · slots</small></span></div>${rows}<div class="tally-foot">Adds up each day's breakfast, lunch and dinner. Snacks aren't counted.</div></div>`;
+  }
   const isFav = id => !!(plan.favorites && plan.favorites[id]);
   const favFirst = (a, b) => (isFav(b.id) - isFav(a.id)) || a.name.localeCompare(b.name);
   const starHtml = id => `<span class="star${isFav(id) ? ' on' : ''}" role="button" tabindex="0" aria-label="${isFav(id) ? 'Remove from favorites' : 'Add to favorites'}" data-fav="${esc(id)}">${isFav(id) ? '★' : '☆'}</span>`;
@@ -315,7 +343,7 @@
     if (navigator.vibrate) navigator.vibrate(10);
     toast(isFav(id) ? '★ Saved to favorites' : 'Removed from favorites');
   }, true);
-  const pillHtml = p => (p.edited ? '<span class="pill edited">edited</span>' : '') + (p.sale ? '<span class="pill sale">sale</span>' : '') + (p.coupon ? `<span class="pill coupon">${p.couponLabel}</span>` : '');
+  const pillHtml = p => (p.edited ? '<span class="pill edited">edited</span>' : '') + (p.sale ? '<span class="pill sale">sale</span>' : '') + (p.coupon ? `<span class="pill coupon">${p.couponLabel}</span>` : '') + (p.noPrice ? '<span class="pill noprice">no price yet</span>' : '');
   // "½ pack", "1 pack", "1½ packs", "3 pieces" for things sold by weight
   function packText(qty, key) {
     const byWeight = pantry[key] && /Avg\./.test(pantry[key].size);
@@ -493,8 +521,8 @@
         : `<h3>${starHtml(draft.id)}${esc(draft.name)}</h3><p class="hint">${esc(THEME_NAMES[draft.theme] || draft.theme || '')} · serves ${draft.serves || 4}. Changes stick when you tap Save to card.</p>`;
       if (draft.plate) {
         // The guide is for the two adults. A full plate (6 oz of meat or more) is Brad's; Sarah's meat is her 16 oz a day against his 22.
-        const adult = draft.plate.meat >= 6, family = adult && draft.serves === 4 && draft.kind !== 'lunch';
-        const sarah = Math.round(draft.plate.meat * 16 / 22 * 2) / 2;
+        const adult = draft.kind !== 'breakfast' && draft.plate.meat >= 4, family = adult && draft.serves === 4 && draft.kind !== 'lunch';
+        const sarah = sarahMeat(draft.plate.meat, draft.kind);
         html += `<div class="notes plate"><strong>${adult ? "Brad's plate" : 'Per serving'}: ${plateTxt(draft)}</strong>${draft.plate.text ? '<br>' + esc(draft.plate.text) : ''}` +
           (adult ? `<br>Sarah's plate: about ${slotNum(sarah)} oz of the meat.` : '') +
           (family ? ` The kids aren't on the guide. The card buys regular kid portions for them, about 4 oz of meat each.` : '') + `</div>`;
@@ -540,7 +568,7 @@
 
   function render() {
     if ((plan.mealsVersion || 0) > mealsSeen) { mealsSeen = plan.mealsVersion; loadRemoteMeals(); }
-    renderHeader(); renderWeek(); renderChecklist(); renderList(); renderDeals(); renderCatalog(); renderPulled(); renderStockup();
+    renderHeader(); renderWeek(); renderChecklist(); renderList(); renderDeals(); renderCatalog(); renderPulled(); renderStockup(); renderTally();
   }
 
   function renderHeader() {
@@ -989,13 +1017,16 @@
     const paint = () => {
       const t = total(), ready = chosen(proteinGroup).length > 0 || (kind === 'breakfast' && t.ps.length > 0); go.disabled = !ready;
       if (!ready) { sum.innerHTML = `<span class="fine">${kind === 'breakfast' ? 'Tap something to start.' : 'Pick a protein to start.'}</span>`; return; }
-      const slots = t.carb + t.fat, sarahOz = Math.round(t.meat * G.sarah.meat / G.brad.meat * 2) / 2;
-      const left = (who, n) => n >= 0 ? `${slotNum(n)} left for the rest of ${who} day` : `${slotNum(-n)} over ${who} day's slots`;
+      const slots = t.carb + t.fat, sarahOz = sarahMeat(t.meat, kind);
+      // What is already planned for the other meals that day, so the count is for the whole day.
+      const rest = dayTally(kind === 'dinner' ? target.dayId : target.slotId, kind);
+      const left = n => n >= 0 ? `${slotNum(n)} left` : `${slotNum(-n)} over`;
+      const whole = (who, meat, sl, g) => `<div class="build-line ${sl > g.slots || meat > g.meat ? 'over' : ''}">${who}'s ${day.name}${rest.counted ? ' with the rest of the day' : ''}: ${slotNum(meat)} of ${g.meat} oz meat · ${slotNum(sl)} of ${g.slots} slots (${left(g.slots - sl)})</div>`;
       sum.innerHTML = `<strong>${kind === 'breakfast' ? 'One plate' : "Brad's plate"}: ${t.meat ? slotNum(t.meat) + ' oz meat' : 'no meat'} · ${slotNum(t.carb)} carb · ${slotNum(t.fat)} fat</strong>` +
         `<div class="fine">${esc(t.ps.map(x => x.plate).join(' · '))}</div>` +
         t.ps.filter(x => x.note).map(x => `<div class="fine"><em>${esc(x.note)}</em></div>`).join('') +
-        `<div class="build-line ${slots > G.brad.slots ? 'over' : ''}">Brad: ${slotNum(slots)} of ${G.brad.slots} slots, ${left('your', G.brad.slots - slots)}. ${slotNum(t.meat)} of ${G.brad.meat} oz meat.</div>` +
-        `<div class="build-line ${slots > G.sarah.slots ? 'over' : ''}">Sarah: ${kind === 'breakfast' ? '' : `about ${slotNum(sarahOz)} oz meat, `}${slotNum(slots)} of ${G.sarah.slots} slots, ${left('her', G.sarah.slots - slots)}.</div>`;
+        whole('Brad', rest.brad.meat + t.meat, rest.brad.slots + slots, G.brad) + whole('Sarah', rest.sarah.meat + sarahOz, rest.sarah.slots + slots, G.sarah) +
+        (rest.unknown.length ? `<div class="fine">Not counted that day: ${esc(rest.unknown.join(', '))}.</div>` : '');
     };
     body.querySelectorAll('.chips').forEach(row => row.addEventListener('click', e => {
       const b = e.target.closest('.chip'); if (!b) return; const g = row.dataset.group;

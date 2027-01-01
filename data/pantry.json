@@ -3792,6 +3792,73 @@
         }
       ],
       "stock": "check"
+    },
+    {
+      "key": "topo-chico",
+      "section": "Beverages",
+      "products": [
+        {
+          "hebId": "unpinned-topo-chico",
+          "name": "Topo Chico Mineral Water",
+          "size": "12 pk"
+        }
+      ]
+    },
+    {
+      "key": "sparkling-flavored",
+      "section": "Beverages",
+      "products": [
+        {
+          "hebId": "unpinned-sparkling-flavored",
+          "name": "Flavored Sparkling Water",
+          "size": "12 pk"
+        }
+      ]
+    },
+    {
+      "key": "chicken-wings",
+      "section": "Meat",
+      "products": [
+        {
+          "hebId": "unpinned-chicken-wings",
+          "name": "Chicken Wings",
+          "size": "about 3 lb"
+        }
+      ]
+    },
+    {
+      "key": "sliced-almonds",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "unpinned-sliced-almonds",
+          "name": "Sliced Almonds",
+          "size": "small bag"
+        }
+      ]
+    },
+    {
+      "key": "chuck-roast",
+      "section": "Meat",
+      "products": [
+        {
+          "hebId": "unpinned-chuck-roast",
+          "name": "Beef Chuck Roast",
+          "size": "about 3 lb"
+        }
+      ]
+    },
+    {
+      "key": "plums",
+      "section": "Produce",
+      "products": [
+        {
+          "hebId": "unpinned-plums",
+          "name": "Plums",
+          "size": "each"
+        }
+      ],
+      "guide": "3 plums = 1 carb"
     }
   ]
 }
