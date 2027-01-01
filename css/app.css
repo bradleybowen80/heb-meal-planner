@@ -621,7 +621,7 @@ main { padding: 14px 16px 0; }
   #viewPlan > #stockup:empty { display: none; }
   #viewPlan > #tally { grid-row: 2; }
   .stockup { height: calc(100% - 14px); }
-  .week { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 16px; align-items: start; }
+  .week { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; align-items: start; }
   .daycard { height: 100%; display: flex; flex-direction: column; }
   .daycard .day-guide { margin-top: auto; }
   .week-tools { margin-top: 16px; }
@@ -646,5 +646,25 @@ main { padding: 14px 16px 0; }
   .tab { flex: 0 1 150px; flex-direction: row; justify-content: center; gap: 8px; font-size: 14px; min-height: 46px; }
   .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
-/* Roomy monitors: scale everything up a notch so it reads from a chair, not a phone's distance. */
-@media (min-width: 1500px) { html { zoom: 1.12; } }
+/* Big screens: each day is one wide row (dinner, breakfast, lunch, snacks, the day's bars), so the cards are large
+   and the whole week reads top to bottom like a planner page. Everything is also scaled up so it reads from a chair. */
+@media (min-width: 1200px) {
+  .week { grid-template-columns: 1fr; gap: 12px; }
+  .daycard { display: grid; grid-template-columns: minmax(360px, 2fr) repeat(3, minmax(0, 0.95fr)) minmax(340px, 1.5fr); align-items: stretch; height: auto; }
+  .day-more { display: contents; }
+  .day, .day.is-empty, .day.is-out { min-height: 92px; padding: 14px 10px 14px 16px; grid-template-columns: 52px 1fr auto auto; }
+  .day-emoji { width: 52px; height: 52px; font-size: 30px; }
+  .day-name { font-size: 21px; }
+  .day-meal { font-size: 17.5px; -webkit-line-clamp: 3; }
+  .day-sub { font-size: 13.5px; }
+  .day-price { font-size: 17px; }
+  .mini, .mini.wide { grid-column: auto; margin: 12px 6px; min-height: 0; padding: 8px 12px; justify-content: flex-start; gap: 3px; }
+  .mini-k { font-size: 11px; }
+  .mini-v { font-size: 15px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .daycard .day-guide { margin: 0 0 0 6px; border-top: 0; border-left: 1px solid var(--line); align-content: center; padding: 10px 16px; gap: 7px; min-width: 0; }
+  .g-row { font-size: 13.5px; grid-template-columns: 46px minmax(40px, 1fr) 70px minmax(30px, 0.7fr) 44px; }
+  .g-bar { height: 10px; }
+}
+@media (min-width: 1500px) { html { zoom: 1.25; } }
+.g-head { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+.g-head span { white-space: nowrap; }

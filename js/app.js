@@ -586,7 +586,8 @@
     const more = t.unknown.length ? '+' : '';
     const bar = (v, max, cap) => { const pct = Math.min(100, max ? v / max * 100 : 0); const cls = v > max ? ' over' : cap && v >= max * 0.9 ? ' near' : ''; return `<span class="g-bar"><i class="${cls.trim()}" style="width:${pct}%"></i></span>`; };
     const who = (name, x, g) => `<div class="g-row"><b>${name}</b>${bar(x.meat, g.meat, false)}<span class="g-num${x.meat > g.meat ? ' over' : ''}">${slotNum(x.meat)}${more}<small>/${g.meat} oz</small></span>${bar(x.slots, g.slots, true)}<span class="g-num${x.slots > g.slots ? ' over' : ''}">${slotNum(x.slots)}${more}<small>/${g.slots}</small></span></div>`;
-    return `<div class="day-guide">${who('Brad', t.brad, GUIDE.brad)}${who('Sarah', t.sarah, GUIDE.sarah)}` +
+    // Two bars each: meat ounces, then add-on slots (carb slots and fat slots added together against the one daily budget).
+    return `<div class="day-guide"><div class="g-row g-head"><span></span><span>Meat</span><span></span><span>Carbs + fat</span><span></span></div>${who('Brad', t.brad, GUIDE.brad)}${who('Sarah', t.sarah, GUIDE.sarah)}` +
       (t.unknown.length ? `<div class="g-note">plus ${esc(t.unknown.join(', '))} (not counted)</div>` : '') + `</div>`;
   }
   function renderWeek() {
