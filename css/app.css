@@ -412,3 +412,19 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .stockup .su-price { font-weight: 800; font-size: 20px; white-space: nowrap; text-align: right; }
 .stockup .su-price small { font-size: 12px; font-weight: 700; opacity: 0.9; }
 .stockup .su-price .was { display: block; color: #fff; opacity: 0.75; font-size: 12px; margin: 0; }
+
+/* Build a plate */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.chip { border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 14px; padding: 9px 12px; font-weight: 700; font-size: 14.5px; text-align: left; line-height: 1.2; }
+.chip small { display: block; font-weight: 600; font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+.chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.chip.on small { color: #fff; opacity: 0.9; }
+.chip.none { align-self: stretch; display: grid; place-items: center; }
+.build-foot { position: sticky; bottom: 0; background: var(--paper); padding: 6px 0 10px; box-shadow: 0 -10px 14px -8px rgba(0, 0, 0, 0.12); }
+.build-foot .row-actions { margin: 0; }
+.build-sum { border: 1.5px solid var(--primary); border-radius: var(--radius); padding: 10px 14px; margin: 4px 0 8px; }
+.build-sum strong { display: block; font-size: 16px; margin-bottom: 4px; }
+.build-sum .fine { font-size: 12.5px; color: var(--ink-2); }
+.build-line { font-size: 14px; font-weight: 700; margin-top: 6px; }
+.build-line.over { color: var(--primary); }
+.btn:disabled { opacity: 0.45; }

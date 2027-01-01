@@ -1,0 +1,807 @@
+{
+  "about": "Build-a-plate parts. A dinner is one protein plus an optional starch and side. Protein amounts are for the family of 4: Brad's 8 oz, Sarah's 6 oz and two regular kid portions (about 1.5 lb raw). carb and fat are guide slots on one adult plate.",
+  "guide": {
+    "brad": {
+      "meat": 22,
+      "slots": 10
+    },
+    "sarah": {
+      "meat": 16,
+      "slots": 7
+    }
+  },
+  "proteins": [
+    {
+      "id": "lemon-pepper-chicken",
+      "name": "Lemon Pepper Chicken",
+      "theme": "meat-and-three",
+      "minutes": 25,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 0.75
+        },
+        {
+          "key": "lemon-pepper",
+          "qty": 0.1
+        },
+        {
+          "key": "lemons",
+          "qty": 0.25
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz chicken (about 1¼ thighs)",
+      "how": "Toss the thighs in lemon pepper and a squeeze of lemon. Air fryer 400° for 16 to 18 minutes, or oven 425° for 25."
+    },
+    {
+      "id": "honey-garlic-chicken",
+      "name": "Honey Garlic Chicken",
+      "theme": "meat-and-three",
+      "minutes": 25,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 0.75
+        },
+        {
+          "key": "allegro-honey-garlic",
+          "qty": 0.25
+        }
+      ],
+      "meat": 8,
+      "carb": 0.5,
+      "fat": 0,
+      "plate": "8 oz chicken, about ½ carb for the honey marinade",
+      "how": "Marinate the thighs in the Allegro honey garlic 30 minutes or overnight. Air fryer 400° for 16 to 18 minutes, or oven 425° for 25."
+    },
+    {
+      "id": "italian-chicken",
+      "name": "Italian Dressing Chicken",
+      "theme": "meat-and-three",
+      "minutes": 25,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 0.75
+        },
+        {
+          "key": "italian-dressing",
+          "qty": 0.25
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0.5,
+      "plate": "8 oz chicken, about ½ fat for the dressing",
+      "how": "Marinate the thighs in Italian dressing 30 minutes or overnight. Bake at 425° for 25 minutes."
+    },
+    {
+      "id": "citrus-chicken",
+      "name": "Stubb's Citrus Chicken",
+      "theme": "meat-and-three",
+      "minutes": 25,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 0.75
+        },
+        {
+          "key": "stubbs-chicken-marinade",
+          "qty": 0.33
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz chicken",
+      "how": "Marinate the thighs in the Stubb's 30 minutes or overnight. Grill, or air fryer 400° for 16 to 18 minutes, or oven 425° for 25."
+    },
+    {
+      "id": "teriyaki-chicken",
+      "name": "Teriyaki Chicken",
+      "theme": "meat-and-three",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 0.75
+        },
+        {
+          "key": "teriyaki-sauce",
+          "qty": 0.33
+        }
+      ],
+      "meat": 8,
+      "carb": 0.5,
+      "fat": 0,
+      "plate": "8 oz chicken, about ½ carb for the teriyaki",
+      "how": "Cut the thighs bite-size, brown in a hot pan 6 to 8 minutes, add the teriyaki until glossy."
+    },
+    {
+      "id": "bbq-chicken",
+      "name": "BBQ Chicken Thighs",
+      "theme": "bbq",
+      "minutes": 30,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 0.75
+        },
+        {
+          "key": "bbq-sauce",
+          "qty": 0.33
+        }
+      ],
+      "meat": 8,
+      "carb": 0.5,
+      "fat": 0,
+      "plate": "8 oz chicken, about ½ carb for the sauce",
+      "how": "Season, grill or smoke to 175° inside, brush with BBQ sauce for the last 5 minutes. Air fryer works too: 400° for 16 to 18 minutes."
+    },
+    {
+      "id": "plain-chicken",
+      "name": "Air Fryer Chicken Thighs",
+      "theme": "easy",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 0.75
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz chicken",
+      "how": "Season with whatever is on hand. Air fryer 400° for 16 to 18 minutes, or oven 425° for 25."
+    },
+    {
+      "id": "rotisserie-chicken",
+      "name": "Rotisserie Chicken",
+      "theme": "easy",
+      "minutes": 5,
+      "items": [
+        {
+          "key": "rotisserie-chicken",
+          "qty": 1
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "About 6 oz pulled chicken (8 oz raw). Eating the skin adds up to 1 fat",
+      "how": "Store-bought from Costco or H-E-B. Pull the meat. If it came from Costco, tap Have it on the list."
+    },
+    {
+      "id": "hamburger-steaks",
+      "name": "Hamburger Steaks with Onion Gravy",
+      "theme": "meat-and-three",
+      "minutes": 30,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1.5
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.15
+        },
+        {
+          "key": "mushrooms",
+          "qty": 1
+        },
+        {
+          "key": "brown-gravy-mix",
+          "qty": 2
+        },
+        {
+          "key": "worcestershire",
+          "qty": 0.05
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "One ½ lb patty with gravy",
+      "how": "Shape the patties to fit: ½ lb for Brad, 6 oz for Sarah, ¼ lb each for the kids. Sear 4 minutes a side, set aside. Cook sliced onion and mushrooms in the pan, add both gravy packets with 2 cups water and a splash of Worcestershire, return the patties and simmer 10 minutes."
+    },
+    {
+      "id": "meatballs-gravy",
+      "name": "Meatballs and Gravy",
+      "theme": "meat-and-three",
+      "minutes": 35,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1
+        },
+        {
+          "key": "ground-pork",
+          "qty": 0.5
+        },
+        {
+          "key": "eggs",
+          "qty": 0.06
+        },
+        {
+          "key": "breadcrumbs",
+          "qty": 0.09
+        },
+        {
+          "key": "onion-powder",
+          "qty": 0.1
+        },
+        {
+          "key": "garlic-powder",
+          "qty": 0.1
+        },
+        {
+          "key": "brown-gravy-mix",
+          "qty": 2
+        }
+      ],
+      "meat": 8,
+      "carb": 0.5,
+      "fat": 0,
+      "plate": "About 5 meatballs with gravy, about ½ carb for the crumbs",
+      "how": "Mix beef, pork, 1 egg, ⅓ cup bread crumbs, onion powder, garlic powder, salt and pepper. Roll about 16 meatballs. Bake at 400° for 18 minutes or air fry 380° for 10. Whisk both gravy packets with 2 cups water, simmer, add the meatballs."
+    },
+    {
+      "id": "meatloaf",
+      "name": "Meatloaf",
+      "theme": "meat-and-three",
+      "minutes": 60,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1
+        },
+        {
+          "key": "ground-pork",
+          "qty": 0.5
+        },
+        {
+          "key": "eggs",
+          "qty": 0.06
+        },
+        {
+          "key": "breadcrumbs",
+          "qty": 0.09
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.1
+        },
+        {
+          "key": "ketchup",
+          "qty": 0.1
+        },
+        {
+          "key": "worcestershire",
+          "qty": 0.05
+        }
+      ],
+      "meat": 8,
+      "carb": 0.5,
+      "fat": 0,
+      "plate": "A thick slice of meatloaf, about ½ carb for crumbs and ketchup",
+      "how": "Mix the beef and pork with 1 egg, ⅓ cup bread crumbs, diced onion, a splash of Worcestershire, salt and pepper. Shape a loaf, glaze with ketchup, bake at 375° for 45 to 50 minutes."
+    },
+    {
+      "id": "burgers-buns",
+      "name": "Hamburgers on Buns",
+      "theme": "bbq",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1.5
+        },
+        {
+          "key": "burger-buns",
+          "qty": 1
+        },
+        {
+          "key": "sliced-american",
+          "qty": 0.25
+        },
+        {
+          "key": "iceberg-lettuce",
+          "qty": 0.25
+        },
+        {
+          "key": "roma-tomatoes",
+          "qty": 2
+        },
+        {
+          "key": "dill-pickles",
+          "qty": 0.1
+        }
+      ],
+      "meat": 8,
+      "carb": 2,
+      "fat": 0.5,
+      "plate": "A ½ lb burger on a bun (2 carb) with a slice of cheese (½ fat)",
+      "how": "Shape the patties to fit: ½ lb for Brad, 6 oz for Sarah, ¼ lb each for the kids. Salt and pepper, grill or pan-sear 4 minutes a side."
+    },
+    {
+      "id": "burger-patties",
+      "name": "Burger Patties, No Bun",
+      "theme": "bbq",
+      "minutes": 15,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1.5
+        },
+        {
+          "key": "iceberg-lettuce",
+          "qty": 0.25
+        },
+        {
+          "key": "roma-tomatoes",
+          "qty": 2
+        },
+        {
+          "key": "dill-pickles",
+          "qty": 0.1
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "A ½ lb patty with lettuce, tomato and pickles",
+      "how": "Shape the patties to fit: ½ lb for Brad, 6 oz for Sarah, ¼ lb each for the kids (give the kids buns if they want them). Salt and pepper, grill or pan-sear 4 minutes a side."
+    },
+    {
+      "id": "ny-strip",
+      "name": "NY Strip Steaks",
+      "theme": "bbq",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "ny-strip",
+          "qty": 3
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "One ½ lb strip",
+      "how": "Three steaks: one for Brad, most of one for Sarah, the kids split the third. Salt, rest 30 minutes, grill or sear hot 3 to 4 minutes a side, rest 5 minutes."
+    },
+    {
+      "id": "skirt-steak",
+      "name": "Skirt Steak, Fajita Style",
+      "theme": "tacos",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "skirt-steak",
+          "qty": 1.75
+        },
+        {
+          "key": "fajita-seasoning",
+          "qty": 1
+        },
+        {
+          "key": "bell-peppers",
+          "qty": 1
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.15
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz steak with peppers and onions",
+      "how": "Rub with fajita seasoning. Sear or grill hot 3 to 4 minutes a side, rest 5, slice thin against the grain. Cook sliced peppers and onions in the same pan."
+    },
+    {
+      "id": "taco-beef",
+      "name": "Taco Ground Beef",
+      "theme": "tacos",
+      "minutes": 15,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1.5
+        },
+        {
+          "key": "taco-seasoning",
+          "qty": 2
+        },
+        {
+          "key": "salsa",
+          "qty": 0.5
+        },
+        {
+          "key": "iceberg-lettuce",
+          "qty": 0.5
+        },
+        {
+          "key": "roma-tomatoes",
+          "qty": 2
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz taco beef with lettuce, tomato and salsa",
+      "how": "Brown the beef, drain, add the seasoning packets with water and simmer 5 minutes."
+    },
+    {
+      "id": "carnitas",
+      "name": "Pork Carnitas",
+      "theme": "tacos",
+      "minutes": 240,
+      "items": [
+        {
+          "key": "pork-butt-boneless",
+          "qty": 1
+        },
+        {
+          "key": "cumin",
+          "qty": 0.1
+        },
+        {
+          "key": "oregano",
+          "qty": 0.1
+        },
+        {
+          "key": "garlic-powder",
+          "qty": 0.1
+        },
+        {
+          "key": "limes",
+          "qty": 2
+        },
+        {
+          "key": "cilantro",
+          "qty": 1
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "About 5 oz cooked carnitas (8 oz raw)",
+      "how": "Cut the pork butt into big chunks, season with salt, cumin, oregano and garlic powder. Slow cooker on low 8 hours or oven 300° for 3½ hours, covered. Shred and broil 5 minutes to crisp. Makes about 8 servings."
+    },
+    {
+      "id": "catfish",
+      "name": "Air Fryer Breaded Catfish",
+      "theme": "wildcard",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "catfish",
+          "qty": 1.5
+        },
+        {
+          "key": "fish-fry",
+          "qty": 0.5
+        },
+        {
+          "key": "lemons",
+          "qty": 0.25
+        },
+        {
+          "key": "tartar-sauce",
+          "qty": 0.1
+        }
+      ],
+      "meat": 8,
+      "carb": 0.5,
+      "fat": 0,
+      "plate": "8 oz catfish, about ½ carb for the breading",
+      "how": "Pat the fillets dry, press into the fish fry, spray lightly with oil. Air fryer 400° for 10 to 12 minutes, flipping once."
+    }
+  ],
+  "starches": [
+    {
+      "id": "rice",
+      "name": "Rice",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "jasmine-rice",
+          "qty": 0.25
+        }
+      ],
+      "carb": 2,
+      "fat": 0,
+      "plate": "1 cup rice (2 carb)",
+      "how": "Rice in the cooker."
+    },
+    {
+      "id": "ready-rice",
+      "name": "Ready Rice",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "ready-rice",
+          "qty": 2
+        }
+      ],
+      "carb": 2,
+      "fat": 0,
+      "plate": "1 cup rice (2 carb)",
+      "how": "Rice pouches, 90 seconds in the microwave."
+    },
+    {
+      "id": "roasted-potatoes",
+      "name": "Roasted Potatoes",
+      "minutes": 30,
+      "items": [
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        }
+      ],
+      "carb": 2,
+      "fat": 0.5,
+      "plate": "1 cup roasted potatoes (2 carb, ½ fat for the oil)",
+      "how": "Cube the potatoes, toss with 1 tbsp oil, roast at 425° for 30 minutes."
+    },
+    {
+      "id": "potato-wedges",
+      "name": "Potato Wedges",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        }
+      ],
+      "carb": 2,
+      "fat": 0.5,
+      "plate": "1 cup wedges (2 carb, ½ fat for the oil)",
+      "how": "Cut the potatoes into wedges, toss with 1 tbsp oil, air fry at 400° for 18 minutes."
+    },
+    {
+      "id": "mashed-potatoes",
+      "name": "Mashed Potatoes",
+      "minutes": 25,
+      "items": [
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        },
+        {
+          "key": "whole-milk",
+          "qty": 0.03
+        },
+        {
+          "key": "butter",
+          "qty": 0.06
+        }
+      ],
+      "carb": 2,
+      "fat": 0.5,
+      "plate": "1 cup mashed potatoes (2 carb, ½ fat for the butter)",
+      "how": "Boil the potatoes until soft, mash with a little milk and butter."
+    },
+    {
+      "id": "baked-potato",
+      "name": "Baked Potato",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "russet",
+          "qty": 0.4
+        },
+        {
+          "key": "butter",
+          "qty": 0.06
+        }
+      ],
+      "carb": 2,
+      "fat": 0.5,
+      "plate": "A medium baked potato (2 carb) with ½ tbsp butter (½ fat)",
+      "how": "Microwave the potatoes 8 minutes, then air fry at 400° for 10, or bake at 400° for an hour."
+    },
+    {
+      "id": "sweet-potatoes",
+      "name": "Roasted Sweet Potatoes",
+      "minutes": 30,
+      "items": [
+        {
+          "key": "sweet-potato",
+          "qty": 2
+        }
+      ],
+      "carb": 1.5,
+      "fat": 0.5,
+      "plate": "Half a sweet potato (1.5 carb, ½ fat for the oil)",
+      "how": "Cube the sweet potatoes, toss with 1 tbsp oil, roast at 425° for 30 minutes."
+    },
+    {
+      "id": "corn",
+      "name": "Corn",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "corn",
+          "qty": 1
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "⅔ cup corn (1 carb)",
+      "how": "Microwave or simmer the corn."
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "minutes": 12,
+      "items": [
+        {
+          "key": "spaghetti",
+          "qty": 0.5
+        }
+      ],
+      "carb": 2,
+      "fat": 0,
+      "plate": "1 cup cooked pasta (2 carb)",
+      "how": "Boil the pasta."
+    },
+    {
+      "id": "flour-tortillas",
+      "name": "Flour Tortillas",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "flour-tortillas",
+          "qty": 0.5
+        }
+      ],
+      "carb": 3,
+      "fat": 0,
+      "plate": "3 fajita tortillas (3 carb)",
+      "how": "Warm the tortillas in a dry pan."
+    },
+    {
+      "id": "corn-tortillas",
+      "name": "Corn Tortillas",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "corn-tortillas",
+          "qty": 0.75
+        }
+      ],
+      "carb": 2,
+      "fat": 0,
+      "plate": "4 street corn tortillas (2 carb)",
+      "how": "Warm the tortillas in a dry pan."
+    }
+  ],
+  "sides": [
+    {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "broccoli-florets",
+          "qty": 2
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "broccoli free",
+      "how": "Broccoli steams in its bag."
+    },
+    {
+      "id": "green-beans",
+      "name": "Green Beans",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "green-beans",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "green beans free",
+      "how": "Steam or sauté the green beans."
+    },
+    {
+      "id": "cauliflower",
+      "name": "Roasted Cauliflower",
+      "minutes": 25,
+      "items": [
+        {
+          "key": "cauliflower",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "cauliflower free",
+      "how": "Break up the cauliflower, roast at 425° for 25 minutes."
+    },
+    {
+      "id": "asparagus",
+      "name": "Asparagus",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "asparagus",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "asparagus free",
+      "how": "Roast the asparagus at 425° for 10 minutes."
+    },
+    {
+      "id": "stir-fry-veg",
+      "name": "Stir-Fry Veggies",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "stir-fry-veg",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "veggies free",
+      "how": "Cook the frozen stir-fry veggies in a hot pan 3 to 5 minutes."
+    },
+    {
+      "id": "side-salad",
+      "name": "Side Salad",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "romaine",
+          "qty": 0.34
+        },
+        {
+          "key": "cherry-tomatoes",
+          "qty": 0.5
+        },
+        {
+          "key": "ranch",
+          "qty": 0.1
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "salad free, 1 tbsp ranch is about 1 fat",
+      "how": "Chop the romaine, add tomatoes, dressing on the side."
+    },
+    {
+      "id": "coleslaw",
+      "name": "Coleslaw",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "coleslaw-mix",
+          "qty": 1
+        },
+        {
+          "key": "mayo",
+          "qty": 0.1
+        },
+        {
+          "key": "acv",
+          "qty": 0.05
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "slaw with mayo (1 fat)",
+      "how": "Toss the slaw mix with a little mayo, vinegar, salt and pepper."
+    }
+  ]
+}

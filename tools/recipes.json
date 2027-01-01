@@ -778,8 +778,8 @@
       "plate": {
         "meat": 8,
         "carb": 4,
-        "fat": 0.5,
-        "text": "A ½ lb burger on a bun (2 carb) with a slice of cheese (½ fat) and 1 cup wedges (2 carb). No bun is 2 carb, no cheese is 0 fat."
+        "fat": 1,
+        "text": "A ½ lb burger on a bun (2 carb) with a slice of cheese (½ fat) and 1 cup wedges (2 carb, ½ fat for the oil). No bun is 2 carb, no cheese is ½ fat."
       },
       "notes": "Shape the patties to fit: ½ lb for Brad, 6 oz for Sarah, ¼ lb each for the kids. Salt and pepper. Grill or pan-sear 4 minutes a side. Cut the potatoes into wedges, toss with 1 tbsp oil, air fry at 400° for 18 minutes."
     },

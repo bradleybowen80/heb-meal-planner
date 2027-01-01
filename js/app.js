@@ -38,6 +38,8 @@
     ['pantry', 'meals', 'prices', 'checklist', 'plan'].map(n => fetch(`data/${n}.json`, { cache: 'no-cache' }).then(r => r.json()))
   );
   // Freezer stock-up deals from the last ad refresh. Optional: the app works the same without the file.
+  // Build-a-plate parts (proteins, starches, sides). Optional: without the file the Build button just doesn't show.
+  const builderDoc = await fetch('data/builder.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
   const stockupDoc = await fetch('data/stockup.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null) || { deals: [] };
   // Each pantry item lists its products in order of preference. This week's pick: the first in-stock
   // product that's on sale or price-cut, otherwise the first in-stock one. `why` explains a non-default pick.
@@ -923,7 +925,7 @@
     const themed = all.filter(m => day.buckets.includes(m.theme));
     const wild = all.filter(m => !day.buckets.includes(m.theme));
     let html = `<h3>${day.name}: ${day.theme}</h3><p class="hint">Tap a dinner.</p>`;
-    html += `<div class="row-actions">${currentMeal ? '<button type="button" class="btn" id="editMeal">Edit ingredients for this week</button>' : ''}<button type="button" class="btn ghost" id="newMeal">New dinner</button></div>`;
+    html += `<div class="row-actions">${currentMeal ? '<button type="button" class="btn" id="editMeal">Edit ingredients for this week</button>' : ''}${builderDoc ? '<button type="button" class="btn" id="buildPlate">🍽 Build a plate</button>' : ''}<button type="button" class="btn ghost" id="newMeal">New dinner</button></div>`;
     html += `<input class="search" id="dayFind" type="search" placeholder="Search ${all.length} dinners" autocomplete="off">`;
     if (day.buckets.length) {
       html += `<div class="bucket-title">${day.buckets.map(b => THEME_NAMES[b]).join(' / ')}</div>`;
@@ -952,10 +954,58 @@
     }));
     const edit = body.querySelector('#editMeal'); if (edit) edit.addEventListener('click', () => openMealEditor(dayId));
     body.querySelector('#newMeal').addEventListener('click', () => openCardEditor(null, { kind: 'dinner', theme: day.buckets[0] || 'wildcard', putOn: dayId }));
+    const bp = body.querySelector('#buildPlate'); if (bp) bp.addEventListener('click', () => openBuilder(dayId));
     body.querySelector('#outAmount').addEventListener('input', saveOut);
     body.querySelector('#outLabel').addEventListener('input', saveOut);
     body.querySelector('#setOut').addEventListener('click', () => { saveOut(); closeSheet(); });
     body.querySelector('#clearDay').addEventListener('click', () => { plan.days[dayId] = null; save(); closeSheet(); });
+  }
+
+  // ---------- build a plate: pick a protein, a starch and a side; the guide numbers add up as you tap ----------
+  function openBuilder(dayId) {
+    const day = DAYS.find(d => d.id === dayId), G = builderDoc.guide;
+    const pick = { proteins: null, starches: null, sides: null };
+    const groups = [['proteins', 'Protein', false], ['starches', 'Starch', true], ['sides', 'Side', true]];
+    const part = g => builderDoc[g].find(x => x.id === pick[g]) || null;
+    let html = `<h3>Build ${day.name}'s plate</h3><p class="hint">Pick a protein, then a starch and a side if you want them. The numbers are Brad's plate. The kids aren't on the guide; the list buys them regular portions.</p>`;
+    for (const [g, label, optional] of groups) {
+      html += `<div class="bucket-title">${label}</div><div class="chips" data-group="${g}">` +
+        builderDoc[g].map(x => `<button type="button" class="chip" data-id="${x.id}">${esc(x.name)}<small>${g === 'proteins' ? slotNum(x.meat) + ' oz' : ''}${x.carb ? (g === 'proteins' ? ' · ' : '') + slotNum(x.carb) + ' carb' : ''}${x.fat ? (g === 'proteins' || x.carb ? ' · ' : '') + slotNum(x.fat) + ' fat' : ''}${g !== 'proteins' && !x.carb && !x.fat ? 'free' : ''}</small></button>`).join('') +
+        (optional ? `<button type="button" class="chip none on" data-id="">None</button>` : '') + `</div>`;
+    }
+    html += `<div class="build-foot"><div class="build-sum" id="buildSum"></div><div class="row-actions"><button type="button" class="btn" id="buildGo" disabled>Put it on ${day.name}</button><button type="button" class="btn ghost" id="buildBack">Back</button></div></div>`;
+    openSheet(html);
+    const sum = body.querySelector('#buildSum'), go = body.querySelector('#buildGo');
+    const total = () => { const ps = groups.map(([g]) => part(g)).filter(Boolean); return { ps, meat: ps[0] && pick.proteins ? part('proteins').meat : 0, carb: ps.reduce((n, x) => n + (x.carb || 0), 0), fat: ps.reduce((n, x) => n + (x.fat || 0), 0) }; };
+    const paint = () => {
+      const p = part('proteins'); go.disabled = !p;
+      if (!p) { sum.innerHTML = '<span class="fine">Pick a protein to start.</span>'; return; }
+      const t = total(), slots = t.carb + t.fat, sarahOz = Math.round(t.meat * G.sarah.meat / G.brad.meat * 2) / 2;
+      const left = (who, n) => n >= 0 ? `${slotNum(n)} left for the rest of ${who} day` : `${slotNum(-n)} over ${who} day's slots`;
+      sum.innerHTML = `<strong>Brad's plate: ${slotNum(t.meat)} oz meat · ${slotNum(t.carb)} carb · ${slotNum(t.fat)} fat</strong>` +
+        `<div class="fine">${esc(t.ps.map(x => x.plate).join(' · '))}</div>` +
+        `<div class="build-line ${slots > G.brad.slots ? 'over' : ''}">Brad: ${slotNum(slots)} of ${G.brad.slots} slots, ${left('your', G.brad.slots - slots)}. ${slotNum(t.meat)} of ${G.brad.meat} oz meat.</div>` +
+        `<div class="build-line ${slots > G.sarah.slots ? 'over' : ''}">Sarah: about ${slotNum(sarahOz)} oz meat, ${slotNum(slots)} of ${G.sarah.slots} slots, ${left('her', G.sarah.slots - slots)}.</div>`;
+    };
+    body.querySelectorAll('.chips').forEach(row => row.addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      pick[row.dataset.group] = b.dataset.id || null;
+      row.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); paint();
+    }));
+    body.querySelector('#buildBack').addEventListener('click', () => openDay(dayId));
+    go.addEventListener('click', () => {
+      const t = total(), p = part('proteins'); if (!p) return;
+      const items = {}; for (const x of t.ps) for (const it of x.items) items[it.key] = Math.round(((items[it.key] || 0) + it.qty) * 100) / 100;
+      const id = 'build-' + groups.map(([g]) => pick[g] || 'none').join('--');
+      // The same three picks always make the same card. If it already exists, reuse it as it is so any edits Brad saved to it are kept.
+      if (meals[id]) { plan.days[dayId] = { type: 'meal', mealId: id, dropped: [], qty: {} }; save(); closeSheet(); toast(`${day.name}: ${meals[id].name}`); return; }
+      const card = { id, name: t.ps.map(x => x.name).join(', '), kind: 'recipe', theme: p.theme, tags: ['built'], serves: 4,
+        minutes: Math.max(...t.ps.map(x => x.minutes || 0)), items: Object.keys(items).map(key => ({ key, qty: items[key] })),
+        plate: { meat: t.meat, carb: t.carb, fat: t.fat, text: t.ps.map(x => x.plate).join(' · ') + '.' }, notes: t.ps.map(x => x.how).join(' ') };
+      saveMealCard(card);
+      plan.days[dayId] = { type: 'meal', mealId: id, dropped: [], qty: {} }; save(); closeSheet(); toast(`${day.name}: ${card.name}`);
+    });
+    paint();
   }
 
   function openMealEditor(dayId) {
