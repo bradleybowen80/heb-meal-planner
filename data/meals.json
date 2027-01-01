@@ -20,7 +20,7 @@
           "qty": 0.25
         }
       ],
-      "notes": "Two 16 oz trays feeds four (one tray is about 2 servings). Chicken heats in a pan in 5 minutes. Broccoli steams in its bag. Rice in the cooker."
+      "notes": "Two 16 oz trays feeds four (one tray is about 2 servings). Chicken heats in a pan in 5 minutes. Broccoli steams in its bag. Rice in the cooker. Where to find it: H-E-B Main St, On the Right Edge of Meal Simple. Pinned from heb.com in October; not re-checked since."
     },
     {
       "id": "slate-shake",
@@ -1156,7 +1156,7 @@
           "qty": 0.5
         }
       ],
-      "notes": "Two packs feeds four. Chicken and sauce heat in a skillet in about 8 minutes. Rice in the cooker, green beans steamed with butter."
+      "notes": "Two packs feeds four. Chicken and sauce heat in a skillet in about 8 minutes. Rice in the cooker, green beans steamed with butter. Where to find it: H-E-B Main St, On the Right Edge of Meal Simple. Pinned from heb.com in October; not re-checked since."
     },
     {
       "id": "kevins-orange-chicken",
@@ -1183,7 +1183,7 @@
           "qty": 1
         }
       ],
-      "notes": "Two packs feeds four. Crisp the chicken in a skillet or air fryer, toss with the orange sauce. Microwave the stir-fry veggies. Serve over rice."
+      "notes": "Two packs feeds four. Crisp the chicken in a skillet or air fryer, toss with the orange sauce. Microwave the stir-fry veggies. Serve over rice. Where to find it: H-E-B Main St, On the Right Edge of Meal Simple. Pinned from heb.com in October; not re-checked since."
     },
     {
       "id": "taco-beef-rice-bowls-lunch",
@@ -1262,6 +1262,186 @@
       },
       "notes": "Dice the thighs, brown 6 to 8 minutes, add teriyaki until glossy. Serve over rice with steamed broccoli.",
       "lunchTheme": "bowl"
+    },
+    {
+      "id": "chipotle-chicken-bowls-lunch",
+      "name": "Chipotle-Style Chicken Burrito Bowls (for 2)",
+      "kind": "lunch",
+      "theme": "lunch",
+      "tags": [
+        "bowl"
+      ],
+      "serves": 2,
+      "minutes": 25,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 0.5
+        },
+        {
+          "key": "fajita-seasoning",
+          "qty": 0.5
+        },
+        {
+          "key": "jasmine-rice",
+          "qty": 0.12
+        },
+        {
+          "key": "black-beans",
+          "qty": 0.5
+        },
+        {
+          "key": "salsa",
+          "qty": 0.25
+        },
+        {
+          "key": "iceberg-lettuce",
+          "qty": 0.25
+        },
+        {
+          "key": "avocados",
+          "qty": 0.2
+        },
+        {
+          "key": "limes",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 3,
+        "fat": 1,
+        "text": "8 oz chicken over 1 cup rice (2 carb) with \u00bd cup black beans (1 carb) and half an avocado (1 fat). Skip the beans for 2 carb, skip the avocado for 0 fat."
+      },
+      "notes": "Dice the thighs, toss with fajita seasoning and brown 8 minutes. Stir lime juice into the rice. Build the bowls: rice, beans, chicken, lettuce, salsa, avocado."
+    },
+    {
+      "id": "beef-veggie-bowls-lunch",
+      "name": "Ground Beef and Veggie Bowls (for 2)",
+      "kind": "lunch",
+      "theme": "lunch",
+      "tags": [
+        "bowl"
+      ],
+      "serves": 2,
+      "minutes": 20,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1
+        },
+        {
+          "key": "stir-fry-veg",
+          "qty": 0.5
+        },
+        {
+          "key": "jasmine-rice",
+          "qty": 0.12
+        },
+        {
+          "key": "soy-sauce",
+          "qty": 0.05
+        },
+        {
+          "key": "garlic-powder",
+          "qty": 0.05
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0,
+        "text": "8 oz beef with veggies over 1 cup rice (2 carb). Skip the rice for 0 carb."
+      },
+      "notes": "Brown the beef, drain. Add the frozen stir-fry veggies and cook 4 minutes. Season with soy sauce, garlic powder and pepper. Serve over rice."
+    },
+    {
+      "id": "egg-roll-bowls-lunch",
+      "name": "Egg Roll Bowls (for 2)",
+      "kind": "lunch",
+      "theme": "lunch",
+      "tags": [
+        "bowl"
+      ],
+      "serves": 2,
+      "minutes": 15,
+      "items": [
+        {
+          "key": "ground-pork",
+          "qty": 1
+        },
+        {
+          "key": "coleslaw-mix",
+          "qty": 1
+        },
+        {
+          "key": "green-onions",
+          "qty": 1
+        },
+        {
+          "key": "soy-sauce",
+          "qty": 0.05
+        },
+        {
+          "key": "garlic-powder",
+          "qty": 0.05
+        },
+        {
+          "key": "sesame-oil",
+          "qty": 0.02
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 0,
+        "fat": 0,
+        "text": "8 oz pork with cabbage, 0 carb. Over 1 cup rice it is 2 carb."
+      },
+      "notes": "Brown the pork, drain. Add the slaw mix and cook 4 to 5 minutes until just soft. Season with soy sauce, garlic powder and a few drops of sesame oil. Top with green onions."
+    },
+    {
+      "id": "steak-fajita-bowls-lunch",
+      "name": "Steak Fajita Bowls (for 2)",
+      "kind": "lunch",
+      "theme": "lunch",
+      "tags": [
+        "bowl"
+      ],
+      "serves": 2,
+      "minutes": 20,
+      "items": [
+        {
+          "key": "ny-strip",
+          "qty": 2
+        },
+        {
+          "key": "fajita-seasoning",
+          "qty": 0.5
+        },
+        {
+          "key": "bell-peppers",
+          "qty": 0.67
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.1
+        },
+        {
+          "key": "jasmine-rice",
+          "qty": 0.12
+        },
+        {
+          "key": "salsa",
+          "qty": 0.25
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0,
+        "text": "One \u00bd lb strip sliced over 1 cup rice (2 carb) with peppers and onions. Skip the rice for 0 carb."
+      },
+      "notes": "Rub the steaks with fajita seasoning, sear 3 to 4 minutes a side, rest 5 minutes and slice thin. Cook sliced peppers and onion in the same pan. Serve over rice with salsa."
     },
     {
       "id": "chicken-quesadillas-lunch",
@@ -1350,7 +1530,7 @@
           "qty": 2
         }
       ],
-      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway.",
+      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1370,7 +1550,7 @@
           "qty": 2
         }
       ],
-      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway.",
+      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1390,7 +1570,7 @@
           "qty": 2
         }
       ],
-      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway.",
+      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1410,7 +1590,7 @@
           "qty": 2
         }
       ],
-      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway.",
+      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1430,7 +1610,7 @@
           "qty": 2
         }
       ],
-      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway.",
+      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1450,7 +1630,7 @@
           "qty": 2
         }
       ],
-      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway.",
+      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1470,7 +1650,7 @@
           "qty": 2
         }
       ],
-      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway.",
+      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1490,7 +1670,7 @@
           "qty": 2
         }
       ],
-      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway.",
+      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1510,7 +1690,7 @@
           "qty": 2
         }
       ],
-      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway.",
+      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1530,7 +1710,7 @@
           "qty": 2
         }
       ],
-      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway.",
+      "notes": "Frozen single bowls, one each. Microwave about 5 minutes, stir halfway. Where to find it: H-E-B Main St, frozen, Aisle 15. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1552,7 +1732,7 @@
           "qty": 0.25
         }
       ],
-      "notes": "One pouch each. Add hot water, cover 5 minutes. Rice in the cooker (or a microwave rice cup).",
+      "notes": "One pouch each. Add hot water, cover 5 minutes. Rice in the cooker (or a microwave rice cup). Where to find it: H-E-B Main St, Aisle 7. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {
@@ -1574,7 +1754,7 @@
           "qty": 0.25
         }
       ],
-      "notes": "Same idea as the dal tadka, creamier. One pouch each, hot water, 5 minutes, over rice.",
+      "notes": "Same idea as the dal tadka, creamier. One pouch each, hot water, 5 minutes, over rice. Where to find it: H-E-B Main St, Aisle 7. Pinned from heb.com in October; not re-checked since.",
       "lunchTheme": "heat"
     },
     {

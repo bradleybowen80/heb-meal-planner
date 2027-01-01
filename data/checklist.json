@@ -52,12 +52,18 @@
       "items": [
         "meat-sticks",
         "pistachios",
-        "walnuts"
+        "walnuts",
+        "baby-carrots",
+        "celery",
+        "mini-cucumbers",
+        "radishes",
+        "bell-peppers",
+        "avocados"
       ]
     },
     {
       "id": "fruit",
-      "name": "Fruit",
+      "name": "Fruit snacks",
       "items": [
         "apples",
         "bananas",
@@ -190,6 +196,12 @@
     "green-tea": 0,
     "meat-sticks": 0,
     "pistachios": 0,
-    "walnuts": 0
+    "walnuts": 0,
+    "baby-carrots": 0,
+    "celery": 0,
+    "mini-cucumbers": 0,
+    "radishes": 0,
+    "bell-peppers": 0,
+    "avocados": 0
   }
 }

@@ -275,7 +275,8 @@
           "name": "H-E-B Bella Mandarins (Cuties-style)",
           "size": "3 lb bag"
         }
-      ]
+      ],
+      "guide": "3 clementines = 1 carb"
     },
     {
       "key": "oranges",
@@ -286,7 +287,8 @@
           "name": "H-E-B Fresh Navel Oranges",
           "size": "4 lb bag"
         }
-      ]
+      ],
+      "guide": "1 large orange = 1 carb"
     },
     {
       "key": "grapes-red",
@@ -297,7 +299,8 @@
           "name": "Fresh Red Seedless Grapes",
           "size": "3 lb"
         }
-      ]
+      ],
+      "guide": "20 grapes = 1 carb"
     },
     {
       "key": "grapes-green",
@@ -308,7 +311,8 @@
           "name": "Fresh White (Green) Seedless Grapes",
           "size": "3 lb"
         }
-      ]
+      ],
+      "guide": "20 grapes = 1 carb"
     },
     {
       "key": "strawberries",
@@ -319,7 +323,8 @@
           "name": "Fresh Strawberries",
           "size": "1 lb"
         }
-      ]
+      ],
+      "guide": "2 cups = 1 carb"
     },
     {
       "key": "blueberries",
@@ -335,7 +340,8 @@
           "name": "Fresh Jumbo Blueberries",
           "size": "9.8 oz"
         }
-      ]
+      ],
+      "guide": "1\u00bc cups = 1 carb"
     },
     {
       "key": "pears",
@@ -346,7 +352,8 @@
           "name": "Fresh Bartlett Pears",
           "size": "3 lbs"
         }
-      ]
+      ],
+      "guide": "1 pear = 1 carb"
     },
     {
       "key": "pineapple",
@@ -357,7 +364,8 @@
           "name": "H-E-B Fresh Premium Pineapple",
           "size": "Each"
         }
-      ]
+      ],
+      "guide": "1 cup = 1 carb"
     },
     {
       "key": "watermelon-cut",
@@ -368,7 +376,8 @@
           "name": "H-E-B Fresh Cut Seedless Watermelon - Large",
           "size": "Avg. 1.35 lbs"
         }
-      ]
+      ],
+      "guide": "2 cups = 1 carb"
     },
     {
       "key": "bananas",
@@ -379,7 +388,8 @@
           "name": "Fresh Bunch of Bananas, 4-7 Bananas",
           "size": "Avg. 2.4 lbs"
         }
-      ]
+      ],
+      "guide": "1 banana = 1 carb"
     },
     {
       "key": "apples",
@@ -395,7 +405,8 @@
           "name": "H-E-B Fresh Honeycrisp Apples",
           "size": "3 lb bag"
         }
-      ]
+      ],
+      "guide": "1 medium apple = 1 carb"
     },
     {
       "key": "butter",
@@ -1111,7 +1122,8 @@
           "name": "Fresh Raspberries",
           "size": "6 oz"
         }
-      ]
+      ],
+      "guide": "1\u00bd cups = 1 carb"
     },
     {
       "key": "blackberries",
@@ -1122,7 +1134,8 @@
           "name": "Fresh Blackberries",
           "size": "6 oz"
         }
-      ]
+      ],
+      "guide": "1\u00bd cups = 1 carb"
     },
     {
       "key": "dates",
@@ -1133,7 +1146,8 @@
           "name": "Natural Delights Fresh Pitted Medjool Dates",
           "size": "12 oz"
         }
-      ]
+      ],
+      "guide": "2 dates = 1 carb"
     },
     {
       "key": "peaches",
@@ -1144,7 +1158,8 @@
           "name": "H-E-B Yellow Peach",
           "size": "Avg. 0.53 lb"
         }
-      ]
+      ],
+      "guide": "2 peaches = 1 carb"
     },
     {
       "key": "honey",
@@ -1237,7 +1252,8 @@
           "name": "H-E-B Fresh Hass Avocados",
           "size": "5 ct"
         }
-      ]
+      ],
+      "guide": "\u00bd cup = 1 fat"
     },
     {
       "key": "monterey-jack",
@@ -1303,7 +1319,8 @@
           "name": "Wonderful Unsalted No Shells Pistachios",
           "size": "6 oz"
         }
-      ]
+      ],
+      "guide": "20 g = 1 fat"
     },
     {
       "key": "walnuts",
@@ -1314,7 +1331,8 @@
           "name": "H-E-B Walnut Halves & Pieces",
           "size": "11 oz"
         }
-      ]
+      ],
+      "guide": "15 g = 1 fat"
     },
     {
       "key": "macadamias",
@@ -1457,7 +1475,8 @@
           "name": "H-E-B Fresh Sunrise Bell Peppers (red, yellow, orange)",
           "size": "3 ct"
         }
-      ]
+      ],
+      "guide": "free veggie"
     },
     {
       "key": "green-bell-peppers",
@@ -1523,7 +1542,8 @@
           "name": "Fresh Celery Stalk",
           "size": "Each"
         }
-      ]
+      ],
+      "guide": "free veggie"
     },
     {
       "key": "baby-carrots",
@@ -1534,7 +1554,8 @@
           "name": "H-E-B Fresh Baby Carrots",
           "size": "1 lb"
         }
-      ]
+      ],
+      "guide": "free veggie"
     },
     {
       "key": "radishes",
@@ -1545,7 +1566,8 @@
           "name": "H-E-B Fresh Red Radishes",
           "size": "1 lb bag"
         }
-      ]
+      ],
+      "guide": "free veggie"
     },
     {
       "key": "green-cabbage",
@@ -1690,7 +1712,8 @@
           "name": "H-E-B Fresh Mini Seedless Cucumbers",
           "size": "16 oz"
         }
-      ]
+      ],
+      "guide": "free veggie"
     },
     {
       "key": "jalapenos",

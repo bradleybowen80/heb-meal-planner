@@ -391,6 +391,15 @@ CHECK = {"garlic-powder", "onion-powder", "cumin", "smoked-paprika", "chili-powd
 # Meat Brad buys in bulk at Costco and keeps in the freezer (Jan 2027 haul: thighs, ground beef, ground pork, NY strips).
 # Cards still pin the H-E-B product for a price, but it shows under "Make sure you have" until he taps "Need it".
 FREEZER = {"thighs-boneless", "ground-beef-90", "ground-pork", "ny-strip"}
+# What one serving costs on the eating guide (from the guide's Energy Add-Ons and Unlimited Veggies slides). Shown next to snack and fruit picks.
+GUIDE = {
+    "blueberries": "1¼ cups = 1 carb", "strawberries": "2 cups = 1 carb", "raspberries": "1½ cups = 1 carb", "blackberries": "1½ cups = 1 carb",
+    "apples": "1 medium apple = 1 carb", "bananas": "1 banana = 1 carb", "pears": "1 pear = 1 carb", "oranges": "1 large orange = 1 carb",
+    "mandarins": "3 clementines = 1 carb", "dates": "2 dates = 1 carb", "pineapple": "1 cup = 1 carb", "grapes-red": "20 grapes = 1 carb",
+    "grapes-green": "20 grapes = 1 carb", "peaches": "2 peaches = 1 carb", "watermelon-cut": "2 cups = 1 carb",
+    "pistachios": "20 g = 1 fat", "walnuts": "15 g = 1 fat", "avocados": "½ cup = 1 fat",
+    "baby-carrots": "free veggie", "celery": "free veggie", "mini-cucumbers": "free veggie", "radishes": "free veggie", "bell-peppers": "free veggie",
+}
 STOCK = {**{k: "never" for k in NEVER}, **{k: "check" for k in CHECK}, **{k: "freezer" for k in FREEZER}}
 
 # Weekday lunch themes (Mon Kevin's/heat-and-eat, Tue bowls, Wed sandwiches, Thu quesadillas/Tex-Mex, Fri easy).
@@ -437,6 +446,7 @@ for key, pid, name, size, section, aisle, list_price, price, flag, coupon in RAW
     item = {"key": key, "section": section, "products": products}
     if key in SALE_ONLY: item["saleOnly"] = True
     if key in STOCK: item["stock"] = STOCK[key]
+    if key in GUIDE: item["guide"] = GUIDE[key]
     pantry.append(item)
 
 meals = [
@@ -451,7 +461,7 @@ meals = [
             {"key": "broccoli-florets", "qty": 1},
             {"key": "jasmine-rice", "qty": 0.25},
         ],
-        "notes": "Two 16 oz trays feeds four (one tray is about 2 servings). Chicken heats in a pan in 5 minutes. Broccoli steams in its bag. Rice in the cooker.",
+        "notes": "Two 16 oz trays feeds four (one tray is about 2 servings). Chicken heats in a pan in 5 minutes. Broccoli steams in its bag. Rice in the cooker. Where to find it: H-E-B Main St, On the Right Edge of Meal Simple. Pinned from heb.com in October; not re-checked since.",
     },
     {
         "id": "slate-shake",

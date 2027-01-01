@@ -1,5 +1,5 @@
 {
-  "about": "Build-a-plate parts. A dinner is one protein plus an optional starch and side. Protein amounts are for the family of 4: Brad's 8 oz, Sarah's 6 oz and two regular kid portions (about 1.5 lb raw). carb and fat are guide slots on one adult plate.",
+  "about": "Build-a-plate parts. A dinner is one protein plus an optional starch and side. Protein amounts are for the family of 4: Brad's 8 oz, Sarah's 6 oz and two regular kid portions (about 1.5 lb raw). carb and fat are guide slots on one adult plate. extras are the guide's carb and fat add-ons: any number can be added to a plate, 1 slot each. breakfast parts are per person and any number can be picked. For a lunch for two the app scales the family amounts down (protein to 0.6, everything else to half).",
   "guide": {
     "brad": {
       "meat": 22,
@@ -157,6 +157,19 @@
       "fat": 0,
       "plate": "8 oz chicken",
       "how": "Season with whatever is on hand. Air fryer 400° for 16 to 18 minutes, or oven 425° for 25."
+    },
+    {
+      "id": "chicken-wings",
+      "name": "Chicken Wings",
+      "theme": "easy",
+      "minutes": 30,
+      "items": [],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "About 1 lb of wings on the bone (8 oz of meat)",
+      "how": "Pat the wings dry, season, air fry at 400° for 22 to 25 minutes, shaking halfway. About 3 lb feeds the four of you.",
+      "note": "Chicken wings aren't on the shopping list yet; add them by hand."
     },
     {
       "id": "rotisserie-chicken",
@@ -500,6 +513,269 @@
       "fat": 0,
       "plate": "8 oz catfish, about ½ carb for the breading",
       "how": "Pat the fillets dry, press into the fish fry, spray lightly with oil. Air fryer 400° for 10 to 12 minutes, flipping once."
+    },
+    {
+      "id": "chicken-breast",
+      "name": "Chicken Breast",
+      "theme": "meat-and-three",
+      "minutes": 25,
+      "items": [
+        {
+          "key": "chicken-breast",
+          "qty": 0.31
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz chicken breast",
+      "how": "Season the breasts. Bake at 425° for 18 to 22 minutes or air fry at 380° for 15, to 165° inside."
+    },
+    {
+      "id": "pork-chops",
+      "name": "Pork Chops",
+      "theme": "meat-and-three",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "pork-chops",
+          "qty": 0.9
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz pork chops",
+      "how": "Season the chops, sear 4 minutes a side or air fry at 400° for 10 to 12 minutes, to 145° inside. Rest 5 minutes."
+    },
+    {
+      "id": "pork-tenderloin",
+      "name": "Pork Tenderloin",
+      "theme": "meat-and-three",
+      "minutes": 30,
+      "items": [
+        {
+          "key": "pork-tenderloin",
+          "qty": 1.2
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz pork tenderloin",
+      "how": "Season, sear all sides, then roast at 400° for 15 to 20 minutes to 145° inside. Rest 5 minutes and slice."
+    },
+    {
+      "id": "ground-turkey",
+      "name": "Ground Turkey",
+      "theme": "easy",
+      "minutes": 15,
+      "items": [
+        {
+          "key": "ground-turkey",
+          "qty": 1.5
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz ground turkey",
+      "how": "Brown the turkey in a hot pan, season to taste."
+    },
+    {
+      "id": "ground-chicken",
+      "name": "Ground Chicken",
+      "theme": "easy",
+      "minutes": 15,
+      "items": [
+        {
+          "key": "ground-chicken",
+          "qty": 1.5
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz ground chicken",
+      "how": "Brown the ground chicken in a hot pan, season to taste."
+    },
+    {
+      "id": "ribeye",
+      "name": "Ribeye Steaks",
+      "theme": "bbq",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "ribeye",
+          "qty": 1.5
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz ribeye",
+      "how": "Salt, rest 30 minutes, grill or sear hot 4 minutes a side, rest 5 minutes."
+    },
+    {
+      "id": "sirloin",
+      "name": "Sirloin Steak",
+      "theme": "bbq",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "sirloin",
+          "qty": 0.65
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz sirloin",
+      "how": "Salt, rest 30 minutes, grill or sear hot 3 to 4 minutes a side, rest 5 minutes, slice against the grain."
+    },
+    {
+      "id": "smoked-sausage",
+      "name": "Smoked Sausage",
+      "theme": "easy",
+      "minutes": 15,
+      "items": [
+        {
+          "key": "smoked-sausage",
+          "qty": 2
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz sausage",
+      "how": "Slice and brown the sausage in a hot pan, or grill the links whole."
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon",
+      "theme": "wildcard",
+      "minutes": 15,
+      "items": [
+        {
+          "key": "salmon",
+          "qty": 1.5
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz salmon",
+      "how": "Season the fillets. Air fry at 400° for 8 to 10 minutes or bake at 425° for 12."
+    },
+    {
+      "id": "marinated-pork-chops",
+      "name": "Honey Garlic Pork Chops",
+      "theme": "meat-and-three",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "pork-chops",
+          "qty": 0.9
+        },
+        {
+          "key": "allegro-honey-garlic",
+          "qty": 0.25
+        }
+      ],
+      "meat": 8,
+      "carb": 0.5,
+      "fat": 0,
+      "plate": "8 oz pork chops, about ½ carb for the honey marinade",
+      "how": "Marinate the chops in the Allegro honey garlic 30 minutes or overnight. Sear 4 minutes a side or air fry at 400° for 10 to 12 minutes, to 145° inside."
+    },
+    {
+      "id": "italian-pork-chops",
+      "name": "Italian Dressing Pork Chops",
+      "theme": "meat-and-three",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "pork-chops",
+          "qty": 0.9
+        },
+        {
+          "key": "italian-dressing",
+          "qty": 0.25
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0.5,
+      "plate": "8 oz pork chops, about ½ fat for the dressing",
+      "how": "Marinate the chops in Italian dressing 30 minutes or overnight. Sear 4 minutes a side or air fry at 400° for 10 to 12 minutes, to 145° inside."
+    },
+    {
+      "id": "italian-sausage",
+      "name": "Italian Sausage",
+      "theme": "pasta",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "italian-sausage",
+          "qty": 1.2
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz Italian sausage",
+      "how": "Brown the links on all sides, add a splash of water, cover and cook 10 minutes to 160° inside. Or air fry at 380° for 12."
+    },
+    {
+      "id": "pork-sausage",
+      "name": "Pork Sausage",
+      "theme": "easy",
+      "minutes": 15,
+      "items": [
+        {
+          "key": "pork-sausage",
+          "qty": 0.75
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz pork sausage",
+      "how": "Shape into patties or crumble, and brown in a hot pan until cooked through."
+    },
+    {
+      "id": "ground-beef",
+      "name": "Ground Beef",
+      "theme": "easy",
+      "minutes": 15,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1.5
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz ground beef",
+      "how": "Brown the beef in a hot pan, drain, season to taste."
+    },
+    {
+      "id": "ground-pork",
+      "name": "Ground Pork",
+      "theme": "easy",
+      "minutes": 15,
+      "items": [
+        {
+          "key": "ground-pork",
+          "qty": 1.5
+        }
+      ],
+      "meat": 8,
+      "carb": 0,
+      "fat": 0,
+      "plate": "8 oz ground pork",
+      "how": "Brown the pork in a hot pan, drain, season to taste."
     }
   ],
   "starches": [
@@ -636,6 +912,36 @@
       "how": "Microwave or simmer the corn."
     },
     {
+      "id": "green-peas",
+      "name": "Green Peas",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "peas",
+          "qty": 1
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "¾ cup green peas (1 carb)",
+      "how": "Microwave or simmer the peas."
+    },
+    {
+      "id": "butternut-squash",
+      "name": "Butternut Squash",
+      "minutes": 30,
+      "items": [
+        {
+          "key": "butternut",
+          "qty": 1
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1 cup roasted butternut squash (1 carb)",
+      "how": "Peel and cube the squash, spray lightly with oil, roast at 425° for 30 minutes."
+    },
+    {
       "id": "pasta",
       "name": "Pasta",
       "minutes": 12,
@@ -758,6 +1064,363 @@
       "how": "Cook the frozen stir-fry veggies in a hot pan 3 to 5 minutes."
     },
     {
+      "id": "brussels-sprouts",
+      "name": "Brussels Sprouts",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "brussels",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "Brussels sprouts free",
+      "how": "Halve the sprouts, spray lightly with oil, roast at 425° for 20 minutes or air fry at 380° for 12."
+    },
+    {
+      "id": "mushrooms",
+      "name": "Sautéed Mushrooms",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "mushrooms",
+          "qty": 2
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "mushrooms free",
+      "how": "Slice the mushrooms and cook in a hot pan until browned, about 8 minutes."
+    },
+    {
+      "id": "peppers-onions",
+      "name": "Fajita Peppers and Onions",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "bell-peppers",
+          "qty": 1
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.15
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "peppers and onions free",
+      "how": "Slice the peppers and onion, cook in a hot pan 6 to 8 minutes."
+    },
+    {
+      "id": "zucchini",
+      "name": "Zucchini",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "zucchini",
+          "qty": 4
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "zucchini free",
+      "how": "Slice the zucchini, cook in a hot pan 5 minutes or roast at 425° for 15."
+    },
+    {
+      "id": "spinach",
+      "name": "Sautéed Spinach",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "spinach",
+          "qty": 2
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "spinach free",
+      "how": "Wilt the spinach in a hot pan with a little garlic, about 2 minutes."
+    },
+    {
+      "id": "cabbage",
+      "name": "Sautéed Cabbage",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "green-cabbage",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "cabbage free",
+      "how": "Slice the cabbage, cook in a hot pan 8 to 10 minutes with salt and pepper."
+    },
+    {
+      "id": "carrots",
+      "name": "Carrots",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "baby-carrots",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "carrots free",
+      "how": "Steam or roast the carrots, or serve them raw."
+    },
+    {
+      "id": "cucumbers",
+      "name": "Cucumber Slices",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "mini-cucumbers",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "cucumbers free",
+      "how": "Slice and salt the cucumbers."
+    },
+    {
+      "id": "celery",
+      "name": "Celery Sticks",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "celery",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "celery free",
+      "how": "Cut the celery into sticks."
+    },
+    {
+      "id": "radishes",
+      "name": "Radishes",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "radishes",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "radishes free",
+      "how": "Slice the radishes, or roast at 425° for 15 minutes."
+    },
+    {
+      "id": "broccoli-cauliflower",
+      "name": "Roasted Broccoli and Cauliflower",
+      "minutes": 25,
+      "items": [
+        {
+          "key": "broccoli-florets",
+          "qty": 1
+        },
+        {
+          "key": "cauliflower",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "broccoli and cauliflower free",
+      "how": "Spread on a sheet pan, spray lightly with oil, roast at 425° for 20 to 25 minutes."
+    },
+    {
+      "id": "zucchini-squash",
+      "name": "Zucchini and Yellow Squash",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "zucchini",
+          "qty": 2
+        },
+        {
+          "key": "yellow-squash",
+          "qty": 2
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "zucchini and squash free",
+      "how": "Slice into half moons, cook in a hot pan 5 to 6 minutes."
+    },
+    {
+      "id": "mushrooms-onions",
+      "name": "Mushrooms and Onions",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "mushrooms",
+          "qty": 2
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.15
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "mushrooms and onions free",
+      "how": "Slice and cook in a hot pan until browned, about 10 minutes. Good on steaks and burger patties."
+    },
+    {
+      "id": "cabbage-carrots",
+      "name": "Stir-Fried Cabbage and Carrots",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "green-cabbage",
+          "qty": 1
+        },
+        {
+          "key": "baby-carrots",
+          "qty": 0.5
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "cabbage and carrots free",
+      "how": "Slice the cabbage and carrots thin, stir-fry in a hot pan 6 to 8 minutes."
+    },
+    {
+      "id": "veggie-medley",
+      "name": "Roasted Veggie Medley",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "bell-peppers",
+          "qty": 1
+        },
+        {
+          "key": "zucchini",
+          "qty": 2
+        },
+        {
+          "key": "red-onion",
+          "qty": 0.5
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "peppers, zucchini and onion free",
+      "how": "Chop everything, spray lightly with oil, roast at 425° for 20 minutes."
+    },
+    {
+      "id": "carrot-celery-sticks",
+      "name": "Carrot and Celery Sticks",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "baby-carrots",
+          "qty": 1
+        },
+        {
+          "key": "celery",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "carrots and celery free",
+      "how": "Cut the celery into sticks and serve raw with the carrots."
+    },
+    {
+      "id": "cucumber-onion-salad",
+      "name": "Cucumber and Onion Salad",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "mini-cucumbers",
+          "qty": 1
+        },
+        {
+          "key": "red-onion",
+          "qty": 0.25
+        },
+        {
+          "key": "acv",
+          "qty": 0.05
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "cucumbers and onion free",
+      "how": "Slice thin, toss with vinegar, salt and pepper."
+    },
+    {
+      "id": "greens-salad",
+      "name": "Leafy Greens with Vinegar",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "spinach",
+          "qty": 1
+        },
+        {
+          "key": "mini-cucumbers",
+          "qty": 0.5
+        },
+        {
+          "key": "radishes",
+          "qty": 0.25
+        },
+        {
+          "key": "acv",
+          "qty": 0.05
+        }
+      ],
+      "carb": 0,
+      "fat": 0,
+      "plate": "leafy greens, cucumber and radish free",
+      "how": "Toss the greens with sliced cucumber and radish, dress with vinegar or lemon."
+    },
+    {
+      "id": "green-beans-almonds",
+      "name": "Green Beans with Sliced Almonds",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "green-beans",
+          "qty": 1
+        }
+      ],
+      "carb": 0,
+      "fat": 0.5,
+      "plate": "green beans with a spoon of sliced almonds (about ½ fat)",
+      "how": "Stir-fry the green beans in a hot pan 6 to 8 minutes, toss with sliced almonds.",
+      "note": "Sliced almonds aren't on the shopping list yet."
+    },
+    {
+      "id": "brussels-bacon",
+      "name": "Brussels Sprouts with Bacon",
+      "minutes": 20,
+      "items": [
+        {
+          "key": "brussels",
+          "qty": 1
+        },
+        {
+          "key": "bacon",
+          "qty": 0.33
+        }
+      ],
+      "carb": 0,
+      "fat": 0.5,
+      "plate": "Brussels sprouts with 1 slice of bacon (about ½ fat)",
+      "how": "Chop 4 slices of bacon and crisp in a pan. Halve the sprouts and cook in the same pan 8 to 10 minutes."
+    },
+    {
       "id": "side-salad",
       "name": "Side Salad",
       "minutes": 0,
@@ -802,6 +1465,588 @@
       "fat": 1,
       "plate": "slaw with mayo (1 fat)",
       "how": "Toss the slaw mix with a little mayo, vinegar, salt and pepper."
+    }
+  ],
+  "extras": [
+    {
+      "id": "sourdough",
+      "name": "Slice of Sourdough",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "sourdough",
+          "qty": 0.3
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1 slice sourdough (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "oatmeal",
+      "name": "Oatmeal",
+      "minutes": 5,
+      "items": [
+        {
+          "key": "oats",
+          "qty": 0.09
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "⅓ cup dry oats, about ¾ cup cooked (1 carb)",
+      "how": "⅓ cup oats and ⅔ cup water per bowl, microwave 2 minutes."
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "apples",
+          "qty": 0.25
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1 medium apple (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "bananas",
+          "qty": 0.67
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1 banana (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "pear",
+      "name": "Pear",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "pears",
+          "qty": 0.4
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1 pear (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "oranges",
+          "qty": 0.5
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1 large orange (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "blueberries",
+      "name": "Blueberries",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "blueberries",
+          "qty": 2
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1¼ cups blueberries (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "strawberries",
+      "name": "Strawberries",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "strawberries",
+          "qty": 2
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "2 cups strawberries (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "grapes",
+      "name": "Grapes",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "grapes-red",
+          "qty": 0.25
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "20 grapes (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "raspberries",
+      "name": "Raspberries",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "raspberries",
+          "qty": 2
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1½ cups raspberries (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "blackberries",
+      "name": "Blackberries",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "blackberries",
+          "qty": 2
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1½ cups blackberries (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "clementines",
+      "name": "Clementines",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "mandarins",
+          "qty": 0.5
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "3 clementines (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "dates",
+      "name": "Medjool Dates",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "dates",
+          "qty": 0.5
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "2 Medjool dates (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "pineapple",
+      "name": "Pineapple",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "pineapple",
+          "qty": 1
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1 cup pineapple (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "peaches",
+      "name": "Peaches",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "peaches",
+          "qty": 8
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "2 peaches (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "watermelon",
+      "name": "Watermelon",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "watermelon-cut",
+          "qty": 2
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "2 cups watermelon (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "honey",
+          "qty": 0.1
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "1½ tbsp honey (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "milk",
+      "name": "Whole Milk",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "whole-milk",
+          "qty": 0.13
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "½ cup whole milk (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "yogurt",
+      "name": "Yogurt",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "yogurt",
+          "qty": 0.5
+        }
+      ],
+      "carb": 1,
+      "fat": 0,
+      "plate": "½ cup yogurt (1 carb)",
+      "how": ""
+    },
+    {
+      "id": "butter",
+      "name": "Butter",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "butter",
+          "qty": 0.13
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "1 tbsp butter (1 fat)",
+      "how": ""
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "shredded-cheddar",
+          "qty": 0.5
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "1 oz cheese (1 fat)",
+      "how": ""
+    },
+    {
+      "id": "avocado",
+      "name": "Avocado",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "avocados",
+          "qty": 0.4
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "½ cup avocado (1 fat)",
+      "how": ""
+    },
+    {
+      "id": "sour-cream",
+      "name": "Sour Cream",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "sour-cream",
+          "qty": 0.44
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "50 g sour cream (1 fat)",
+      "how": ""
+    },
+    {
+      "id": "bacon",
+      "name": "Bacon",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "bacon",
+          "qty": 0.67
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "2 slices bacon (1 fat)",
+      "how": ""
+    },
+    {
+      "id": "pistachios",
+      "name": "Pistachios",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "pistachios",
+          "qty": 0.2
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "20 g pistachios (1 fat)",
+      "how": ""
+    },
+    {
+      "id": "walnuts",
+      "name": "Walnuts",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "walnuts",
+          "qty": 0.19
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "15 g walnuts (1 fat)",
+      "how": ""
+    },
+    {
+      "id": "macadamias",
+      "name": "Macadamias",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "macadamias",
+          "qty": 0.2
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "15 g macadamias (1 fat)",
+      "how": ""
+    },
+    {
+      "id": "oil",
+      "name": "Olive or Avocado Oil",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "avocado-oil",
+          "qty": 0.02
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "1 tbsp oil (1 fat)",
+      "how": ""
+    },
+    {
+      "id": "half-and-half",
+      "name": "Half-and-Half",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "half-and-half",
+          "qty": 0.17
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "⅓ cup half-and-half (1 fat)",
+      "how": ""
+    },
+    {
+      "id": "heavy-cream",
+      "name": "Heavy Cream",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "heavy-cream",
+          "qty": 0.13
+        }
+      ],
+      "carb": 0,
+      "fat": 1,
+      "plate": "2 tbsp heavy cream (1 fat)",
+      "how": ""
+    }
+  ],
+  "breakfast": [
+    {
+      "id": "slate-shake",
+      "name": "Slate Shake",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "protein-shakes",
+          "qty": 1
+        }
+      ],
+      "meat": 3,
+      "carb": 0,
+      "fat": 0,
+      "plate": "Slate shake, 20 g protein (counts as about 3 oz)",
+      "how": ""
+    },
+    {
+      "id": "oikos-drink",
+      "name": "Oikos Pro Drink",
+      "minutes": 0,
+      "items": [
+        {
+          "key": "oikos-pro-drink",
+          "qty": 1
+        }
+      ],
+      "meat": 3.5,
+      "carb": 0,
+      "fat": 0,
+      "plate": "Oikos Pro drink, 23 g protein (counts as about 3.5 oz)",
+      "how": ""
+    },
+    {
+      "id": "egg-bite",
+      "name": "Sausage Egg Bite",
+      "minutes": 5,
+      "items": [
+        {
+          "key": "eggs",
+          "qty": 0.056
+        },
+        {
+          "key": "pork-sausage",
+          "qty": 0.042
+        },
+        {
+          "key": "sharp-cheddar",
+          "qty": 0.042
+        }
+      ],
+      "meat": 2.5,
+      "carb": 0,
+      "fat": 0.5,
+      "plate": "1 egg bite: an egg plus about 1.3 oz sausage (2.5 oz), a little cheese (about ½ fat)",
+      "how": "Egg bites are made ahead: for 12, brown 1 lb sausage, divide into a greased muffin tin, pour over 12 whisked eggs, top with 4 oz cheddar, bake at 350° for 20 minutes. Reheat 45 seconds."
+    },
+    {
+      "id": "breakfast-taco",
+      "name": "Breakfast Taco",
+      "minutes": 5,
+      "items": [
+        {
+          "key": "eggs",
+          "qty": 0.056
+        },
+        {
+          "key": "pork-sausage",
+          "qty": 0.042
+        },
+        {
+          "key": "flour-tortillas",
+          "qty": 0.05
+        }
+      ],
+      "meat": 2.5,
+      "carb": 1,
+      "fat": 0,
+      "plate": "1 breakfast taco: an egg plus about 1.3 oz sausage (2.5 oz) in a tortilla (1 carb)",
+      "how": "Breakfast tacos are made ahead: for 10, brown 1 lb sausage, scramble 10 eggs into it, fill 10 tortillas and wrap each. Reheat 45 to 60 seconds."
+    },
+    {
+      "id": "eggs-2",
+      "name": "2 Eggs",
+      "minutes": 5,
+      "items": [
+        {
+          "key": "eggs",
+          "qty": 0.11
+        }
+      ],
+      "meat": 2,
+      "carb": 0,
+      "fat": 0,
+      "plate": "2 eggs (2 oz)",
+      "how": "Cook the eggs how you like them."
+    },
+    {
+      "id": "eggs-3",
+      "name": "3 Eggs",
+      "minutes": 5,
+      "items": [
+        {
+          "key": "eggs",
+          "qty": 0.17
+        }
+      ],
+      "meat": 3,
+      "carb": 0,
+      "fat": 0,
+      "plate": "3 eggs (3 oz)",
+      "how": "Cook the eggs how you like them."
+    },
+    {
+      "id": "sausage-patties",
+      "name": "2 Sausage Patties",
+      "minutes": 5,
+      "items": [
+        {
+          "key": "pork-sausage",
+          "qty": 0.083
+        }
+      ],
+      "meat": 2.5,
+      "carb": 0,
+      "fat": 0,
+      "plate": "2 sausage patties (about 2.5 oz)",
+      "how": "Brown the sausage patties in a hot pan."
     }
   ]
 }

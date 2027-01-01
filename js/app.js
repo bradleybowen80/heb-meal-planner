@@ -17,11 +17,12 @@
   };
   // Weekday lunches have a theme, like dinners. Fill picks from the day's theme.
   const LUNCH_DAYS = [
-    { id: 'mon', name: 'Mon', emoji: '🥡', theme: "Kevin's day", bucket: 'heat' },
-    { id: 'tue', name: 'Tue', emoji: '🍚', theme: 'Bowl day', bucket: 'bowl' },
-    { id: 'wed', name: 'Wed', emoji: '🥪', theme: 'Sandwich day', bucket: 'sandwich' },
-    { id: 'thu', name: 'Thu', emoji: '🌯', theme: 'Quesadilla day', bucket: 'mex' },
-    { id: 'fri', name: 'Fri', emoji: '🌭', theme: 'Easy Friday', bucket: 'easy' },
+    // No themed lunch days (Brad, Jan 2027: a one-day theme like sandwich day leaves too much food over). Fill picks any lunch for weekdays.
+    { id: 'mon', name: 'Mon', emoji: '🍽️', theme: '', bucket: null, fill: true },
+    { id: 'tue', name: 'Tue', emoji: '🍽️', theme: '', bucket: null, fill: true },
+    { id: 'wed', name: 'Wed', emoji: '🍽️', theme: '', bucket: null, fill: true },
+    { id: 'thu', name: 'Thu', emoji: '🍽️', theme: '', bucket: null, fill: true },
+    { id: 'fri', name: 'Fri', emoji: '🍽️', theme: '', bucket: null, fill: true },
     { id: 'sat', name: 'Sat', emoji: '🧺', theme: 'Weekend', bucket: null, serves: 4 },
     { id: 'sun', name: 'Sun', emoji: '🧺', theme: 'Weekend', bucket: null, serves: 4 },
   ];
@@ -52,7 +53,7 @@
     const pick = inStock.find(x => x.r.onSale || x.r.priceCut) || inStock[0] || recs[0];
     let why = '';
     if (pick !== recs[0]) why = recs[0].r.available === false ? `${recs[0].p.name} is out of stock` : `on sale, instead of ${recs[0].p.name}`;
-    pantry[it.key] = { key: it.key, section: it.section, name: pick.p.name, size: pick.p.size, hebId: pick.p.hebId, products: prods, why, saleOnly: !!it.saleOnly, stock: it.stock || null };
+    pantry[it.key] = { key: it.key, section: it.section, name: pick.p.name, size: pick.p.size, hebId: pick.p.hebId, products: prods, why, saleOnly: !!it.saleOnly, stock: it.stock || null, guide: it.guide || '' };
     prices[it.key] = pick.r;
   }
   const meals = Object.fromEntries(mealsDoc.meals.map(m => [m.id, m]));
@@ -584,7 +585,7 @@
       li.appendChild(btn); ol.appendChild(li);
     }
     const empties = DAYS.filter(day => (!plan.days[day.id] || refill(plan.days[day.id])) && day.buckets.length);
-    const lunchEmpties = LUNCH_DAYS.filter(ld => ld.bucket && (!(plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId) || refill(plan.lunchDays[ld.id])));
+    const lunchEmpties = LUNCH_DAYS.filter(ld => ld.fill && (!(plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId) || refill(plan.lunchDays[ld.id])));
     const bar = $('weekTools');
     if (bar) {
       const nFill = empties.length + lunchEmpties.length;
@@ -610,8 +611,8 @@
     let nl = 0;
     const usedL = new Set(LUNCH_DAYS.map(ld => plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId).filter(Boolean));
     for (const ld of LUNCH_DAYS) {
-      if (!ld.bucket || (plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId && !refill(plan.lunchDays[ld.id]))) continue;
-      const pool = Object.values(meals).filter(m => m.kind === 'lunch' && m.lunchTheme === ld.bucket && !usedL.has(m.id));
+      if (!ld.fill || (plan.lunchDays[ld.id] && plan.lunchDays[ld.id].mealId && !refill(plan.lunchDays[ld.id]))) continue;
+      const pool = Object.values(meals).filter(m => m.kind === 'lunch' && !usedL.has(m.id));
       if (!pool.length) continue;
       const favs = pool.filter(m => isFav(m.id));
       const pickFrom = favs.length && Math.random() < 0.5 ? favs : pool;   // favorites come up more often
@@ -693,7 +694,7 @@
         const p = pantry[key], qty = plan.checklist[key];
         const skipped = p.saleOnly && !flagsFor(key).sale;
         const row = document.createElement('div'); row.className = 'crow' + (skipped ? ' zero' : '');
-        row.innerHTML = `<div><div class="crow-name">${esc(p.name)}</div><div class="crow-sub">${esc(p.size)}${p.why ? ' · ' + esc(p.why) : ''}${p.saleOnly ? (skipped ? ' · <span class="why">only when on sale: not this week, Costco it</span>' : ' · <span class="why">on sale, grab it here</span>') : ''}</div></div>` +
+        row.innerHTML = `<div><div class="crow-name">${esc(p.name)}</div><div class="crow-sub">${esc(p.size)}${p.guide ? ' · <span class="why">' + esc(p.guide) + '</span>' : ''}${p.why ? ' · ' + esc(p.why) : ''}${p.saleOnly ? (skipped ? ' · <span class="why">only when on sale: not this week, Costco it</span>' : ' · <span class="why">on sale, grab it here</span>') : ''}</div></div>` +
           `<div class="crow-price">${skipped ? '' : money(price(key) * qty)}</div>` +
           `<div class="stepper"><button type="button" aria-label="less">−</button><span class="n">${qty}</span><button type="button" aria-label="more">+</button></div>`;
         const [minus, plus] = row.querySelectorAll('button');
@@ -710,7 +711,7 @@
     }
   }
   // Search-as-you-type over pantry items. Renders at most 40 rows, so a 300-item pantry never bogs a phone down.
-  const itemOption = (key, attr) => `<button type="button" class="option" data-${attr}="${esc(key)}"><div><div class="option-name">${esc(pantry[key].name)}${pillHtml(flagsFor(key))}</div><div class="option-sub">${esc(pantry[key].size)}${pantry[key].saleOnly ? ' · only when on sale' : ''}</div></div><div class="option-price">${money(price(key))}</div></button>`;
+  const itemOption = (key, attr) => `<button type="button" class="option" data-${attr}="${esc(key)}"><div><div class="option-name">${esc(pantry[key].name)}${pillHtml(flagsFor(key))}</div><div class="option-sub">${esc(pantry[key].size)}${pantry[key].guide ? ' · ' + esc(pantry[key].guide) : ''}${pantry[key].saleOnly ? ' · only when on sale' : ''}</div></div><div class="option-price">${money(price(key))}</div></button>`;
   function searchList(input, out, keys, attr, onPick, empty) {
     const draw = () => {
       const q = input.value.trim().toLowerCase();
@@ -738,7 +739,7 @@
     html += `<input class="search" id="lunchFind" type="search" placeholder="Search ${all.length} ${plural}" autocomplete="off">`;
     if (ld.bucket) html += `<div class="bucket-title">${esc(ld.theme)}</div>` + (themed.length ? themed.map(opt).join('') : `<div class="empty-bucket">No ${esc(ld.theme.toLowerCase())} ${plural} yet.</div>`);
     html += `<div class="bucket-title">${ld.bucket ? 'Everything else' : 'All ' + plural}</div>` + rest.map(opt).join('');
-    html += `<div class="row-actions"><button type="button" class="btn ghost" id="lunchNew">New ${kind} card</button>${cur ? `<button type="button" class="btn ghost" id="lunchClear">No ${kind} planned</button>` : ''}</div>`;
+    html += `<div class="row-actions">${builderDoc ? `<button type="button" class="btn" id="lunchBuild">🍽 Build ${kind === 'lunch' ? 'a plate' : 'your own'}</button>` : ''}<button type="button" class="btn ghost" id="lunchNew">New ${kind} card</button>${cur ? `<button type="button" class="btn ghost" id="lunchClear">No ${kind} planned</button>` : ''}</div>`;
     openSheet(html);
     body.querySelectorAll('[data-serves]').forEach(b => b.addEventListener('click', () => {
       const n = Number(b.dataset.serves); store[id] = { ...(store[id] || {}), serves: n }; if (!store[id].mealId) delete store[id].mealId;
@@ -752,6 +753,7 @@
       store[id] = { mealId: b.dataset.lunch, serves: pickServes }; save(); closeSheet(); toast(`${ld.name} ${kind}: ${meals[b.dataset.lunch].name}`);
     }));
     body.querySelector('#lunchNew').addEventListener('click', () => openCardEditor(null, { kind, theme: kind }));
+    const lb = body.querySelector('#lunchBuild'); if (lb) lb.addEventListener('click', () => openBuilder({ kind, slotId: id }));
     const clr = body.querySelector('#lunchClear'); if (clr) clr.addEventListener('click', () => { delete store[id]; save(); closeSheet(); });
   }
   function openAddCard(grp, kind) {
@@ -954,56 +956,73 @@
     }));
     const edit = body.querySelector('#editMeal'); if (edit) edit.addEventListener('click', () => openMealEditor(dayId));
     body.querySelector('#newMeal').addEventListener('click', () => openCardEditor(null, { kind: 'dinner', theme: day.buckets[0] || 'wildcard', putOn: dayId }));
-    const bp = body.querySelector('#buildPlate'); if (bp) bp.addEventListener('click', () => openBuilder(dayId));
+    const bp = body.querySelector('#buildPlate'); if (bp) bp.addEventListener('click', () => openBuilder({ kind: 'dinner', dayId }));
     body.querySelector('#outAmount').addEventListener('input', saveOut);
     body.querySelector('#outLabel').addEventListener('input', saveOut);
     body.querySelector('#setOut').addEventListener('click', () => { saveOut(); closeSheet(); });
     body.querySelector('#clearDay').addEventListener('click', () => { plan.days[dayId] = null; save(); closeSheet(); });
   }
 
-  // ---------- build a plate: pick a protein, a starch and a side; the guide numbers add up as you tap ----------
-  function openBuilder(dayId) {
-    const day = DAYS.find(d => d.id === dayId), G = builderDoc.guide;
-    const pick = { proteins: null, starches: null, sides: null };
-    const groups = [['proteins', 'Protein', false], ['starches', 'Starch', true], ['sides', 'Side', true]];
-    const part = g => builderDoc[g].find(x => x.id === pick[g]) || null;
-    let html = `<h3>Build ${day.name}'s plate</h3><p class="hint">Pick a protein, then a starch and a side if you want them. The numbers are Brad's plate. The kids aren't on the guide; the list buys them regular portions.</p>`;
-    for (const [g, label, optional] of groups) {
-      html += `<div class="bucket-title">${label}</div><div class="chips" data-group="${g}">` +
-        builderDoc[g].map(x => `<button type="button" class="chip" data-id="${x.id}">${esc(x.name)}<small>${g === 'proteins' ? slotNum(x.meat) + ' oz' : ''}${x.carb ? (g === 'proteins' ? ' · ' : '') + slotNum(x.carb) + ' carb' : ''}${x.fat ? (g === 'proteins' || x.carb ? ' · ' : '') + slotNum(x.fat) + ' fat' : ''}${g !== 'proteins' && !x.carb && !x.fat ? 'free' : ''}</small></button>`).join('') +
-        (optional ? `<button type="button" class="chip none on" data-id="">None</button>` : '') + `</div>`;
-    }
+  // ---------- build a plate: tap a protein, starch, sides and add-ons; the guide numbers add up as you go ----------
+  // target: { kind: 'dinner', dayId } or { kind: 'lunch' | 'breakfast', slotId }
+  function openBuilder(target) {
+    const kind = target.kind, G = builderDoc.guide;
+    const day = kind === 'dinner' ? DAYS.find(d => d.id === target.dayId) : SLOTS[kind].days.find(x => x.id === target.slotId);
+    const proteinGroup = kind === 'breakfast' ? 'breakfast' : 'proteins';
+    // Dinner and lunch take one protein; breakfast can stack (a shake plus eggs). One starch at most. Any number of sides and add-ons.
+    const one = { starches: null }, many = { sides: new Set(), extras: new Set() };
+    if (kind === 'breakfast') many.breakfast = new Set(); else one.proteins = null;
+    const order = [proteinGroup, 'starches', 'sides', 'extras'].filter(g => (builderDoc[g] || []).length && !(kind === 'breakfast' && g === 'starches'));
+    const labels = { proteins: 'Protein', breakfast: 'Protein (tap as many as you want)', starches: 'Starch', sides: 'Sides (tap as many as you want)', extras: 'Add-ons (tap any, 1 slot each)' };
+    const chosen = g => g in one ? builderDoc[g].filter(x => x.id === one[g]) : builderDoc[g].filter(x => many[g].has(x.id));
+    const parts = () => order.flatMap(chosen);
+    const chipSub = (g, x) => [g === proteinGroup ? slotNum(x.meat) + ' oz' : '', x.carb ? slotNum(x.carb) + ' carb' : '', x.fat ? slotNum(x.fat) + ' fat' : ''].filter(Boolean).join(' · ') || 'free';
+    const title = kind === 'dinner' ? `Build ${day.name}'s plate` : `Build ${day.name} ${kind}`;
+    let html = `<h3>${title}</h3><p class="hint">${kind === 'breakfast' ? 'Tap what you are having. The numbers are for one person.' : "Pick a protein, then a starch, sides and add-ons if you want them. The numbers are Brad's plate." + (kind === 'dinner' ? " The kids aren't on the guide; the list buys them regular portions." : ' The list buys for the two of you.')}</p>`;
+    for (const g of order) html += `<div class="bucket-title">${labels[g]}</div><div class="chips" data-group="${g}">` +
+      builderDoc[g].map(x => `<button type="button" class="chip" data-id="${x.id}">${esc(x.name)}<small>${chipSub(g, x)}</small></button>`).join('') +
+      (g === 'starches' ? `<button type="button" class="chip none on" data-id="">None</button>` : '') + `</div>`;
     html += `<div class="build-foot"><div class="build-sum" id="buildSum"></div><div class="row-actions"><button type="button" class="btn" id="buildGo" disabled>Put it on ${day.name}</button><button type="button" class="btn ghost" id="buildBack">Back</button></div></div>`;
     openSheet(html);
     const sum = body.querySelector('#buildSum'), go = body.querySelector('#buildGo');
-    const total = () => { const ps = groups.map(([g]) => part(g)).filter(Boolean); return { ps, meat: ps[0] && pick.proteins ? part('proteins').meat : 0, carb: ps.reduce((n, x) => n + (x.carb || 0), 0), fat: ps.reduce((n, x) => n + (x.fat || 0), 0) }; };
+    const total = () => { const ps = parts(); return { ps, meat: chosen(proteinGroup).reduce((n, x) => n + (x.meat || 0), 0), carb: ps.reduce((n, x) => n + (x.carb || 0), 0), fat: ps.reduce((n, x) => n + (x.fat || 0), 0) }; };
     const paint = () => {
-      const p = part('proteins'); go.disabled = !p;
-      if (!p) { sum.innerHTML = '<span class="fine">Pick a protein to start.</span>'; return; }
-      const t = total(), slots = t.carb + t.fat, sarahOz = Math.round(t.meat * G.sarah.meat / G.brad.meat * 2) / 2;
+      const t = total(), ready = chosen(proteinGroup).length > 0 || (kind === 'breakfast' && t.ps.length > 0); go.disabled = !ready;
+      if (!ready) { sum.innerHTML = `<span class="fine">${kind === 'breakfast' ? 'Tap something to start.' : 'Pick a protein to start.'}</span>`; return; }
+      const slots = t.carb + t.fat, sarahOz = Math.round(t.meat * G.sarah.meat / G.brad.meat * 2) / 2;
       const left = (who, n) => n >= 0 ? `${slotNum(n)} left for the rest of ${who} day` : `${slotNum(-n)} over ${who} day's slots`;
-      sum.innerHTML = `<strong>Brad's plate: ${slotNum(t.meat)} oz meat · ${slotNum(t.carb)} carb · ${slotNum(t.fat)} fat</strong>` +
+      sum.innerHTML = `<strong>${kind === 'breakfast' ? 'One plate' : "Brad's plate"}: ${t.meat ? slotNum(t.meat) + ' oz meat' : 'no meat'} · ${slotNum(t.carb)} carb · ${slotNum(t.fat)} fat</strong>` +
         `<div class="fine">${esc(t.ps.map(x => x.plate).join(' · '))}</div>` +
+        t.ps.filter(x => x.note).map(x => `<div class="fine"><em>${esc(x.note)}</em></div>`).join('') +
         `<div class="build-line ${slots > G.brad.slots ? 'over' : ''}">Brad: ${slotNum(slots)} of ${G.brad.slots} slots, ${left('your', G.brad.slots - slots)}. ${slotNum(t.meat)} of ${G.brad.meat} oz meat.</div>` +
-        `<div class="build-line ${slots > G.sarah.slots ? 'over' : ''}">Sarah: about ${slotNum(sarahOz)} oz meat, ${slotNum(slots)} of ${G.sarah.slots} slots, ${left('her', G.sarah.slots - slots)}.</div>`;
+        `<div class="build-line ${slots > G.sarah.slots ? 'over' : ''}">Sarah: ${kind === 'breakfast' ? '' : `about ${slotNum(sarahOz)} oz meat, `}${slotNum(slots)} of ${G.sarah.slots} slots, ${left('her', G.sarah.slots - slots)}.</div>`;
     };
     body.querySelectorAll('.chips').forEach(row => row.addEventListener('click', e => {
-      const b = e.target.closest('.chip'); if (!b) return;
-      pick[row.dataset.group] = b.dataset.id || null;
-      row.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); paint();
+      const b = e.target.closest('.chip'); if (!b) return; const g = row.dataset.group;
+      if (g in many) { const set = many[g]; set.has(b.dataset.id) ? set.delete(b.dataset.id) : set.add(b.dataset.id); b.classList.toggle('on', set.has(b.dataset.id)); }
+      else { one[g] = b.dataset.id || null; row.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); }
+      paint();
     }));
-    body.querySelector('#buildBack').addEventListener('click', () => openDay(dayId));
+    body.querySelector('#buildBack').addEventListener('click', () => kind === 'dinner' ? openDay(target.dayId) : openLunchDay(target.slotId, kind));
     go.addEventListener('click', () => {
-      const t = total(), p = part('proteins'); if (!p) return;
-      const items = {}; for (const x of t.ps) for (const it of x.items) items[it.key] = Math.round(((items[it.key] || 0) + it.qty) * 100) / 100;
-      const id = 'build-' + groups.map(([g]) => pick[g] || 'none').join('--');
-      // The same three picks always make the same card. If it already exists, reuse it as it is so any edits Brad saved to it are kept.
-      if (meals[id]) { plan.days[dayId] = { type: 'meal', mealId: id, dropped: [], qty: {} }; save(); closeSheet(); toast(`${day.name}: ${meals[id].name}`); return; }
-      const card = { id, name: t.ps.map(x => x.name).join(', '), kind: 'recipe', theme: p.theme, tags: ['built'], serves: 4,
-        minutes: Math.max(...t.ps.map(x => x.minutes || 0)), items: Object.keys(items).map(key => ({ key, qty: items[key] })),
-        plate: { meat: t.meat, carb: t.carb, fat: t.fat, text: t.ps.map(x => x.plate).join(' · ') + '.' }, notes: t.ps.map(x => x.how).join(' ') };
-      saveMealCard(card);
-      plan.days[dayId] = { type: 'meal', mealId: id, dropped: [], qty: {} }; save(); closeSheet(); toast(`${day.name}: ${card.name}`);
+      const t = total(); if (go.disabled) return;
+      // Parts are written for the family dinner (protein about 1.5 lb). A lunch for two takes 0.6 of the protein (Brad 8 oz + Sarah 6 oz)
+      // and half of everything else; breakfast proteins are already per person, and its sides and add-ons are a quarter.
+      const scale = g => kind === 'dinner' ? 1 : kind === 'lunch' ? (g === proteinGroup ? 0.6 : 0.5) : (g === proteinGroup ? 1 : 0.25);
+      const items = {}; for (const g of order) for (const x of chosen(g)) for (const it of x.items) items[it.key] = Math.round(((items[it.key] || 0) + it.qty * scale(g)) * 100) / 100;
+      const id = (kind === 'dinner' ? 'build-' : kind === 'lunch' ? 'lunch-build-' : 'bfast-build-') + [kind === 'breakfast' ? null : (one.proteins || 'none'), kind === 'breakfast' ? null : (one.starches || 'none')].filter(Boolean).concat(order.filter(g => g in many).flatMap(g => chosen(g).map(x => x.id))).join('--');
+      const put = mealId => {
+        if (kind === 'dinner') plan.days[target.dayId] = { type: 'meal', mealId, dropped: [], qty: {} };
+        else { const store = plan[SLOTS[kind].store]; store[target.slotId] = { mealId, serves: (store[target.slotId] && store[target.slotId].serves) || day.serves || meals[mealId].serves }; }
+        save(); closeSheet(); toast(`${day.name}${kind === 'dinner' ? '' : ' ' + kind}: ${meals[mealId].name}`);
+      };
+      // The same picks always make the same card. If it already exists, reuse it as it is so any edits Brad saved to it are kept.
+      if (meals[id]) return put(id);
+      const lead = chosen(proteinGroup)[0];
+      const card = { id, name: t.ps.map(x => x.name).join(', ') + (kind === 'lunch' ? ' (for 2)' : ''), kind: kind === 'dinner' ? 'recipe' : kind, theme: kind === 'dinner' ? lead.theme : kind, tags: ['built'],
+        serves: kind === 'dinner' ? 4 : kind === 'lunch' ? 2 : 1, minutes: Math.max(0, ...t.ps.map(x => x.minutes || 0)), items: Object.keys(items).map(key => ({ key, qty: items[key] })),
+        plate: { meat: t.meat, carb: t.carb, fat: t.fat, text: t.ps.map(x => x.plate).join(' · ') + '.' }, notes: t.ps.map(x => x.how).concat(t.ps.map(x => x.note)).filter(Boolean).join(' ') };
+      saveMealCard(card); put(id);
     });
     paint();
   }
