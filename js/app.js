@@ -716,7 +716,8 @@
         return null;
       };
       for (const day of picking) {
-        let pool = Object.values(meals).filter(m => m.theme !== 'bbq' && !['breakfast', 'lunch'].includes(m.kind) && !used.has(m.id));
+        // Side-dish cards (tagged 'side', no meat) are never auto-picked as the dinner.
+        let pool = Object.values(meals).filter(m => m.theme !== 'bbq' && !(m.tags || []).includes('side') && !['breakfast', 'lunch'].includes(m.kind) && !used.has(m.id));
         if (pool.some(m => !before.has(m.id))) pool = pool.filter(m => !before.has(m.id));
         const id = (!pool.length || Math.random() < 0.25) ? (builtPlate() || (pool.length ? fav(pool).id : null)) : fav(pool).id;
         if (!id) continue;

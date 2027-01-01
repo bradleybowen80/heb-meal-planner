@@ -49,6 +49,39 @@
       "notes": "One can. 20g protein."
     },
     {
+      "id": "sheet-pan-carrots-potatoes",
+      "name": "Sheet Pan Roasted Carrots and Potatoes",
+      "kind": "recipe",
+      "theme": "wildcard",
+      "tags": [
+        "side",
+        "sheet pan"
+      ],
+      "serves": 4,
+      "minutes": 40,
+      "items": [
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        },
+        {
+          "key": "baby-carrots",
+          "qty": 1
+        },
+        {
+          "key": "garlic-powder",
+          "qty": 0.05
+        }
+      ],
+      "plate": {
+        "meat": 0,
+        "carb": 2,
+        "fat": 0.5,
+        "text": "1 cup roasted potatoes (2 carb), \u00bd fat for the oil, carrots free. No meat on this card, so it's a side: add a protein, or pick it as the starch in Build a plate."
+      },
+      "notes": "Heat the oven to 425\u00b0. Cut 2 lb of gold potatoes into 1-inch chunks. Leave the baby carrots whole and halve any thick ones. Toss both with 2 tbsp oil, salt, pepper and garlic powder. Spread on one sheet pan in a single layer so they brown instead of steam. Roast 35 to 40 minutes, turning once, until browned and tender."
+    },
+    {
       "id": "lemon-pepper-chicken-potatoes-green-beans",
       "name": "Lemon Pepper Chicken, Roasted Potatoes, Green Beans",
       "kind": "recipe",

@@ -850,6 +850,25 @@
       "how": "Cube the potatoes, toss with 1 tbsp oil, roast at 425° for 30 minutes."
     },
     {
+      "id": "sheet-pan-carrots-potatoes",
+      "name": "Sheet Pan Carrots and Potatoes",
+      "minutes": 40,
+      "items": [
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        },
+        {
+          "key": "baby-carrots",
+          "qty": 1
+        }
+      ],
+      "carb": 2,
+      "fat": 0.5,
+      "plate": "1 cup roasted potatoes plus all the roasted carrots you want (2 carb, ½ fat for the oil)",
+      "how": "Heat the oven to 425°. Cut 2 lb of gold potatoes into 1-inch chunks. Leave the baby carrots whole and halve any thick ones. Toss both with 2 tbsp oil, salt, pepper and garlic powder. Spread on one sheet pan in a single layer so they brown instead of steam. Roast 35 to 40 minutes, turning once, until browned and tender."
+    },
+    {
       "id": "potato-wedges",
       "name": "Potato Wedges",
       "minutes": 20,
