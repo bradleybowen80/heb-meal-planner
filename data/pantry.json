@@ -723,7 +723,8 @@
           "name": "H-E-B 100% Pure Ground Beef Sirloin, 90% Lean",
           "size": "1 lb"
         }
-      ]
+      ],
+      "stock": "freezer"
     },
     {
       "key": "ribeye",
@@ -745,7 +746,8 @@
           "name": "H-E-B Boneless Beef New York Strip Steak",
           "size": "Avg. 0.65 lb"
         }
-      ]
+      ],
+      "stock": "freezer"
     },
     {
       "key": "sirloin",
@@ -833,7 +835,8 @@
           "name": "H-E-B Natural Boneless Skinless Chicken Thighs",
           "size": "Avg. 2.0 lbs"
         }
-      ]
+      ],
+      "stock": "freezer"
     },
     {
       "key": "thighs-bonein",
@@ -3301,7 +3304,8 @@
           "name": "H-E-B Ground Pork, 80% Lean",
           "size": "Avg. 1.0 lb"
         }
-      ]
+      ],
+      "stock": "freezer"
     },
     {
       "key": "coleslaw-mix",
@@ -3539,6 +3543,232 @@
           "size": "8 ct"
         }
       ]
+    },
+    {
+      "key": "lemon-pepper",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "5156577",
+          "name": "H-E-B Lemon Pepper Spice Blend",
+          "size": "3.88 oz"
+        }
+      ],
+      "stock": "check"
+    },
+    {
+      "key": "stubbs-chicken-marinade",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "272018",
+          "name": "Stubb's Citrus & Onion Chicken Marinade",
+          "size": "12 oz"
+        }
+      ],
+      "stock": "check"
+    },
+    {
+      "key": "allegro-honey-garlic",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "2482571",
+          "name": "Allegro Honey Garlic Marinade",
+          "size": "12.7 oz"
+        }
+      ],
+      "stock": "check"
+    },
+    {
+      "key": "alfredo",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "956878",
+          "name": "Bertolli Alfredo Sauce with Aged Parmesan Cheese",
+          "size": "15 oz"
+        }
+      ]
+    },
+    {
+      "key": "ziti",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "2151931",
+          "name": "H-E-B Ziti Pasta Noodles",
+          "size": "16 oz"
+        }
+      ]
+    },
+    {
+      "key": "chili-seasoning",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "150231",
+          "name": "McCormick Chili Seasoning Mix",
+          "size": "1.25 oz"
+        }
+      ]
+    },
+    {
+      "key": "brown-gravy-mix",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "706443",
+          "name": "H-E-B Brown Gravy Mix",
+          "size": "0.87 oz"
+        }
+      ]
+    },
+    {
+      "key": "breadcrumbs",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "1868712",
+          "name": "Hill Country Fare Plain Bread Crumbs",
+          "size": "15 oz"
+        }
+      ],
+      "stock": "check"
+    },
+    {
+      "key": "worcestershire",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "616282",
+          "name": "H-E-B Worcestershire Sauce",
+          "size": "15 oz"
+        }
+      ],
+      "stock": "check"
+    },
+    {
+      "key": "fajita-seasoning",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "150129",
+          "name": "McCormick Fajita Seasoning Mix",
+          "size": "1.12 oz"
+        }
+      ]
+    },
+    {
+      "key": "fish-fry",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "119855",
+          "name": "Louisiana Fish Fry Products Classic Fish Fry Breading Mix",
+          "size": "10 oz"
+        }
+      ]
+    },
+    {
+      "key": "oats",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "1527031",
+          "name": "H-E-B Old Fashioned Oats",
+          "size": "42 oz"
+        }
+      ]
+    },
+    {
+      "key": "oikos-pro-drink",
+      "section": "Dairy",
+      "products": [
+        {
+          "hebId": "11283018",
+          "name": "Oikos Pro 23g Protein Yogurt Drink - Strawberry Banana",
+          "size": "7 oz"
+        }
+      ]
+    },
+    {
+      "key": "ready-rice",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "1250123",
+          "name": "Ben's Original Ready Rice Jasmine Rice",
+          "size": "8.5 oz"
+        }
+      ]
+    },
+    {
+      "key": "brisket",
+      "section": "Meat",
+      "products": [
+        {
+          "hebId": "312996",
+          "name": "H-E-B Special Trimmed Whole Beef Brisket",
+          "size": "Avg. 9.65 lbs"
+        }
+      ]
+    },
+    {
+      "key": "pork-butt",
+      "section": "Meat",
+      "products": [
+        {
+          "hebId": "635337",
+          "name": "Fresh Bone-in Pork Butt Roast",
+          "size": "Avg. 9.29 lbs"
+        }
+      ]
+    },
+    {
+      "key": "pork-butt-boneless",
+      "section": "Meat",
+      "products": [
+        {
+          "hebId": "372764",
+          "name": "H-E-B Boneless Pork Butt Roast",
+          "size": "Avg. 3.3 lbs"
+        }
+      ]
+    },
+    {
+      "key": "ribs",
+      "section": "Meat",
+      "products": [
+        {
+          "hebId": "1107983",
+          "name": "H-E-B Natural St. Louis-Style Pork Spareribs",
+          "size": "Avg. 3.43 lbs"
+        }
+      ]
+    },
+    {
+      "key": "meat-sticks",
+      "section": "Snacks",
+      "products": [
+        {
+          "hebId": "15678024",
+          "name": "Tillamook Country Smoker Zero Sugar Original Mini Snack Sticks",
+          "size": "24 ct"
+        }
+      ]
+    },
+    {
+      "key": "brisket-rub",
+      "section": "Pantry",
+      "products": [
+        {
+          "hebId": "646987",
+          "name": "H-E-B Texas Originals Brisket Rub Spice Blend",
+          "size": "6.5 oz"
+        }
+      ],
+      "stock": "check"
     }
   ]
 }

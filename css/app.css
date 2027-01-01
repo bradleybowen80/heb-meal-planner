@@ -399,3 +399,6 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .legend i.c-est { background: #E9DCCB; } .legend i.c-spent { background: var(--primary); }
 .spendbox { padding-bottom: 12px; }
 .chart .c-val { font-size: 9px; font-weight: 800; fill: var(--ink); font-family: var(--font); }
+
+.notes.plate { border-left: 4px solid var(--primary); }
+.notes.plate strong { display: block; margin-bottom: 2px; }

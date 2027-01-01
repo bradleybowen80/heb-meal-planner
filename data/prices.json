@@ -942,15 +942,15 @@
       "pulled": "2026-10-21"
     },
     "1527031": {
-      "price": 4.39,
-      "listPrice": 4.39,
+      "price": 4.18,
+      "listPrice": 4.18,
       "onSale": false,
       "priceCut": false,
       "coupon": null,
       "couponType": null,
       "aisle": "Aisle 9",
       "available": true,
-      "pulled": "2026-10-21"
+      "pulled": "2027-01-01"
     },
     "2112928": {
       "price": 4.7,
@@ -3492,6 +3492,215 @@
       "aisle": "In Meat Market",
       "available": true,
       "pulled": "2026-10-21"
+    },
+    "5156577": {
+      "price": 2.98,
+      "listPrice": 2.98,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 10",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "272018": {
+      "price": 5.58,
+      "listPrice": 5.58,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 6",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "2482571": {
+      "price": 3.62,
+      "listPrice": 3.62,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 6",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "956878": {
+      "price": 3.08,
+      "listPrice": 3.08,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": "Buy 2 Bertolli Alfredo or Red Pasta Sauces, get 3rd free (exp 2027-01-12)",
+      "couponType": "combo",
+      "aisle": "Aisle 7",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "2151931": {
+      "price": 1.12,
+      "listPrice": 1.12,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 7",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "150231": {
+      "price": 1.46,
+      "listPrice": 1.46,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": "Buy 2 McCormick Chili Seasoning Mix, get 3rd free (exp 2027-01-05)",
+      "couponType": "combo",
+      "aisle": "Aisle 8",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "706443": {
+      "price": 0.48,
+      "listPrice": 0.56,
+      "onSale": false,
+      "priceCut": true,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 8",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "1868712": {
+      "price": 1.27,
+      "listPrice": 1.27,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 10",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "616282": {
+      "price": 1.68,
+      "listPrice": 1.68,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 6",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "150129": {
+      "price": 1.68,
+      "listPrice": 1.68,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 8",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "119855": {
+      "price": 2.12,
+      "listPrice": 2.12,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 10",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "11283018": {
+      "price": 2.37,
+      "listPrice": 2.37,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "In Dairy on the Back Wall",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "1250123": {
+      "price": 2.28,
+      "listPrice": 2.28,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 7",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "312996": {
+      "price": 62.63,
+      "listPrice": 67.45,
+      "onSale": false,
+      "priceCut": true,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "In Meat Market",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "635337": {
+      "price": 16.63,
+      "listPrice": 16.63,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "In Meat Market",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "372764": {
+      "price": 8.22,
+      "listPrice": 8.22,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "In Meat Market on the Back Wall",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "1107983": {
+      "price": 14.71,
+      "listPrice": 14.71,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "In Meat Market",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "15678024": {
+      "price": 12.97,
+      "listPrice": 12.97,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 11",
+      "available": true,
+      "pulled": "2027-01-01"
+    },
+    "646987": {
+      "price": 2.98,
+      "listPrice": 2.98,
+      "onSale": false,
+      "priceCut": false,
+      "coupon": null,
+      "couponType": null,
+      "aisle": "Aisle 10",
+      "available": true,
+      "pulled": "2027-01-01"
     }
   }
 }

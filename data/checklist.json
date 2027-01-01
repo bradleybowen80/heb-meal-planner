@@ -47,6 +47,15 @@
       ]
     },
     {
+      "id": "adult-snacks",
+      "name": "Brad and Sarah snacks",
+      "items": [
+        "meat-sticks",
+        "pistachios",
+        "walnuts"
+      ]
+    },
+    {
       "id": "fruit",
       "name": "Fruit",
       "items": [
@@ -178,6 +187,9 @@
     "peaches": 0,
     "dates": 0,
     "sparkling-water": 0,
-    "green-tea": 0
+    "green-tea": 0,
+    "meat-sticks": 0,
+    "pistachios": 0,
+    "walnuts": 0
   }
 }

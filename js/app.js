@@ -291,6 +291,11 @@
   // Fill may only write over such a slot once the family's own cards have loaded, so a card that's just late never gets replaced.
   const refill = d => gone(d) && mealsLoaded;
   const nameOf = id => (meals[id] || {}).name || String(id || '').replace(/-lunch$/, '').replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+  // Guide numbers for one serving of a card: raw meat ounces, carb slots, fat slots.
+  const slotNum = x => String(x).replace(/\.5$/, '½').replace(/^0½$/, '½');
+  const plateTxt = m => { const p = m && m.plate; return !p ? '' : `${p.meat ? slotNum(p.meat) + ' oz meat' : 'no meat'} · ${slotNum(p.carb || 0)} carb · ${slotNum(p.fat || 0)} fat`; };
+  const mins = m => m.minutes >= 120 ? Math.round(m.minutes / 60) + ' hr' : m.minutes + ' min';
+  const subOf = m => (m.minutes ? mins(m) + ' · ' : '') + (m.plate ? plateTxt(m) : m.items.length + (m.items.length === 1 ? ' item' : ' items'));
   const isFav = id => !!(plan.favorites && plan.favorites[id]);
   const favFirst = (a, b) => (isFav(b.id) - isFav(a.id)) || a.name.localeCompare(b.name);
   const starHtml = id => `<span class="star${isFav(id) ? ' on' : ''}" role="button" tabindex="0" aria-label="${isFav(id) ? 'Remove from favorites' : 'Add to favorites'}" data-fav="${esc(id)}">${isFav(id) ? '★' : '☆'}</span>`;
@@ -346,7 +351,7 @@
     const addRecipe = (key, qty, src) => {
       const st = pantry[key] && pantry[key].stock;
       if (st === 'never') return;
-      if (st === 'check' && !plan.need[key]) { (checks[key] = checks[key] || new Set()).add(src); return; }
+      if ((st === 'check' || st === 'freezer') && !plan.need[key]) { (checks[key] = checks[key] || new Set()).add(src); return; }
       add(key, qty, src);
     };
     for (const day of DAYS) for (const it of dayItems(plan.days[day.id])) addRecipe(it.key, it.qty, day.name);
@@ -383,7 +388,7 @@
   // ---------- render ----------
   const PROTEIN = {
     'ground-beef': 'beef', 'ground-beef-85': 'beef', 'ground-beef-90': 'beef', ribeye: 'beef', 'ny-strip': 'beef', sirloin: 'beef', 'flank-steak': 'beef', 'skirt-steak': 'beef',
-    'pork-chops': 'pork', 'pork-tenderloin': 'pork', 'pork-loin': 'pork', 'pork-sausage': 'pork', bacon: 'pork',
+    'pork-chops': 'pork', 'pork-tenderloin': 'pork', 'pork-loin': 'pork', 'pork-sausage': 'pork', bacon: 'pork', 'ground-pork': 'pork', 'pork-butt': 'pork', 'pork-butt-boneless': 'pork', ribs: 'pork', brisket: 'beef',
     'chicken-breast': 'chicken', 'kevins-chicken': 'chicken', 'thighs-boneless': 'chicken', 'thighs-bonein': 'chicken', 'ground-chicken': 'chicken',
     'ground-turkey': 'turkey', salmon: 'fish', catfish: 'fish', shrimp: 'shrimp', eggs: 'egg', 'frozen-pizza': 'pizza',
   };
@@ -415,7 +420,7 @@
         for (const m of group) {
           const cost = m.items.reduce((s, it) => s + it.qty * price(it.key), 0);
           const row = document.createElement('button'); row.type = 'button'; row.className = 'li li-tap';
-          row.innerHTML = `<div></div><div><div class="li-name">${starHtml(m.id)}${esc(m.name)}${pillHtml(pillsFor(m.items.map(it => it.key)))}</div><div class="li-sub">${esc(THEME_NAMES[m.theme] || m.theme || '')}${cardTags(m).length ? ' · ' + esc(cardTags(m).join(', ')) : ''} ${m.minutes ? ' · ' + m.minutes + ' min' : ''} · ${m.items.length} item${m.items.length === 1 ? "" : "s"} · serves ${m.serves || 4}</div></div><div class="li-right"><div class="li-price">${money(cost)}</div></div>`;
+          row.innerHTML = `<div></div><div><div class="li-name">${starHtml(m.id)}${esc(m.name)}${pillHtml(pillsFor(m.items.map(it => it.key)))}</div><div class="li-sub">${esc(THEME_NAMES[m.theme] || m.theme || '')}${cardTags(m).length ? ' · ' + esc(cardTags(m).join(', ')) : ''}  · ${subOf(m)} · serves ${m.serves || 4}</div></div><div class="li-right"><div class="li-price">${money(cost)}</div></div>`;
           row.addEventListener('click', () => openCardEditor(m.id));
           box.appendChild(row);
         }
@@ -477,6 +482,7 @@
           `<div class="filters"><label class="select"><span>Serves</span><select id="cServes"><option value="2"${draft.serves === 2 ? ' selected' : ''}>2</option><option value="4"${draft.serves !== 2 ? ' selected' : ''}>4</option></select></label></div>` +
           `<div class="amount-row"><input id="cNotes" class="label" type="text" placeholder="How to make it (optional)" value="${esc(draft.notes || '')}"></div>`
         : `<h3>${starHtml(draft.id)}${esc(draft.name)}</h3><p class="hint">${esc(THEME_NAMES[draft.theme] || draft.theme || '')} · serves ${draft.serves || 4}. Changes stick when you tap Save to card.</p>`;
+      if (draft.plate) html += `<div class="notes plate"><strong>Per serving: ${plateTxt(draft)}</strong>${draft.plate.text ? '<br>' + esc(draft.plate.text) : ''}</div>`;
       if (draft.notes) html += `<div class="notes">${esc(draft.notes)}</div>`;
       html += `<div class="group">` + draft.items.map(it => { const p = pantry[it.key]; if (!p) return ''; return `<div class="ing" data-key="${esc(it.key)}"><button type="button" class="ing-x" aria-label="remove">×</button><div><div class="ing-name">${esc(p.name)}</div><div class="ing-sub">${esc(p.size)} · ${money(price(it.key))} each</div></div><div class="stepper small"><button type="button" aria-label="less">−</button><span class="n">${packText(it.qty, it.key)}</span><button type="button" aria-label="more">+</button></div></div>`; }).join('') + `</div>`;
       html += `<div class="row-actions"><button type="button" class="btn ghost" id="cAdd">Add an ingredient</button></div>`;
@@ -553,7 +559,7 @@
         const m = meals[d.mealId];
         const p = pillsFor(dayItems(d).map(it => it.key));
         p.edited = (d.dropped && d.dropped.length) || (d.qty && Object.keys(d.qty).length) || (d.added && d.added.length);
-        mealHtml = `<div class="day-meal">${m && isFav(m.id) ? '<span class="star on mini">★</span>' : ''}${esc(m ? m.name : d.mealId)}${pillHtml(p)}</div><div class="day-sub">${m ? (m.minutes ? m.minutes + ' min · ' : '') + m.items.length + (m.items.length === 1 ? ' item' : ' items') : ''}</div>`;
+        mealHtml = `<div class="day-meal">${m && isFav(m.id) ? '<span class="star on mini">★</span>' : ''}${esc(m ? m.name : d.mealId)}${pillHtml(p)}</div><div class="day-sub">${m ? subOf(m) : ''}</div>`;
         priceHtml = `<div class="day-price">${money(dayCost(d))}</div>`;
       }
       const themeLabel = day.theme;
@@ -632,7 +638,7 @@
           const l = plan[cfg.store][ld.id]; const m = l && meals[l.mealId];
           const row = document.createElement('button'); row.type = 'button'; row.className = 'lrow' + (m ? '' : ' empty');
           const cost = m ? lunchItems(l).reduce((x, it) => x + it.qty * price(it.key), 0) : 0;
-          row.innerHTML = `<span class="lrow-emoji" aria-hidden="true">${ld.emoji}</span><span class="lrow-main"><span class="lrow-head"><b>${ld.name}</b> <span class="day-theme">${esc(ld.theme)}</span></span><span class="lrow-meal">${m ? (isFav(m.id) ? '<span class="star on mini">★</span>' : '') + esc(m.name.replace(/ \((for 2|family|2 kids)\)$/, '')) : 'Tap to pick ' + kind}</span>${m ? `<span class="crow-sub">for ${l.serves || m.serves || 2}</span>` : ''}</span><span class="crow-price">${m ? money(cost) : ''}</span>`;
+          row.innerHTML = `<span class="lrow-emoji" aria-hidden="true">${ld.emoji}</span><span class="lrow-main"><span class="lrow-head"><b>${ld.name}</b> <span class="day-theme">${esc(ld.theme)}</span></span><span class="lrow-meal">${m ? (isFav(m.id) ? '<span class="star on mini">★</span>' : '') + esc(m.name.replace(/ \((for 2|family|2 kids)\)$/, '')) : 'Tap to pick ' + kind}</span>${m ? `<span class="crow-sub">for ${l.serves || m.serves || 2}${m.plate ? ' · ' + plateTxt(m) : ''}</span>` : ''}</span><span class="crow-price">${m ? money(cost) : ''}</span>`;
           row.addEventListener('click', () => openLunchDay(ld.id, kind));
           box.appendChild(row);
         }
@@ -642,7 +648,7 @@
         const m = meals[id], days = plan[grp][id];
         const perDay = m.items.reduce((s, it) => s + it.qty * price(it.key), 0);
         const row = document.createElement('div'); row.className = 'crow';
-        row.innerHTML = `<div><div class="crow-name">${esc(m.name)}</div><div class="crow-sub">${(m.minutes ? m.minutes + ' min · ' : '') + m.items.length + (m.items.length === 1 ? ' item' : ' items')}</div></div>` +
+        row.innerHTML = `<div><div class="crow-name">${esc(m.name)}</div><div class="crow-sub">${subOf(m)}</div></div>` +
           `<div class="crow-price">${money(perDay * days)}</div>` +
           `<div class="stepper"><button type="button" aria-label="fewer days">−</button><span class="n">${days}d</span><button type="button" aria-label="more days">+</button></div>`;
         const [minus, plus] = row.querySelectorAll('button');
@@ -711,7 +717,7 @@
     const defServes = ld.serves || (kind === 'lunch' ? 2 : 0);
     const all = Object.values(meals).filter(m => m.kind === kind).sort(favFirst);
     const themed = ld.bucket ? all.filter(m => m.lunchTheme === ld.bucket) : [], rest = ld.bucket ? all.filter(m => m.lunchTheme !== ld.bucket) : all;
-    const opt = m => `<button type="button" class="option${m.id === cur ? ' current' : ''}" data-lunch="${esc(m.id)}"><div><div class="option-name">${starHtml(m.id)}${esc(m.name)}</div><div class="option-sub">${m.minutes ? m.minutes + ' min · ' : ''}${m.items.length} item${m.items.length === 1 ? '' : 's'}${m.id === cur ? ' · chosen, tap to see it' : ''}</div></div><div class="option-price">${money(lunchItems({ mealId: m.id, serves: (l && l.serves) || defServes || m.serves }).reduce((x, it) => x + it.qty * price(it.key), 0))}</div></button>`;
+    const opt = m => `<button type="button" class="option${m.id === cur ? ' current' : ''}" data-lunch="${esc(m.id)}"><div><div class="option-name">${starHtml(m.id)}${esc(m.name)}</div><div class="option-sub">${subOf(m)}${m.id === cur ? ' · chosen, tap to see it' : ''}</div></div><div class="option-price">${money(lunchItems({ mealId: m.id, serves: (l && l.serves) || defServes || m.serves }).reduce((x, it) => x + it.qty * price(it.key), 0))}</div></button>`;
     const plural = kind === 'lunch' ? 'lunches' : 'breakfasts';
     let html = `<h3>${ld.emoji} ${ld.name} ${kind}${ld.theme ? ': ' + esc(ld.theme) : ''}</h3>` + servesToggle((l && l.serves) || defServes || (cur && meals[cur].serves) || 4);
     html += `<input class="search" id="lunchFind" type="search" placeholder="Search ${all.length} ${plural}" autocomplete="off">`;
@@ -738,7 +744,7 @@
     let html = `<h3>Add a ${kind}</h3><p class="hint">Picks it for one day. Change the days with + and − after.</p>`;
     html += `<div class="row-actions"><button type="button" class="btn ghost" id="newCard">New ${kind} card</button></div>`;
     if (pool.length > 6) html += `<input class="search" id="cardFind" type="search" placeholder="Search ${pool.length} ${kind === "lunch" ? "lunches" : kind + "s"}" autocomplete="off">`;
-    html += pool.length ? pool.map(m => `<button type="button" class="option" data-card="${esc(m.id)}"><div><div class="option-name">${starHtml(m.id)}${esc(m.name)}</div><div class="option-sub">${m.minutes ? m.minutes + ' min · ' : ''}${m.items.length} item${m.items.length === 1 ? "" : "s"}</div></div><div class="option-price">${money(m.items.reduce((s, it) => s + it.qty * price(it.key), 0))}/day</div></button>`).join('') : `<div class="empty-bucket">Every saved ${kind} is already picked.</div>`;
+    html += pool.length ? pool.map(m => `<button type="button" class="option" data-card="${esc(m.id)}"><div><div class="option-name">${starHtml(m.id)}${esc(m.name)}</div><div class="option-sub">${subOf(m)}</div></div><div class="option-price">${money(m.items.reduce((s, it) => s + it.qty * price(it.key), 0))}/day</div></button>`).join('') : `<div class="empty-bucket">Every saved ${kind} is already picked.</div>`;
     openSheet(html);
     body.querySelector('#newCard').addEventListener('click', () => openCardEditor(null, { kind, theme: kind, group: grp }));
     const find = body.querySelector('#cardFind');
@@ -806,7 +812,7 @@
       box.innerHTML = `<div class="sec-name"><span>🧂 Make sure you have</span><span class="sec-sub">not in the total</span></div>`;
       for (const c of t.checks) {
         const row = document.createElement('div'); row.className = 'li';
-        row.innerHTML = `<div></div><div><div class="li-name">${esc(pantry[c.key].name)}</div><div class="li-sub">for ${esc(c.from.join(', '))}</div></div><div class="li-right"><button type="button" class="btn ghost small">Need it</button></div>`;
+        row.innerHTML = `<div></div><div><div class="li-name">${esc(pantry[c.key].name)}</div><div class="li-sub">${pantry[c.key].stock === 'freezer' ? '🧊 from the freezer · ' : ''}for ${esc(c.from.join(', '))}</div></div><div class="li-right"><button type="button" class="btn ghost small">Need it</button></div>`;
         row.querySelector('button').addEventListener('click', () => { plan.need[c.key] = 1; save(); toast('Added ' + pantry[c.key].name); });
         box.appendChild(row);
       }
@@ -883,7 +889,7 @@
     const cost = m.items.reduce((s, it) => s + it.qty * price(it.key), 0);
     return `<button type="button" class="option${current ? ' current' : ''}" data-meal="${esc(m.id)}">` +
       `<div><div class="option-name">${starHtml(m.id)}${esc(m.name)}${pillHtml(pillsFor(m.items.map(it => it.key)))}</div>` +
-      `<div class="option-sub">${esc(m.kind === 'heat-and-add' ? 'Heat and add' : m.kind === 'repeat' ? 'Easy' : 'Recipe')}${m.minutes ? ' · ' + m.minutes + ' min' : ''} · ${m.items.length} item${m.items.length === 1 ? "" : "s"}${current ? ' · chosen, tap to edit' : ''}</div></div>` +
+      `<div class="option-sub">${esc(m.kind === 'heat-and-add' ? 'Heat and add' : m.kind === 'repeat' ? 'Easy' : 'Recipe')} · ${subOf(m)}${current ? ' · chosen, tap to edit' : ''}</div></div>` +
       `<div class="option-price">${money(cost)}</div></button>`;
   }
 

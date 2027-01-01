@@ -4,7 +4,7 @@
       "id": "kevins-chicken-broccoli-rice",
       "name": "Kevin's Korean BBQ Chicken, Broccoli, Rice",
       "kind": "heat-and-add",
-      "theme": "meat-and-three",
+      "theme": "easy",
       "serves": 4,
       "items": [
         {
@@ -34,13 +34,1075 @@
           "qty": 1
         }
       ],
+      "plate": {
+        "meat": 3,
+        "carb": 0,
+        "fat": 0,
+        "text": "One can. 20 g protein counts as about 3 oz of meat."
+      },
       "notes": "One can. 20g protein."
+    },
+    {
+      "id": "lemon-pepper-chicken-potatoes-green-beans",
+      "name": "Lemon Pepper Chicken, Roasted Potatoes, Green Beans",
+      "kind": "recipe",
+      "theme": "meat-and-three",
+      "tags": [
+        "air fryer"
+      ],
+      "serves": 4,
+      "minutes": 40,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 1
+        },
+        {
+          "key": "lemon-pepper",
+          "qty": 0.1
+        },
+        {
+          "key": "lemons",
+          "qty": 0.25
+        },
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        },
+        {
+          "key": "green-beans",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0.5,
+        "text": "8 oz chicken (about 1\u00bc thighs), 1 cup roasted potatoes, all the green beans you want."
+      },
+      "notes": "Toss thighs in lemon pepper and a squeeze of lemon. Air fryer 400\u00b0 for 16 to 18 minutes, or oven 425\u00b0 for 25. Cube the potatoes, toss with 1 tbsp oil and roast at 425\u00b0 for 30. Steam or saut\u00e9 the green beans."
+    },
+    {
+      "id": "honey-garlic-chicken-rice-broccoli",
+      "name": "Honey Garlic Chicken, Rice, Broccoli",
+      "kind": "recipe",
+      "theme": "meat-and-three",
+      "tags": [
+        "air fryer"
+      ],
+      "serves": 4,
+      "minutes": 30,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 1
+        },
+        {
+          "key": "allegro-honey-garlic",
+          "qty": 0.25
+        },
+        {
+          "key": "jasmine-rice",
+          "qty": 0.25
+        },
+        {
+          "key": "broccoli-florets",
+          "qty": 2
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2.5,
+        "fat": 0,
+        "text": "8 oz chicken, 1 cup rice (2 carb), about \u00bd carb for the honey marinade, broccoli free."
+      },
+      "notes": "Marinate the thighs in the Allegro honey garlic for 30 minutes, or overnight. Air fryer 400\u00b0 for 16 to 18 minutes or oven 425\u00b0 for 25. Rice in the cooker, broccoli steams in its bag."
+    },
+    {
+      "id": "italian-chicken-sweet-potatoes-cauliflower",
+      "name": "Italian Dressing Chicken, Sweet Potatoes, Cauliflower",
+      "kind": "recipe",
+      "theme": "meat-and-three",
+      "tags": [],
+      "serves": 4,
+      "minutes": 40,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 1
+        },
+        {
+          "key": "italian-dressing",
+          "qty": 0.25
+        },
+        {
+          "key": "sweet-potato",
+          "qty": 2
+        },
+        {
+          "key": "cauliflower",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 1.5,
+        "fat": 0.5,
+        "text": "8 oz chicken, half a sweet potato (1.5 carb), roasted cauliflower free. The dressing is about \u00bd fat."
+      },
+      "notes": "Marinate the thighs in Italian dressing for 30 minutes or overnight. Bake at 425\u00b0 for 25 minutes. Cube the sweet potatoes and break up the cauliflower, toss with 1 tbsp oil, roast on a second pan for 30."
+    },
+    {
+      "id": "citrus-chicken-rice-green-beans",
+      "name": "Stubb's Citrus Chicken, Rice, Green Beans",
+      "kind": "recipe",
+      "theme": "meat-and-three",
+      "tags": [
+        "grill"
+      ],
+      "serves": 4,
+      "minutes": 30,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 1
+        },
+        {
+          "key": "stubbs-chicken-marinade",
+          "qty": 0.33
+        },
+        {
+          "key": "jasmine-rice",
+          "qty": 0.25
+        },
+        {
+          "key": "green-beans",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0,
+        "text": "8 oz chicken, 1 cup rice (2 carb), green beans free."
+      },
+      "notes": "Marinate the thighs in the Stubb's for 30 minutes or overnight. Grill, air fry at 400\u00b0 for 16 to 18 minutes, or bake at 425\u00b0 for 25. Rice in the cooker. Steam or saut\u00e9 the green beans."
+    },
+    {
+      "id": "teriyaki-chicken-rice",
+      "name": "Teriyaki Chicken and Rice",
+      "kind": "recipe",
+      "theme": "meat-and-three",
+      "tags": [],
+      "serves": 4,
+      "minutes": 25,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 1
+        },
+        {
+          "key": "teriyaki-sauce",
+          "qty": 0.33
+        },
+        {
+          "key": "jasmine-rice",
+          "qty": 0.25
+        },
+        {
+          "key": "stir-fry-veg",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2.5,
+        "fat": 0,
+        "text": "8 oz chicken, 1 cup rice (2 carb), about \u00bd carb for the teriyaki, veggies free."
+      },
+      "notes": "Start the rice. Cut the thighs into bite-size pieces and brown in a hot pan 6 to 8 minutes. Add the frozen stir-fry veggies for 3 minutes, then the teriyaki until it turns glossy. Serve over rice."
+    },
+    {
+      "id": "air-fryer-thighs-ready-rice-broccoli",
+      "name": "Air Fryer Chicken Thighs, Ready Rice, Steam-Bag Broccoli",
+      "kind": "recipe",
+      "theme": "easy",
+      "tags": [
+        "air fryer",
+        "practice night"
+      ],
+      "serves": 4,
+      "minutes": 20,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 1
+        },
+        {
+          "key": "ready-rice",
+          "qty": 2
+        },
+        {
+          "key": "broccoli-florets",
+          "qty": 2
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0,
+        "text": "8 oz chicken, 1 cup rice (2 carb), broccoli free."
+      },
+      "notes": "Practice-night dinner. Season the thighs with whatever is on hand (lemon pepper works). Air fryer 400\u00b0 for 16 to 18 minutes. Rice pouches take 90 seconds in the microwave, broccoli steams in its bag."
+    },
+    {
+      "id": "ground-beef-tacos",
+      "name": "Ground Beef Tacos",
+      "kind": "recipe",
+      "theme": "tacos",
+      "tags": [],
+      "serves": 4,
+      "minutes": 20,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 2
+        },
+        {
+          "key": "taco-seasoning",
+          "qty": 2
+        },
+        {
+          "key": "flour-tortillas",
+          "qty": 0.5
+        },
+        {
+          "key": "mexican-blend",
+          "qty": 0.5
+        },
+        {
+          "key": "iceberg-lettuce",
+          "qty": 0.5
+        },
+        {
+          "key": "roma-tomatoes",
+          "qty": 2
+        },
+        {
+          "key": "salsa",
+          "qty": 0.5
+        },
+        {
+          "key": "sour-cream",
+          "qty": 0.25
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 3,
+        "fat": 1,
+        "text": "8 oz beef over 3 fajita tortillas (3 carb) with 1 oz cheese (1 fat). As a taco salad with no tortillas it is 0 carb."
+      },
+      "notes": "Brown the beef, drain, add both seasoning packets with water and simmer 5 minutes. Everyone builds their own."
+    },
+    {
+      "id": "chicken-tacos",
+      "name": "Chicken Tacos",
+      "kind": "recipe",
+      "theme": "tacos",
+      "tags": [],
+      "serves": 4,
+      "minutes": 25,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 1
+        },
+        {
+          "key": "taco-seasoning",
+          "qty": 2
+        },
+        {
+          "key": "corn-tortillas",
+          "qty": 0.75
+        },
+        {
+          "key": "white-onions",
+          "qty": 0.1
+        },
+        {
+          "key": "cilantro",
+          "qty": 1
+        },
+        {
+          "key": "limes",
+          "qty": 2
+        },
+        {
+          "key": "salsa",
+          "qty": 0.5
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0,
+        "text": "8 oz chicken over 4 street corn tortillas (2 carb). Onion, cilantro, lime and salsa are free."
+      },
+      "notes": "Dice the thighs, brown in a hot pan 8 minutes, add taco seasoning and a splash of water. Warm the tortillas in a dry pan. Top with onion, cilantro and lime."
+    },
+    {
+      "id": "skirt-steak-fajitas",
+      "name": "Skirt Steak Fajitas",
+      "kind": "recipe",
+      "theme": "tacos",
+      "tags": [
+        "grill"
+      ],
+      "serves": 4,
+      "minutes": 25,
+      "items": [
+        {
+          "key": "skirt-steak",
+          "qty": 2
+        },
+        {
+          "key": "fajita-seasoning",
+          "qty": 1
+        },
+        {
+          "key": "bell-peppers",
+          "qty": 1
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.15
+        },
+        {
+          "key": "flour-tortillas",
+          "qty": 0.5
+        },
+        {
+          "key": "salsa",
+          "qty": 0.5
+        },
+        {
+          "key": "sour-cream",
+          "qty": 0.25
+        }
+      ],
+      "plate": {
+        "meat": 7,
+        "carb": 3,
+        "fat": 0.5,
+        "text": "7 oz steak over 3 fajita tortillas (3 carb). Peppers and onions are free, sour cream is about \u00bd fat."
+      },
+      "notes": "Rub the steak with fajita seasoning. Sear or grill hot, 3 to 4 minutes a side, rest 5 minutes, slice thin against the grain. Cook sliced peppers and onions in the same pan."
+    },
+    {
+      "id": "pork-carnitas-tacos",
+      "name": "Pork Carnitas Tacos",
+      "kind": "recipe",
+      "theme": "tacos",
+      "tags": [
+        "pork",
+        "slow cooker",
+        "leftovers"
+      ],
+      "serves": 4,
+      "minutes": 240,
+      "items": [
+        {
+          "key": "pork-butt-boneless",
+          "qty": 1
+        },
+        {
+          "key": "cumin",
+          "qty": 0.1
+        },
+        {
+          "key": "oregano",
+          "qty": 0.1
+        },
+        {
+          "key": "garlic-powder",
+          "qty": 0.1
+        },
+        {
+          "key": "corn-tortillas",
+          "qty": 0.75
+        },
+        {
+          "key": "white-onions",
+          "qty": 0.1
+        },
+        {
+          "key": "cilantro",
+          "qty": 1
+        },
+        {
+          "key": "limes",
+          "qty": 2
+        },
+        {
+          "key": "salsa",
+          "qty": 0.5
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0,
+        "text": "About 5 oz cooked carnitas (8 oz raw) over 4 street corn tortillas (2 carb)."
+      },
+      "notes": "Cut the pork butt into big chunks, season with salt, cumin, oregano and garlic powder. Slow cooker on low 8 hours or oven at 300\u00b0 for 3\u00bd hours, covered. Shred, spread on a sheet pan and broil 5 minutes to crisp. A 3 lb butt makes about 8 servings, so plan bowls or tacos for lunch too. A pork loin works but comes out drier."
+    },
+    {
+      "id": "spaghetti-meat-sauce",
+      "name": "Spaghetti with Meat Sauce",
+      "kind": "recipe",
+      "theme": "pasta",
+      "tags": [],
+      "serves": 4,
+      "minutes": 25,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 2
+        },
+        {
+          "key": "spaghetti",
+          "qty": 0.5
+        },
+        {
+          "key": "marinara",
+          "qty": 2
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.1
+        },
+        {
+          "key": "parmesan",
+          "qty": 0.1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2.5,
+        "fat": 0,
+        "text": "8 oz beef in sauce over 1 cup cooked spaghetti (2 carb), about \u00bd carb for the sauce."
+      },
+      "notes": "Brown the beef with half a diced onion. Pull out a plain portion of meat and noodles for anyone skipping red sauce, then add both jars of marinara and simmer while the pasta cooks."
+    },
+    {
+      "id": "chicken-alfredo",
+      "name": "Chicken Alfredo",
+      "kind": "recipe",
+      "theme": "pasta",
+      "tags": [],
+      "serves": 4,
+      "minutes": 25,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 1
+        },
+        {
+          "key": "fettuccine",
+          "qty": 0.5
+        },
+        {
+          "key": "alfredo",
+          "qty": 1
+        },
+        {
+          "key": "broccoli-florets",
+          "qty": 1
+        },
+        {
+          "key": "parmesan",
+          "qty": 0.1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 2,
+        "text": "8 oz chicken over 1 cup cooked fettuccine (2 carb). The alfredo sauce is about 2 fat; go light on it to save a slot."
+      },
+      "notes": "Season and pan-sear the thighs 6 minutes a side, rest and slice. Boil the fettuccine, steam the broccoli in its bag, warm the jar of alfredo and toss it all together."
+    },
+    {
+      "id": "baked-ziti",
+      "name": "Baked Ziti",
+      "kind": "recipe",
+      "theme": "pasta",
+      "tags": [
+        "pork"
+      ],
+      "serves": 4,
+      "minutes": 45,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1
+        },
+        {
+          "key": "ground-pork",
+          "qty": 1
+        },
+        {
+          "key": "ziti",
+          "qty": 0.5
+        },
+        {
+          "key": "marinara",
+          "qty": 2
+        },
+        {
+          "key": "mozzarella",
+          "qty": 1
+        },
+        {
+          "key": "parmesan",
+          "qty": 0.1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2.5,
+        "fat": 2,
+        "text": "8 oz meat, 1 cup cooked ziti (2 carb), about \u00bd carb for the sauce, 2 oz mozzarella (2 fat)."
+      },
+      "notes": "Brown the beef and pork together, drain, stir in both jars of marinara. Boil the ziti 2 minutes short of the box. Mix, top with mozzarella and parmesan, bake at 375\u00b0 for 20 minutes."
+    },
+    {
+      "id": "meatloaf-potatoes-green-beans",
+      "name": "Meatloaf, Roasted Potatoes, Green Beans",
+      "kind": "recipe",
+      "theme": "meat-and-three",
+      "tags": [
+        "pork"
+      ],
+      "serves": 4,
+      "minutes": 70,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1
+        },
+        {
+          "key": "ground-pork",
+          "qty": 1
+        },
+        {
+          "key": "eggs",
+          "qty": 0.11
+        },
+        {
+          "key": "breadcrumbs",
+          "qty": 0.13
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.1
+        },
+        {
+          "key": "ketchup",
+          "qty": 0.1
+        },
+        {
+          "key": "worcestershire",
+          "qty": 0.05
+        },
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        },
+        {
+          "key": "green-beans",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8.5,
+        "carb": 2.5,
+        "fat": 0.5,
+        "text": "A thick slice of meatloaf (8 oz meat plus egg), 1 cup roasted potatoes (2 carb), about \u00bd carb for crumbs and ketchup."
+      },
+      "notes": "Mix the beef and pork with 2 eggs, \u00bd cup bread crumbs, diced onion, a splash of Worcestershire, salt and pepper. Shape into a loaf, glaze with ketchup, bake at 375\u00b0 for 55 to 60 minutes. Roast cubed potatoes on a second rack. Mashed potatoes instead costs about 1 fat for the butter."
+    },
+    {
+      "id": "meatballs-gravy-rice",
+      "name": "Meatballs and Gravy over Rice",
+      "kind": "recipe",
+      "theme": "meat-and-three",
+      "tags": [
+        "pork"
+      ],
+      "serves": 4,
+      "minutes": 40,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1
+        },
+        {
+          "key": "ground-pork",
+          "qty": 1
+        },
+        {
+          "key": "eggs",
+          "qty": 0.11
+        },
+        {
+          "key": "breadcrumbs",
+          "qty": 0.13
+        },
+        {
+          "key": "onion-powder",
+          "qty": 0.1
+        },
+        {
+          "key": "garlic-powder",
+          "qty": 0.1
+        },
+        {
+          "key": "brown-gravy-mix",
+          "qty": 2
+        },
+        {
+          "key": "jasmine-rice",
+          "qty": 0.25
+        },
+        {
+          "key": "broccoli-florets",
+          "qty": 2
+        }
+      ],
+      "plate": {
+        "meat": 8.5,
+        "carb": 2.5,
+        "fat": 0,
+        "text": "About 5 meatballs (8 oz meat plus egg) with gravy over 1 cup rice (2 carb), about \u00bd carb for the crumbs."
+      },
+      "notes": "Mix beef, pork, 2 eggs, \u00bd cup bread crumbs, onion powder, garlic powder, salt and pepper. Roll about 20 meatballs. Bake at 400\u00b0 for 18 minutes or air fry 380\u00b0 for 10. Whisk both gravy packets with 2 cups water, simmer, add the meatballs. Serve over rice with broccoli."
+    },
+    {
+      "id": "hamburger-steaks-onion-gravy",
+      "name": "Hamburger Steaks with Onion Gravy and Mashed Potatoes",
+      "kind": "recipe",
+      "theme": "meat-and-three",
+      "tags": [],
+      "serves": 4,
+      "minutes": 35,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 2
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.15
+        },
+        {
+          "key": "mushrooms",
+          "qty": 1
+        },
+        {
+          "key": "brown-gravy-mix",
+          "qty": 2
+        },
+        {
+          "key": "worcestershire",
+          "qty": 0.05
+        },
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        },
+        {
+          "key": "whole-milk",
+          "qty": 0.03
+        },
+        {
+          "key": "butter",
+          "qty": 0.06
+        },
+        {
+          "key": "green-beans",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0.5,
+        "text": "One \u00bd lb patty with gravy, 1 cup mashed potatoes (2 carb, about \u00bd fat for the butter), green beans free."
+      },
+      "notes": "Also known as Salisbury steak. Shape four \u00bd lb patties, season, sear 4 minutes a side and set aside. Cook sliced onion and mushrooms in the same pan, add both gravy packets with 2 cups water and a splash of Worcestershire, return the patties and simmer 10 minutes. Boil and mash the potatoes with a little milk and butter. Roast them instead to skip the butter."
+    },
+    {
+      "id": "hamburgers",
+      "name": "Hamburgers and Potato Wedges",
+      "kind": "recipe",
+      "theme": "bbq",
+      "tags": [
+        "grill",
+        "air fryer"
+      ],
+      "serves": 4,
+      "minutes": 25,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 2
+        },
+        {
+          "key": "burger-buns",
+          "qty": 1
+        },
+        {
+          "key": "sliced-american",
+          "qty": 0.25
+        },
+        {
+          "key": "iceberg-lettuce",
+          "qty": 0.25
+        },
+        {
+          "key": "roma-tomatoes",
+          "qty": 2
+        },
+        {
+          "key": "dill-pickles",
+          "qty": 0.1
+        },
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 4,
+        "fat": 0.5,
+        "text": "A \u00bd lb burger on a bun (2 carb) with a slice of cheese (\u00bd fat) and 1 cup wedges (2 carb). No bun is 2 carb, no cheese is 0 fat."
+      },
+      "notes": "Shape four \u00bd lb patties, salt and pepper. Grill or pan-sear 4 minutes a side. Cut the potatoes into wedges, toss with 1 tbsp oil, air fry at 400\u00b0 for 18 minutes."
+    },
+    {
+      "id": "texas-chili",
+      "name": "Chili",
+      "kind": "recipe",
+      "theme": "wildcard",
+      "tags": [
+        "slow cooker",
+        "leftovers"
+      ],
+      "serves": 4,
+      "minutes": 60,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 2
+        },
+        {
+          "key": "chili-seasoning",
+          "qty": 2
+        },
+        {
+          "key": "diced-tomatoes",
+          "qty": 2
+        },
+        {
+          "key": "yellow-onions",
+          "qty": 0.15
+        },
+        {
+          "key": "shredded-cheddar",
+          "qty": 0.25
+        },
+        {
+          "key": "cornbread-mix",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 1.5,
+        "fat": 0.5,
+        "text": "A big bowl of chili (8 oz beef) with a sprinkle of cheese (\u00bd fat) and one piece of cornbread (1.5 carb). Skip the cornbread and it is 0 carb."
+      },
+      "notes": "Brown the beef with diced onion, drain. Add both seasoning packets, both cans of tomatoes and 1 cup water. Simmer 45 minutes, or slow cooker on low 6 hours. No beans on this card; add a can if you want them. Bake the cornbread while it simmers."
+    },
+    {
+      "id": "air-fryer-catfish-potatoes-slaw",
+      "name": "Air Fryer Breaded Catfish, Potatoes, Slaw",
+      "kind": "recipe",
+      "theme": "wildcard",
+      "tags": [
+        "air fryer"
+      ],
+      "serves": 4,
+      "minutes": 30,
+      "items": [
+        {
+          "key": "catfish",
+          "qty": 2
+        },
+        {
+          "key": "fish-fry",
+          "qty": 0.5
+        },
+        {
+          "key": "lemons",
+          "qty": 0.25
+        },
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        },
+        {
+          "key": "coleslaw-mix",
+          "qty": 1
+        },
+        {
+          "key": "mayo",
+          "qty": 0.1
+        },
+        {
+          "key": "acv",
+          "qty": 0.05
+        },
+        {
+          "key": "tartar-sauce",
+          "qty": 0.1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2.5,
+        "fat": 1,
+        "text": "8 oz catfish (about \u00bd carb for the breading), 1 cup roasted potatoes (2 carb), slaw with mayo (1 fat)."
+      },
+      "notes": "Pat the fillets dry, press into the fish fry, spray lightly with oil. Air fryer 400\u00b0 for 10 to 12 minutes, flipping once. Cube and roast the potatoes at 425\u00b0 for 30. Toss the slaw mix with a little mayo, vinegar, salt and pepper."
+    },
+    {
+      "id": "ny-strip-baked-potato-asparagus",
+      "name": "NY Strip Steaks, Baked Potatoes, Asparagus",
+      "kind": "recipe",
+      "theme": "bbq",
+      "tags": [
+        "grill"
+      ],
+      "serves": 4,
+      "minutes": 35,
+      "items": [
+        {
+          "key": "ny-strip",
+          "qty": 4
+        },
+        {
+          "key": "russet",
+          "qty": 0.4
+        },
+        {
+          "key": "asparagus",
+          "qty": 1
+        },
+        {
+          "key": "butter",
+          "qty": 0.06
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0.5,
+        "text": "One \u00bd lb strip, a medium baked potato (2 carb) with \u00bd tbsp butter (\u00bd fat), asparagus free."
+      },
+      "notes": "Salt the steaks and let them sit out 30 minutes. Grill or sear hot 3 to 4 minutes a side for medium rare, rest 5 minutes. Potatoes: microwave 8 minutes then finish in the air fryer at 400\u00b0 for 10, or bake at 400\u00b0 for an hour. Roast the asparagus at 425\u00b0 for 10 minutes."
+    },
+    {
+      "id": "bbq-chicken-thighs-corn-green-beans",
+      "name": "BBQ Chicken Thighs, Corn, Green Beans",
+      "kind": "recipe",
+      "theme": "bbq",
+      "tags": [
+        "grill",
+        "smoker"
+      ],
+      "serves": 4,
+      "minutes": 35,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 1
+        },
+        {
+          "key": "bbq-sauce",
+          "qty": 0.33
+        },
+        {
+          "key": "corn",
+          "qty": 1
+        },
+        {
+          "key": "green-beans",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 1.5,
+        "fat": 0,
+        "text": "8 oz chicken with sauce (about \u00bd carb), \u2154 cup corn (1 carb), green beans free."
+      },
+      "notes": "Season the thighs, grill or smoke until 175\u00b0 inside, brushing with BBQ sauce for the last 5 minutes. Air fryer works too: 400\u00b0 for 16 to 18 minutes."
+    },
+    {
+      "id": "smoked-brisket",
+      "name": "Smoked Brisket",
+      "kind": "recipe",
+      "theme": "bbq",
+      "tags": [
+        "smoker",
+        "leftovers"
+      ],
+      "serves": 4,
+      "minutes": 720,
+      "items": [
+        {
+          "key": "brisket",
+          "qty": 1
+        },
+        {
+          "key": "brisket-rub",
+          "qty": 0.5
+        },
+        {
+          "key": "gold-potatoes",
+          "qty": 0.4
+        },
+        {
+          "key": "green-beans",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 0,
+        "text": "About 4 oz sliced brisket (8 oz raw), 1 cup roasted potatoes (2 carb), green beans free."
+      },
+      "notes": "An all-day cook for when you feel like it. Rub the night before. Smoke at 250\u00b0 until about 165\u00b0 inside, wrap, keep going to about 203\u00b0 and probe tender, then rest at least an hour. A whole brisket feeds the family for days: plan tacos, bowls and lunches from the leftovers."
+    },
+    {
+      "id": "smoked-pulled-pork",
+      "name": "Smoked Pulled Pork",
+      "kind": "recipe",
+      "theme": "bbq",
+      "tags": [
+        "pork",
+        "smoker",
+        "leftovers"
+      ],
+      "serves": 4,
+      "minutes": 600,
+      "items": [
+        {
+          "key": "pork-butt",
+          "qty": 1
+        },
+        {
+          "key": "brisket-rub",
+          "qty": 0.5
+        },
+        {
+          "key": "bbq-sauce",
+          "qty": 0.33
+        },
+        {
+          "key": "burger-buns",
+          "qty": 1
+        },
+        {
+          "key": "coleslaw-mix",
+          "qty": 1
+        },
+        {
+          "key": "mayo",
+          "qty": 0.1
+        },
+        {
+          "key": "acv",
+          "qty": 0.05
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 1,
+        "text": "About 5 oz pulled pork (8 oz raw) on a bun (2 carb) with slaw (1 fat). No bun is 0 carb."
+      },
+      "notes": "Rub the pork butt and smoke at 250\u00b0 until about 200\u00b0 inside and the bone wiggles free, 8 to 10 hours. Rest an hour, then pull. Makes a lot: freeze flat in bags for easy nights, or use it for carnitas-style tacos."
+    },
+    {
+      "id": "smoked-ribs",
+      "name": "Smoked Ribs, Corn, Slaw",
+      "kind": "recipe",
+      "theme": "bbq",
+      "tags": [
+        "pork",
+        "smoker"
+      ],
+      "serves": 4,
+      "minutes": 360,
+      "items": [
+        {
+          "key": "ribs",
+          "qty": 2
+        },
+        {
+          "key": "brisket-rub",
+          "qty": 0.5
+        },
+        {
+          "key": "bbq-sauce",
+          "qty": 0.33
+        },
+        {
+          "key": "corn",
+          "qty": 1
+        },
+        {
+          "key": "coleslaw-mix",
+          "qty": 1
+        },
+        {
+          "key": "mayo",
+          "qty": 0.1
+        },
+        {
+          "key": "acv",
+          "qty": 0.05
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 1.5,
+        "fat": 1,
+        "text": "4 to 5 ribs (about 8 oz of meat), \u2154 cup corn (1 carb), sauce about \u00bd carb, slaw (1 fat)."
+      },
+      "notes": "Two racks feed four. Rub, smoke at 250\u00b0 for about 5 hours, sauce for the last 30 minutes. Done when the rack bends and the meat starts to crack."
     },
     {
       "id": "kevins-thai-coconut-chicken",
       "name": "Kevin's Thai Coconut Chicken, Rice and Green Beans",
       "kind": "heat-and-add",
-      "theme": "meat-and-three",
+      "theme": "easy",
       "tags": [
         "chicken"
       ],
@@ -67,7 +1129,7 @@
       "id": "kevins-orange-chicken",
       "name": "Kevin's Orange Chicken with Rice and Stir-Fry Veggies",
       "kind": "heat-and-add",
-      "theme": "meat-and-three",
+      "theme": "easy",
       "tags": [
         "chicken"
       ],
@@ -89,6 +1151,154 @@
         }
       ],
       "notes": "Two packs feeds four. Crisp the chicken in a skillet or air fryer, toss with the orange sauce. Microwave the stir-fry veggies. Serve over rice."
+    },
+    {
+      "id": "taco-beef-rice-bowls-lunch",
+      "name": "Taco Beef Rice Bowls (for 2)",
+      "kind": "lunch",
+      "theme": "lunch",
+      "tags": [],
+      "serves": 2,
+      "minutes": 20,
+      "items": [
+        {
+          "key": "ground-beef-90",
+          "qty": 1
+        },
+        {
+          "key": "taco-seasoning",
+          "qty": 1
+        },
+        {
+          "key": "jasmine-rice",
+          "qty": 0.12
+        },
+        {
+          "key": "salsa",
+          "qty": 0.25
+        },
+        {
+          "key": "mexican-blend",
+          "qty": 0.25
+        },
+        {
+          "key": "iceberg-lettuce",
+          "qty": 0.25
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 1,
+        "text": "8 oz beef over 1 cup rice (2 carb) with 1 oz cheese (1 fat). Skip the cheese for 0 fat."
+      },
+      "notes": "Brown the beef with taco seasoning. Bowl it over rice with lettuce, salsa and cheese. Leftover taco meat from Tuesday works just as well.",
+      "lunchTheme": "bowl"
+    },
+    {
+      "id": "teriyaki-chicken-bowls-lunch",
+      "name": "Teriyaki Chicken Rice Bowls (for 2)",
+      "kind": "lunch",
+      "theme": "lunch",
+      "tags": [],
+      "serves": 2,
+      "minutes": 20,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 0.5
+        },
+        {
+          "key": "teriyaki-sauce",
+          "qty": 0.15
+        },
+        {
+          "key": "jasmine-rice",
+          "qty": 0.12
+        },
+        {
+          "key": "broccoli-florets",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2.5,
+        "fat": 0,
+        "text": "8 oz chicken over 1 cup rice (2 carb), about \u00bd carb for the teriyaki, broccoli free."
+      },
+      "notes": "Dice the thighs, brown 6 to 8 minutes, add teriyaki until glossy. Serve over rice with steamed broccoli.",
+      "lunchTheme": "bowl"
+    },
+    {
+      "id": "chicken-quesadillas-lunch",
+      "name": "Chicken Quesadillas (for 2)",
+      "kind": "lunch",
+      "theme": "lunch",
+      "tags": [],
+      "serves": 2,
+      "minutes": 20,
+      "items": [
+        {
+          "key": "thighs-boneless",
+          "qty": 0.5
+        },
+        {
+          "key": "flour-tortillas",
+          "qty": 0.2
+        },
+        {
+          "key": "mexican-blend",
+          "qty": 0.5
+        },
+        {
+          "key": "salsa",
+          "qty": 0.25
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 2,
+        "fat": 2,
+        "text": "8 oz chicken in 2 fajita tortillas (2 carb) with 2 oz cheese (2 fat). Half the cheese is 1 fat."
+      },
+      "notes": "Dice and brown the thighs with salt, cumin and garlic powder. Fill the tortillas with chicken and cheese, crisp in a dry pan 2 minutes a side. Salsa on the side.",
+      "lunchTheme": "mex"
+    },
+    {
+      "id": "steak-salad-lunch",
+      "name": "NY Strip Steak Salad (for 2)",
+      "kind": "lunch",
+      "theme": "lunch",
+      "tags": [],
+      "serves": 2,
+      "minutes": 15,
+      "items": [
+        {
+          "key": "ny-strip",
+          "qty": 2
+        },
+        {
+          "key": "romaine",
+          "qty": 0.34
+        },
+        {
+          "key": "cherry-tomatoes",
+          "qty": 0.5
+        },
+        {
+          "key": "ranch",
+          "qty": 0.1
+        }
+      ],
+      "plate": {
+        "meat": 8,
+        "carb": 0,
+        "fat": 1.5,
+        "text": "One \u00bd lb strip sliced over salad, 0 carb. Two tablespoons of ranch is about 1.5 fat."
+      },
+      "notes": "Sear the steaks 3 to 4 minutes a side, rest 5 minutes, slice thin. Serve over chopped romaine and tomatoes with dressing on the side.",
+      "lunchTheme": "easy"
     },
     {
       "id": "kevins-burrito-bowls-lunch",
@@ -295,9 +1505,7 @@
       "name": "Cumin Club Dal Tadka and Rice (for 2)",
       "kind": "lunch",
       "theme": "lunch",
-      "tags": [
-        "none"
-      ],
+      "tags": [],
       "serves": 2,
       "minutes": 10,
       "framework": "5-minute pack",
@@ -319,9 +1527,7 @@
       "name": "Cumin Club Dal Makhani and Rice (for 2)",
       "kind": "lunch",
       "theme": "lunch",
-      "tags": [
-        "none"
-      ],
+      "tags": [],
       "serves": 2,
       "minutes": 10,
       "framework": "5-minute pack",
@@ -337,6 +1543,122 @@
       ],
       "notes": "Same idea as the dal tadka, creamier. One pouch each, hot water, 5 minutes, over rice.",
       "lunchTheme": "heat"
+    },
+    {
+      "id": "oikos-pro-drink",
+      "name": "Oikos Pro protein drink",
+      "kind": "breakfast",
+      "theme": "breakfast",
+      "tags": [],
+      "serves": 1,
+      "minutes": 0,
+      "items": [
+        {
+          "key": "oikos-pro-drink",
+          "qty": 1
+        }
+      ],
+      "plate": {
+        "meat": 3.5,
+        "carb": 0,
+        "fat": 0,
+        "text": "One bottle. 23 g protein counts as about 3.5 oz of meat."
+      },
+      "notes": "One bottle."
+    },
+    {
+      "id": "egg-bites",
+      "name": "Sausage Egg Bites (1 each, for 2)",
+      "kind": "breakfast",
+      "theme": "breakfast",
+      "tags": [
+        "make ahead"
+      ],
+      "serves": 2,
+      "minutes": 30,
+      "items": [
+        {
+          "key": "eggs",
+          "qty": 0.11
+        },
+        {
+          "key": "pork-sausage",
+          "qty": 0.083
+        },
+        {
+          "key": "sharp-cheddar",
+          "qty": 0.083
+        }
+      ],
+      "plate": {
+        "meat": 2.5,
+        "carb": 0,
+        "fat": 0.5,
+        "text": "One egg bite: 1 egg plus about 1.3 oz sausage (2.5 oz meat), a little cheese (about \u00bd fat). 0 carb."
+      },
+      "notes": "Make the whole week on Sunday: for 12 bites, brown 1 lb sausage, divide into a greased muffin tin, whisk 12 eggs with salt and pepper and pour over, top with 4 oz shredded cheddar. Bake at 350\u00b0 for 20 minutes. Keeps 5 days in the fridge; 45 seconds in the microwave. Pick this card on each morning you want one and the list adds it up. Leave the cheese out for 0 fat."
+    },
+    {
+      "id": "breakfast-tacos",
+      "name": "Sausage and Egg Breakfast Tacos (1 each, for 2)",
+      "kind": "breakfast",
+      "theme": "breakfast",
+      "tags": [
+        "make ahead"
+      ],
+      "serves": 2,
+      "minutes": 25,
+      "items": [
+        {
+          "key": "eggs",
+          "qty": 0.11
+        },
+        {
+          "key": "pork-sausage",
+          "qty": 0.083
+        },
+        {
+          "key": "flour-tortillas",
+          "qty": 0.1
+        }
+      ],
+      "plate": {
+        "meat": 2.5,
+        "carb": 1,
+        "fat": 0,
+        "text": "One taco: 1 egg plus about 1.3 oz sausage (2.5 oz meat) in a fajita tortilla (1 carb). In a bowl with no tortilla it is 0 carb."
+      },
+      "notes": "Make the whole week at once: for 10 tacos, brown 1 lb sausage, scramble 10 eggs into it, fill 10 tortillas, wrap each in foil or parchment. Fridge 5 days or freezer a month; 45 to 60 seconds in the microwave. Pick this card on each morning you want one and the list adds it up."
+    },
+    {
+      "id": "oatmeal-banana-pb",
+      "name": "Oatmeal with Banana and Peanut Butter",
+      "kind": "breakfast",
+      "theme": "breakfast",
+      "tags": [],
+      "serves": 4,
+      "minutes": 10,
+      "items": [
+        {
+          "key": "oats",
+          "qty": 0.13
+        },
+        {
+          "key": "bananas",
+          "qty": 0.33
+        },
+        {
+          "key": "peanut-butter",
+          "qty": 0.12
+        }
+      ],
+      "plate": {
+        "meat": 0,
+        "carb": 2,
+        "fat": 1,
+        "text": "\u00bd cup dry oats (1.5 carb), half a banana (\u00bd carb), 1 tbsp peanut butter (1 fat). No meat."
+      },
+      "notes": "Sarah and the kids' breakfast. \u00bd cup oats and 1 cup water per bowl, microwave 2 minutes or simmer 5. Top with sliced banana and a spoon of peanut butter."
     }
   ]
 }

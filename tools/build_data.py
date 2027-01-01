@@ -335,7 +335,31 @@ RAW = [
     ('tzatziki'            , '16463012', 'Fresh Tzatziki Dip', '12 oz', 'Deli', 'Back Edge of Deli', 4.25, 4.25, '', None),
     ('italian-dressing'    , '122493', 'Wish-Bone Italian Dressing', '15 oz', 'Pantry', 'Aisle 6', 2.92, 2.92, '', None),
     ('hot-dogs'            , '139935', 'Oscar Mayer Bun-Length Beef Hot Dogs', '8 ct', 'Meat', 'In Meat Market', 5.95, 5.95, '', None),
+    # Added Jan 1, 2027 for the rebuilt card pool (Main St, store 789, pulled the same day)
+    ('lemon-pepper'           , '5156577', 'H-E-B Lemon Pepper Spice Blend', '3.88 oz', 'Pantry', 'Aisle 10', 2.98, 2.98, '', None),
+    ('stubbs-chicken-marinade', '272018', "Stubb's Citrus & Onion Chicken Marinade", '12 oz', 'Pantry', 'Aisle 6', 5.58, 5.58, '', None),
+    ('allegro-honey-garlic'   , '2482571', 'Allegro Honey Garlic Marinade', '12.7 oz', 'Pantry', 'Aisle 6', 3.62, 3.62, '', None),
+    ('alfredo'                , '956878', 'Bertolli Alfredo Sauce with Aged Parmesan Cheese', '15 oz', 'Pantry', 'Aisle 7', 3.08, 3.08, 'coupon', 'Buy 2 Bertolli Alfredo or Red Pasta Sauces, get 3rd free (exp 2027-01-12)'),
+    ('ziti'                   , '2151931', 'H-E-B Ziti Pasta Noodles', '16 oz', 'Pantry', 'Aisle 7', 1.12, 1.12, '', None),
+    ('chili-seasoning'        , '150231', 'McCormick Chili Seasoning Mix', '1.25 oz', 'Pantry', 'Aisle 8', 1.46, 1.46, 'coupon', 'Buy 2 McCormick Chili Seasoning Mix, get 3rd free (exp 2027-01-05)'),
+    ('brown-gravy-mix'        , '706443', 'H-E-B Brown Gravy Mix', '0.87 oz', 'Pantry', 'Aisle 8', 0.56, 0.48, 'pricecut', None),
+    ('breadcrumbs'            , '1868712', 'Hill Country Fare Plain Bread Crumbs', '15 oz', 'Pantry', 'Aisle 10', 1.27, 1.27, '', None),
+    ('worcestershire'         , '616282', 'H-E-B Worcestershire Sauce', '15 oz', 'Pantry', 'Aisle 6', 1.68, 1.68, '', None),
+    ('fajita-seasoning'       , '150129', 'McCormick Fajita Seasoning Mix', '1.12 oz', 'Pantry', 'Aisle 8', 1.68, 1.68, '', None),
+    ('fish-fry'               , '119855', 'Louisiana Fish Fry Products Classic Fish Fry Breading Mix', '10 oz', 'Pantry', 'Aisle 10', 2.12, 2.12, '', None),
+    ('oats'                   , '1527031', 'H-E-B Old Fashioned Oats', '42 oz', 'Pantry', 'Aisle 9', 4.18, 4.18, '', None),
+    ('oikos-pro-drink'        , '11283018', 'Oikos Pro 23g Protein Yogurt Drink - Strawberry Banana', '7 oz', 'Dairy', 'In Dairy on the Back Wall', 2.37, 2.37, '', None),
+    ('ready-rice'             , '1250123', "Ben's Original Ready Rice Jasmine Rice", '8.5 oz', 'Pantry', 'Aisle 7', 2.28, 2.28, '', None),
+    ('brisket'                , '312996', 'H-E-B Special Trimmed Whole Beef Brisket', 'Avg. 9.65 lbs', 'Meat', 'In Meat Market', 67.45, 62.63, 'pricecut', None),
+    ('pork-butt'              , '635337', 'Fresh Bone-in Pork Butt Roast', 'Avg. 9.29 lbs', 'Meat', 'In Meat Market', 16.63, 16.63, '', None),
+    ('pork-butt-boneless'     , '372764', 'H-E-B Boneless Pork Butt Roast', 'Avg. 3.3 lbs', 'Meat', 'In Meat Market on the Back Wall', 8.22, 8.22, '', None),
+    ('ribs'                   , '1107983', 'H-E-B Natural St. Louis-Style Pork Spareribs', 'Avg. 3.43 lbs', 'Meat', 'In Meat Market', 14.71, 14.71, '', None),
+    ('meat-sticks'            , '15678024', 'Tillamook Country Smoker Zero Sugar Original Mini Snack Sticks', '24 ct', 'Snacks', 'Aisle 11', 12.97, 12.97, '', None),
+    ('brisket-rub'            , '646987', 'H-E-B Texas Originals Brisket Rub Spice Blend', '6.5 oz', 'Pantry', 'Aisle 10', 2.98, 2.98, '', None),
 ]
+
+# Products priced on a later day than PULL_DATE.
+PULLED_LATER = {pid: "2027-01-01" for pid in ("5156577 272018 2482571 956878 2151931 150231 706443 1868712 616282 150129 119855 1527031 11283018 1250123 312996 635337 372764 1107983 15678024 646987").split()}
 
 # Fallback products, in order of preference after the main one in RAW. The app picks, each week:
 # the first in-stock product that is on sale or price-cut; otherwise the first in-stock product.
@@ -363,16 +387,19 @@ CHECK = {"garlic-powder", "onion-powder", "cumin", "smoked-paprika", "chili-powd
          "bbq-sauce", "bulgogi-sauce", "franks", "tabasco", "cholula", "yellow-mustard", "brown-mustard", "ketchup",
          "mayo", "ranch", "ranch-seasoning", "caesar-dressing", "italian-dressing", "honey", "acv", "red-wine-vinegar",
          "white-vinegar", "brown-sugar", "minced-garlic", "dill-pickles", "grape-jelly", "tartar-sauce", "cornmeal",
-         "ghee", "tallow"}
-STOCK = {**{k: "never" for k in NEVER}, **{k: "check" for k in CHECK}}
+         "ghee", "tallow", "lemon-pepper", "stubbs-chicken-marinade", "allegro-honey-garlic", "worcestershire", "breadcrumbs", "brisket-rub"}
+# Meat Brad buys in bulk at Costco and keeps in the freezer (Jan 2027 haul: thighs, ground beef, ground pork, NY strips).
+# Cards still pin the H-E-B product for a price, but it shows under "Make sure you have" until he taps "Need it".
+FREEZER = {"thighs-boneless", "ground-beef-90", "ground-pork", "ny-strip"}
+STOCK = {**{k: "never" for k in NEVER}, **{k: "check" for k in CHECK}, **{k: "freezer" for k in FREEZER}}
 
 # Weekday lunch themes (Mon Kevin's/heat-and-eat, Tue bowls, Wed sandwiches, Thu quesadillas/Tex-Mex, Fri easy).
 LUNCH_THEME = {
     "heat": ["kevins-", "dal-"],
-    "bowl": [],
+    "bowl": ["taco-beef-rice-bowls-lunch", "teriyaki-chicken-bowls-lunch"],
     "sandwich": [],
-    "mex": [],
-    "easy": [],
+    "mex": ["chicken-quesadillas-lunch"],
+    "easy": ["steak-salad-lunch"],
 }
 def lunch_theme(card_id):
     for theme, ids in LUNCH_THEME.items():
@@ -403,6 +430,7 @@ def price_rec(aisle, list_price, price, flag, coupon):
 for key, pid, name, size, section, aisle, list_price, price, flag, coupon in RAW:
     products = [{"hebId": pid, "name": name, "size": size}]
     prices[pid] = price_rec(aisle, list_price, price, flag, coupon)
+    if pid in PULLED_LATER: prices[pid]["pulled"] = PULLED_LATER[pid]
     for apid, aname, asize, aaisle, alist, aprice, aflag, acoupon in ALTERNATES.get(key, []):
         products.append({"hebId": apid, "name": aname, "size": asize})
         prices[apid] = price_rec(aaisle, alist, aprice, aflag, acoupon)
@@ -416,7 +444,7 @@ meals = [
         "id": "kevins-chicken-broccoli-rice",
         "name": "Kevin's Korean BBQ Chicken, Broccoli, Rice",
         "kind": "heat-and-add",
-        "theme": "meat-and-three",
+        "theme": "easy",
         "serves": 4,
         "items": [
             {"key": "kevins-chicken", "qty": 2},
@@ -434,6 +462,7 @@ meals = [
         "items": [
             {"key": "protein-shakes", "qty": 1},
         ],
+        "plate": {"meat": 3, "carb": 0, "fat": 0, "text": "One can. 20 g protein counts as about 3 oz of meat."},
         "notes": "One can. 20g protein.",
     },
 ]
