@@ -1,0 +1,663 @@
+{
+ "pulled": "2027-01-01",
+ "store": 789,
+ "note": "In-store prices at H-E-B Main St (the price heb.com shows with In-store selected), looked up one page at a time. Covers what the current cards use, not the whole pantry.",
+ "prices": {
+  "81424": {
+   "listPrice": 2.48,
+   "price": 2.48,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "122493": {
+   "listPrice": 2.78,
+   "price": 2.78,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "123707": {
+   "listPrice": 1.98,
+   "price": 1.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "126264": {
+   "listPrice": 7.79,
+   "price": 7.79,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "126276": {
+   "listPrice": 1.48,
+   "price": 1.34,
+   "flag": "pricecut",
+   "coupon": "$2 off your basket when you buy $10 of any H-E-B or Central Market Frozen Fruit or Vegetables (exp 2027-01-12)",
+   "aisle": "Aisle 17",
+   "available": true
+  },
+  "126467": {
+   "listPrice": 3.98,
+   "price": 3.58,
+   "flag": "pricecut",
+   "coupon": null,
+   "aisle": "In Dairy on the Right Wall",
+   "available": true
+  },
+  "127182": {
+   "listPrice": 2.98,
+   "price": 2.5,
+   "flag": "sale",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "127808": {
+   "listPrice": 2.98,
+   "price": 2.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "129450": {
+   "listPrice": 2.94,
+   "price": 2.94,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "129452": {
+   "listPrice": 2.98,
+   "price": 2.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "174330": {
+   "listPrice": 0.72,
+   "price": 0.5,
+   "flag": "sale",
+   "coupon": null,
+   "aisle": "Aisle 10",
+   "available": true
+  },
+  "184255": {
+   "listPrice": 4.48,
+   "price": 4.48,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "314026": {
+   "listPrice": 2.4,
+   "price": 2.4,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Right Wall",
+   "available": true
+  },
+  "314130": {
+   "listPrice": 3.1,
+   "price": 3.1,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Back Wall",
+   "available": true
+  },
+  "318578": {
+   "listPrice": 0.37,
+   "price": 0.37,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "318978": {
+   "listPrice": 0.88,
+   "price": 0.88,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "318997": {
+   "listPrice": 3.47,
+   "price": 2.47,
+   "flag": "pricecut",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "319058": {
+   "listPrice": 3.16,
+   "price": 3.16,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "319073": {
+   "listPrice": 6.04,
+   "price": 6.04,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "319375": {
+   "listPrice": 1.97,
+   "price": 1.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "319730": {
+   "listPrice": 3.67,
+   "price": 3.67,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "319809": {
+   "listPrice": 1.79,
+   "price": 1.79,
+   "flag": "",
+   "coupon": "Buy H-E-B Fully Cooked Italian Style Meal, 16 or 20 oz.. assorted varieties get FREE Kitchen Pride Fresh Mushrooms, 8 oz., assorted varieties (exp 2027-01-12)",
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "325175": {
+   "listPrice": 0.5,
+   "price": 0.5,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "371434": {
+   "listPrice": 9.91,
+   "price": 9.91,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "373281": {
+   "listPrice": 8.27,
+   "price": 8.27,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Seafood on the Left Wall",
+   "available": true
+  },
+  "374816": {
+   "listPrice": 2.67,
+   "price": 2.67,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "374854": {
+   "listPrice": 0.73,
+   "price": 0.73,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "377497": {
+   "listPrice": 1.18,
+   "price": 1.18,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "442356": {
+   "listPrice": 0.2,
+   "price": 0.2,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "449732": {
+   "listPrice": 2.68,
+   "price": 2.68,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "465325": {
+   "listPrice": 3.96,
+   "price": 3.96,
+   "flag": "",
+   "coupon": null,
+   "aisle": "On the Right Edge of Bakery",
+   "available": true
+  },
+  "470980": {
+   "listPrice": 2.27,
+   "price": 2.27,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "543845": {
+   "listPrice": 2.98,
+   "price": 2.5,
+   "flag": "sale",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "586413": {
+   "listPrice": 1.98,
+   "price": 1.98,
+   "flag": "",
+   "coupon": "$2 off your basket when you buy $10 of any H-E-B or Central Market Frozen Fruit or Vegetables (exp 2027-01-12)",
+   "aisle": "Aisle 17",
+   "available": true
+  },
+  "591301": {
+   "listPrice": 6.24,
+   "price": 6.24,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "706450": {
+   "listPrice": 0.68,
+   "price": 0.68,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 8",
+   "available": true
+  },
+  "714571": {
+   "listPrice": 1.08,
+   "price": 1.08,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 8",
+   "available": true
+  },
+  "921748": {
+   "listPrice": 0.92,
+   "price": 0.92,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 8",
+   "available": true
+  },
+  "1036167": {
+   "listPrice": 2.44,
+   "price": 2.44,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "1256224": {
+   "listPrice": 3.28,
+   "price": 3.28,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "1286065": {
+   "listPrice": 3.49,
+   "price": 3.49,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "1535352": {
+   "listPrice": 2.58,
+   "price": 2.2,
+   "flag": "pricecut",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "1560068": {
+   "listPrice": 2.17,
+   "price": 2.17,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Left Wall",
+   "available": true
+  },
+  "1567287": {
+   "listPrice": 1.12,
+   "price": 1.12,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "1567293": {
+   "listPrice": 1.12,
+   "price": 1.12,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "1581938": {
+   "listPrice": 2.62,
+   "price": 2.62,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "1627063": {
+   "listPrice": 2.48,
+   "price": 2.48,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 10",
+   "available": true
+  },
+  "1627072": {
+   "listPrice": 2.18,
+   "price": 2.18,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 10",
+   "available": true
+  },
+  "1627075": {
+   "listPrice": 2.58,
+   "price": 2.58,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 10",
+   "available": true
+  },
+  "1638093": {
+   "listPrice": 2.98,
+   "price": 2.5,
+   "flag": "sale",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "1742409": {
+   "listPrice": 2.68,
+   "price": 2.68,
+   "flag": "",
+   "coupon": "FREE! H-E-B Fresh Bagged Broccoli or Cauliflower Florets, 10 - 12 oz., assorted varieties when you buy H-E-B Fish Market Atlantic Salmon Portions, 4 ct. (exp 2027-01-12)",
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "2057455": {
+   "listPrice": 3.57,
+   "price": 3.57,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "2177042": {
+   "listPrice": 4.29,
+   "price": 4.29,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Dairy on the Right Wall",
+   "available": true
+  },
+  "2203995": {
+   "listPrice": 5.99,
+   "price": 5.99,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 10",
+   "available": true
+  },
+  "3463050": {
+   "listPrice": 4.26,
+   "price": 4.26,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce on the Front Wall",
+   "available": true
+  },
+  "3656524": {
+   "listPrice": 3.49,
+   "price": 3.49,
+   "flag": "",
+   "coupon": "Buy H-E-B Frozen Fully Cooked Meatballs, 35 oz., assorted varieties get FREE H-E-B Parmesan Shaker, 8 oz., assorted varieties (exp 2027-01-12)",
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "3766635": {
+   "listPrice": 3.28,
+   "price": 3.28,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 5",
+   "available": true
+  },
+  "3989007": {
+   "listPrice": 1.68,
+   "price": 1.68,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "4915011": {
+   "listPrice": 3.68,
+   "price": 3.68,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "5635588": {
+   "listPrice": 3.98,
+   "price": 3.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "On the Right Edge of Bakery",
+   "available": true
+  },
+  "5695503": {
+   "listPrice": 3.92,
+   "price": 3.92,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "6180070": {
+   "listPrice": 6.97,
+   "price": 6.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Produce",
+   "available": true
+  },
+  "8728043": {
+   "listPrice": 2.88,
+   "price": 2.58,
+   "flag": "pricecut",
+   "coupon": null,
+   "aisle": "Aisle 10",
+   "available": true
+  },
+  "10800562": {
+   "listPrice": 3.52,
+   "price": 3.52,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "15142523": {
+   "listPrice": 6.47,
+   "price": 6.47,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Deli on the Floor Display",
+   "available": true
+  },
+  "15882537": {
+   "listPrice": 3.49,
+   "price": 3.49,
+   "flag": "",
+   "coupon": null,
+   "aisle": "In Meat Market on the Back Wall",
+   "available": true
+  },
+  "16445512": {
+   "listPrice": 4.98,
+   "price": 4.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "16526025": {
+   "listPrice": 4.98,
+   "price": 4.98,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 7",
+   "available": true
+  },
+  "16735559": {
+   "listPrice": 3.97,
+   "price": 3.97,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 6",
+   "available": true
+  },
+  "15911547": {
+   "listPrice": 5.87,
+   "price": 5.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 15",
+   "available": true
+  },
+  "15324309": {
+   "listPrice": 5.87,
+   "price": 5.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 15",
+   "available": true
+  },
+  "15324308": {
+   "listPrice": 5.87,
+   "price": 5.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 15",
+   "available": true
+  },
+  "15912516": {
+   "listPrice": 5.87,
+   "price": 5.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 15",
+   "available": true
+  },
+  "16443047": {
+   "listPrice": 5.87,
+   "price": 5.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 15",
+   "available": true
+  },
+  "16443545": {
+   "listPrice": 5.87,
+   "price": 5.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 15",
+   "available": true
+  },
+  "15323647": {
+   "listPrice": 5.87,
+   "price": 5.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 15",
+   "available": true
+  },
+  "15911546": {
+   "listPrice": 5.87,
+   "price": 5.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 15",
+   "available": true
+  },
+  "15323646": {
+   "listPrice": 5.87,
+   "price": 5.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 15",
+   "available": true
+  },
+  "15912058": {
+   "listPrice": 5.87,
+   "price": 5.87,
+   "flag": "",
+   "coupon": null,
+   "aisle": "Aisle 15",
+   "available": true
+  },
+  "10591529": {
+   "listPrice": 9.78,
+   "price": 9.78,
+   "flag": "",
+   "coupon": null,
+   "aisle": "On the Right Edge of Meal Simple",
+   "available": true
+  },
+  "3272545": {
+   "listPrice": 9.78,
+   "price": 9.78,
+   "flag": "",
+   "coupon": null,
+   "aisle": "On the Right Edge of Meal Simple",
+   "available": true
+  },
+  "3272540": {
+   "listPrice": 9.78,
+   "price": 9.78,
+   "flag": "",
+   "coupon": null,
+   "aisle": "On the Right Edge of Meal Simple",
+   "available": true
+  }
+ }
+}

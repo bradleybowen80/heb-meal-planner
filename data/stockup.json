@@ -14,6 +14,15 @@
     },
     "also": "Anything in the meat ad marked half off or better, whatever the price."
   },
-  "checked": null,
-  "deals": []
+  "checked": "2027-01-01",
+  "deals": [
+    {
+      "name": "H-E-B Prime 1 Top Sirloin Steak, value pack",
+      "price": 5.99,
+      "unit": "lb",
+      "was": 11.99,
+      "hideAfter": "2027-01-05",
+      "note": "USDA Prime, half off. Packs run about 3 lb (about $18.75 each). Meat Market, back wall. In this week's ad, checked Fri Jan 1."
+    }
+  ]
 }

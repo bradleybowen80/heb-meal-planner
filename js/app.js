@@ -880,20 +880,39 @@
   // Can't-pass-up meat prices for the deep freezer, shown at the top of Plan and Deals until the deal ends.
   function renderStockup() {
     const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const live = (stockupDoc.deals || []).filter(x => x && x.name && (!x.ends || x.ends >= today));
+    const live = (stockupDoc.deals || []).filter(x => x && x.name && (!x.ends || x.ends >= today) && (!x.hideAfter || x.hideAfter >= today));   // hideAfter: drop a deal quietly when its end date isn't known
     const ends = x => x.ends ? ' · through ' + new Date(x.ends + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : '';
     const html = !live.length ? '' : `<div class="stockup"><div class="su-title">🧊 Stock up the freezer</div>` + live.map(x =>
       `<div class="su-row"><div><div class="su-name">${esc(x.name)}</div><div class="su-sub">${esc(x.note || '')}${ends(x)}</div></div>` +
       `<div class="su-price">${x.was ? `<span class="was">${money(x.was)}</span>` : ''}${money(x.price)}${x.unit ? '<small>/' + esc(x.unit) + '</small>' : ''}</div></div>`).join('') + `</div>`;
     for (const id of ['stockup', 'stockupDeals']) { const el = $(id); if (el) el.innerHTML = html; }
   }
+  // How fresh the prices are. Prices get re-checked a batch at a time (only what the week needs), so this reads the
+  // items on the list: all checked this week, or how many are and how old the rest are.
   function renderPulled() {
-    const pulled = new Date(pricesDoc.pulled + 'T12:00:00'); const today = new Date(); today.setHours(12, 0, 0, 0); const days = Math.round((today - pulled) / 864e5);
-    const stale = days >= 7;
-    const when = pulled.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-    const age = days === 0 ? 'today' : days + ' day' + (days === 1 ? '' : 's') + ' ago';
-    const html = `<span class="big">${stale ? '⏳' : '✓'} H-E-B Main St prices · ${when} (${age})</span>` +
-      `<span class="fine">${stale ? 'Older than this week\'s ad. ' : ''}Brad refreshes these from the desktop.</span>`;
+    const today = new Date(); today.setHours(12, 0, 0, 0);
+    const daysOld = iso => Math.round((today - new Date(iso + 'T12:00:00')) / 864e5);
+    const when = iso => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    const ago = n => n <= 0 ? 'today' : n + ' day' + (n === 1 ? '' : 's') + ' ago';
+    const newest = Object.values(rawPrices).map(r => r.pulled).filter(Boolean).sort().pop() || pricesDoc.pulled;
+    const lines = totals().lines.filter(l => !l.have && !flagsFor(l.key).noPrice);
+    const dates = lines.map(l => (prices[l.key] || {}).pulled || pricesDoc.pulled);
+    const fresh = dates.filter(d => daysOld(d) < 7), old = dates.filter(d => daysOld(d) >= 7).sort();
+    let stale, big, fine;
+    if (!lines.length) {
+      stale = daysOld(newest) >= 7;
+      big = `${stale ? '⏳' : '✓'} H-E-B Main St prices · last checked ${when(newest)} (${ago(daysOld(newest))})`;
+      fine = 'In-store prices. Brad refreshes these from the desktop.';
+    } else if (!old.length) {
+      const d = fresh.slice().sort()[0];
+      stale = false; big = `✓ H-E-B Main St prices · ${when(d)} (${ago(daysOld(d))})`;
+      fine = 'Every price on this list is an in-store price checked this week.';
+    } else {
+      stale = true;
+      big = fresh.length ? `⏳ ${fresh.length} of ${lines.length} prices on this list were checked this week` : `⏳ H-E-B Main St prices · ${when(old[0])} (${ago(daysOld(old[0]))})`;
+      fine = fresh.length ? `The other ${old.length} ${old.length === 1 ? 'is' : 'are'} from ${when(old[0])} and may have changed. Brad refreshes these from the desktop.` : 'Older than this week\'s ad. Brad refreshes these from the desktop.';
+    }
+    const html = `<span class="big">${big}</span><span class="fine">${fine}</span>`;
     for (const id of ['pulled', 'pulledList']) { const el = $(id); if (!el) continue; el.className = 'pulled' + (stale ? ' stale' : ''); el.innerHTML = html; }
   }
   function setPacks(key, n, base) { plan.packs[key] = { packs: n, base }; save(); }
